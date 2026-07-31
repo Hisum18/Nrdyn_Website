@@ -157,6 +157,13 @@ body {
   border-bottom-color: var(--line);
   box-shadow: 0 10px 34px color-mix(in oklab, var(--bg) 34%, transparent);
 }
+
+/* ─── Anchor offset ─── */
+/* Every in-page link (#services, #faq, #divisions, #courses, #features) landed
+   its target underneath the fixed header, which read as "the link went to the
+   wrong place". Clear the condensed bar plus breathing room. */
+[id] { scroll-margin-top: 96px; }
+
 /* ─── Scroll progress ─── */
 .nav::after {
   content: "";
@@ -173,12 +180,6 @@ body {
   pointer-events: none;
 }
 .nav.is-scrolled::after { opacity: 1; }
-
-/* ─── Anchor offset ─── */
-/* Every in-page link (#services, #faq, #divisions, #courses, #features) landed
-   its target underneath the fixed header, which read as "the link went to the
-   wrong place". Clear the condensed bar plus breathing room. */
-[id] { scroll-margin-top: 96px; }
 .nav-brand {
   display: flex;
   align-items: center;
@@ -259,6 +260,97 @@ body {
   cursor: pointer;
 }
 .nav-cta:hover { transform: scale(1.03); opacity: 0.95; }
+
+/* ─── Mobile menu ─── */
+/* Below 800px .nav-links is hidden and nothing replaced it, so navigation
+   simply vanished on phones. The button and panel are built by boot.js from
+   the existing links, so there is still one source of truth per page. */
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin: -8px -10px -8px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.nav-toggle span {
+  position: absolute;
+  left: 11px;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 200ms ease;
+}
+.nav-toggle span:nth-child(1) { top: 15px; }
+.nav-toggle span:nth-child(2) { top: 20px; }
+.nav-toggle span:nth-child(3) { top: 25px; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0.4); }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+.nav-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 84px var(--pad) 24px;
+  background: color-mix(in oklab, var(--bg) 97%, transparent);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border-bottom: 0.5px solid var(--line);
+  box-shadow: 0 20px 50px color-mix(in oklab, var(--bg) 45%, transparent);
+  transform: translateY(-102%);
+  visibility: hidden;
+  transition: transform 460ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 460ms;
+}
+.nav-panel.is-open { transform: translateY(0); visibility: visible; }
+.nav-panel a {
+  padding: 15px 4px;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--fg-muted);
+  text-decoration: none;
+  border-bottom: 0.5px solid var(--line);
+  transition: color 200ms ease, padding-left 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.nav-panel a:last-of-type { border-bottom: 0; }
+.nav-panel a:hover,
+.nav-panel a:focus-visible { color: var(--fg); padding-left: 10px; }
+.nav-panel a[aria-current="page"] { color: var(--accent); }
+.nav-panel .nav-cta {
+  margin-top: 18px;
+  text-align: center;
+  padding: 15px 24px;
+  font-size: 15px;
+  border-bottom: 0;
+  /* `.nav-panel a` outranks `.nav-cta`, so the label has to be restated here or
+     it inherits the muted link colour and vanishes into the solid button. */
+  color: var(--bg);
+}
+.nav-panel .nav-cta:hover,
+.nav-panel .nav-cta:focus-visible { color: var(--bg); padding-left: 24px; }
+/* Stop the page scrolling behind an open panel. */
+body.nav-open { overflow: hidden; }
+
+@media (max-width: 800px) {
+  .nav-toggle { display: block; }
+  /* The bar CTA is repeated at the bottom of the panel; leaving both stranded
+     it mid-bar once the links were hidden. */
+  .nav > .nav-cta { display: none; }
+}
+@media (min-width: 801px) {
+  /* Never leave the panel stranded open if the viewport grows. */
+  .nav-panel { display: none; }
+}
 
 /* ─── Sections ─── */
 section { position: relative; z-index: 2; }

@@ -28,6 +28,67 @@
         a.setAttribute('aria-current', 'page');
       }
     });
+
+    // Build the mobile menu from the links already in the nav, so the two
+    // navigations can never drift apart.
+    const links = nav.querySelector('.nav-links');
+    const cta = nav.querySelector('.nav-cta');
+    if (!links) return;
+
+    const toggle = document.createElement('button');
+    toggle.className = 'nav-toggle';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', 'Open menu');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<span></span><span></span><span></span>';
+
+    const panel = document.createElement('div');
+    panel.className = 'nav-panel';
+    panel.id = 'nav-panel';
+    links.querySelectorAll('a').forEach(function (a) {
+      const copy = a.cloneNode(true);
+      copy.removeAttribute('style');
+      panel.appendChild(copy);
+    });
+    if (cta) {
+      const ctaCopy = cta.cloneNode(true);
+      ctaCopy.classList.add('nav-cta');
+      panel.appendChild(ctaCopy);
+    }
+
+    toggle.setAttribute('aria-controls', panel.id);
+    nav.appendChild(toggle);
+    document.body.appendChild(panel);
+
+    let open = false;
+    function setOpen(next) {
+      open = next;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.classList.toggle('is-open', open);
+      document.body.classList.toggle('nav-open', open);
+    }
+
+    toggle.addEventListener('click', function () { setOpen(!open); });
+
+    // Any navigation closes the panel, including same-page anchors.
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && open) { setOpen(false); toggle.focus(); }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (open && !panel.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+
+    // Leaving mobile width with the panel open would strand a hidden overlay
+    // and a locked body.
+    window.addEventListener('resize', function () {
+      if (open && window.innerWidth > 800) setOpen(false);
+    }, { passive: true });
   })();
 
   const canvas = document.getElementById('scene');
