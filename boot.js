@@ -17,6 +17,14 @@
       requestAnimationFrame(update);
     }, { passive: true });
     update();
+
+    // Mark the current page so the nav shows where you are.
+    const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    nav.querySelectorAll('.nav-links a').forEach(function (a) {
+      if ((a.getAttribute('href') || '').toLowerCase() === here) {
+        a.setAttribute('aria-current', 'page');
+      }
+    });
   })();
 
   const canvas = document.getElementById('scene');

@@ -193,11 +193,35 @@ body {
   list-style: none;
 }
 .nav-links a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
   color: var(--fg-muted);
   text-decoration: none;
-  transition: color 200ms ease;
+  transition: color 240ms ease;
+}
+/* Underline wipes in from the left on hover and back out to the right on
+   leave, rather than the colour simply popping. */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .nav-links a:hover { color: var(--fg); }
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+/* Current page reads as selected without relying on colour alone. */
+.nav-links a[aria-current="page"] { color: var(--fg); }
 .nav-cta {
   font-family: var(--font-body);
   font-size: 13px;
