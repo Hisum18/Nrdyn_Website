@@ -157,6 +157,11 @@ body {
   border-bottom-color: var(--line);
   box-shadow: 0 10px 34px color-mix(in oklab, var(--bg) 34%, transparent);
 }
+/* ─── Anchor offset ─── */
+/* Every in-page link (#services, #faq, #divisions, #courses, #features) landed
+   its target underneath the fixed header, which read as "the link went to the
+   wrong place". Clear the condensed bar plus breathing room. */
+[id] { scroll-margin-top: 96px; }
 .nav-brand {
   display: flex;
   align-items: center;
