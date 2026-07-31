@@ -765,6 +765,24 @@ footer {
 }
 .reveal.in { opacity: 1; transform: translateY(0); }
 
+/* ─── Reduced motion ─── */
+/* Honour the OS setting: no reveal animation, no marquee, no shimmer, and the
+   3D scene holds still. Content must never depend on an animation to appear. */
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .strip-track { animation: none !important; transform: none !important; }
+  .hero h1 .accent { animation: none !important; }
+}
+
 /* ─── Comparison table (build vs buy) ─── */
 .compare {
   max-width: var(--max);
