@@ -135,6 +135,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 
+<link rel="preload" as="image" href="hero-bg.webp" />
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="pages.css" />
 
@@ -194,8 +195,8 @@
 
 <!-- ─── Hero (entity definition) ─── -->
 <section class="hero" data-screen-label="01 Hero">
+  <div class="hero-photo" aria-hidden="true"></div>
   <div class="hero-veil" aria-hidden="true"></div>
-  <div class="hero-glow" aria-hidden="true"><span></span><span></span><span></span></div>
   <a href="#divisions" class="hero-eyebrow rise">
     <span class="dot"></span>
     <span class="hero-eyebrow-label">One company &nbsp;·&nbsp; Four divisions</span>
