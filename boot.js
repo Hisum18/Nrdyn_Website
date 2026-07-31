@@ -1,5 +1,24 @@
 // boot.js — shared boot logic for all Nrdyn pages
 (function () {
+  // Nav state runs before the canvas guard below and is independent of the 3D
+  // scene, so the header still behaves if Three.js is slow, blocked, or absent.
+  (function initNav() {
+    const nav = document.querySelector('.nav');
+    if (!nav) return;
+
+    let ticking = false;
+    function update() {
+      nav.classList.toggle('is-scrolled', window.scrollY > 24);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
+    update();
+  })();
+
   const canvas = document.getElementById('scene');
   if (!canvas) return;
 
