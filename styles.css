@@ -381,6 +381,85 @@ section { position: relative; z-index: 2; }
   text-align: center;
   position: relative;
 }
+/* ─── Hero backdrop ─── */
+/* Both layers sit at z-index -1 so they paint under the hero's in-flow text but
+   still inside the section's own stacking context — which means they stay above
+   the fixed 3D canvas rather than disappearing behind it. */
+
+/* A soft vignette anchored to the bottom centre: the hero fades outward into
+   the page background so the headline sits on settled ground instead of an
+   open field. Stopped at 82% rather than a solid fill — at full strength it
+   painted flat over the top of the hero and erased the scene entirely. */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    125% 125% at 50% 100%,
+    transparent 0%,
+    color-mix(in oklab, var(--bg) 82%, transparent) 75%
+  );
+}
+
+/* Two long diagonal shafts of light raking down from the top-left corner.
+   Desktop only: on a narrow viewport they cross the headline instead of
+   passing behind it, and the effect needs the width to read at all. */
+.hero-glow {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.5;
+}
+@media (min-width: 1024px) {
+  .hero-glow { display: block; }
+}
+.hero-glow > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  border-radius: 999px;
+}
+.hero-glow > span:nth-child(1) {
+  width: 35rem;
+  height: 80rem;
+  transform: translateY(-350px) rotate(-45deg);
+  background: radial-gradient(
+    68.54% 68.72% at 55.02% 31.46%,
+    hsla(0, 0%, 85%, 0.08) 0,
+    hsla(0, 0%, 55%, 0.02) 50%,
+    hsla(0, 0%, 45%, 0) 80%
+  );
+}
+.hero-glow > span:nth-child(2) {
+  width: 14rem;
+  height: 80rem;
+  translate: 5% -50%;
+  transform: rotate(-45deg);
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    hsla(0, 0%, 85%, 0.06) 0,
+    hsla(0, 0%, 45%, 0.02) 80%,
+    transparent 100%
+  );
+}
+.hero-glow > span:nth-child(3) {
+  width: 14rem;
+  height: 80rem;
+  border-radius: 0;
+  transform: translateY(-350px) rotate(-45deg);
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    hsla(0, 0%, 85%, 0.04) 0,
+    hsla(0, 0%, 45%, 0.02) 80%,
+    transparent 100%
+  );
+}
+
 /* The hero cascade. Each step is ~100ms behind the last, so the eye is led
    down the block in the reading order rather than everything arriving at once. */
 .hero .hero-eyebrow { --rise-delay: 40ms; }
