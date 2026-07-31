@@ -467,6 +467,11 @@ section { position: relative; z-index: 2; }
 .hero p.lede { --rise-delay: 260ms; }
 .hero .hero-ctas { --rise-delay: 370ms; }
 .hero .scroll-hint { --rise-delay: 620ms; }
+/* The hint is centred with translateX(-50%), which .rise's own transform would
+   replace outright — knocking it half its width to the right. Both axes have to
+   travel together in a single declaration. */
+.hero .scroll-hint.rise { transform: translate(-50%, 12px); }
+.hero .scroll-hint.rise.in { transform: translate(-50%, 0); }
 
 .hero-eyebrow {
   font-family: var(--font-editorial);
