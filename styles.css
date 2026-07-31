@@ -43,6 +43,15 @@ html.theme-light {
 /* Ensure <noscript> fallback never shows when JS is enabled (some envs render it) */
 noscript { display: none !important; }
 
+/* ─── Keyboard focus ─── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* Only suppress the default ring where we draw our own above */
+:focus:not(:focus-visible) { outline: none; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
