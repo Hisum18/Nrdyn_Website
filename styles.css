@@ -851,42 +851,75 @@ section { position: relative; z-index: 2; }
   .showcase-rail { display: none; }
 }
 
-/* ─── Marquee strip ─── */
-.strip {
-  padding: 56px 0;
-  border-top: 0.5px solid var(--line);
-  border-bottom: 0.5px solid var(--line);
-  overflow: hidden;
-  background: color-mix(in oklab, var(--bg-2) 80%, transparent);
-  backdrop-filter: blur(10px);
+/* ─── Capability grid ─── */
+/* The credibility band under the hero. Hovering anywhere over the block pushes
+   the list back — dimmed and slightly defocused — and brings a single call to
+   action forward in its place. :focus-within is carried alongside :hover so the
+   link is reachable by keyboard; a hover-only reveal would hide it outright. */
+.platform {
+  padding: clamp(56px, 8vw, 112px) var(--pad);
 }
-.strip-track {
+.platform-group {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.platform-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
   display: flex;
-  gap: 56px;
-  animation: marquee 50s linear infinite;
-  white-space: nowrap;
-  font-family: var(--font-editorial);
-  font-style: normal;
-  font-weight: 400;
-  font-size: clamp(34px, 4.6vw, 64px);
-  line-height: 1;
-  letter-spacing: -0.015em;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+.platform-group:hover .platform-reveal,
+.platform-group:focus-within .platform-reveal {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.platform-reveal a {
+  font-size: 15px;
+  letter-spacing: -0.01em;
   color: var(--fg);
+  text-decoration: none;
+  transition: opacity 150ms ease;
 }
-.strip-track span { display: inline-flex; align-items: center; gap: 28px; }
-.strip-track em { font-style: normal; }
-.strip-track .sep {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-style: normal;
-  font-size: 0.42em;
-  letter-spacing: 0;
-  transform: translateY(-0.15em);
-  opacity: 0.7;
+.platform-reveal a:hover { opacity: 0.75; }
+.platform-reveal .chev {
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform 200ms ease;
 }
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+.platform-reveal a:hover .chev { transform: translateX(3px); }
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(24px, 3.4vw, 46px) clamp(20px, 4vw, 60px);
+  transition: opacity 500ms ease, filter 500ms ease;
+}
+.platform-group:hover .platform-grid,
+.platform-group:focus-within .platform-grid {
+  opacity: 0.5;
+  filter: blur(2px);
+}
+.platform-grid span {
+  display: block;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.5vw, 19px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fg-muted);
+}
+
+@media (max-width: 640px) {
+  .platform-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ─── Section heading ─── */
@@ -1336,7 +1369,6 @@ footer {
 
   .reveal { opacity: 1 !important; transform: none !important; }
   .rise { opacity: 1 !important; filter: none !important; transform: none !important; }
-  .strip-track { animation: none !important; transform: none !important; }
   .hero h1 .accent { animation: none !important; }
 }
 
