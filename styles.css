@@ -360,10 +360,12 @@ section { position: relative; z-index: 2; }
 .section-head {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 140px var(--pad) 56px;
+  padding: 120px var(--pad) 56px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  /* Weighted toward the headline and tightened, so the lede reads as its
+     subtitle rather than as a detached second column. */
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 32px;
   align-items: end;
 }
 .section-head .eyebrow {
