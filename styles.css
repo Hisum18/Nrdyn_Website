@@ -539,6 +539,33 @@ section { position: relative; z-index: 2; }
 }
 .btn:hover .arrow { transform: translateX(3px); }
 
+/* ─── Hero actions ─── */
+/* The hero pair is squared off rather than pill-shaped: at this size a full
+   radius reads soft, and the flat corner sits better under a tightly tracked
+   display headline. The primary action carries a thin outer frame so it has
+   visible weight against the ghost button beside it. */
+.hero-ctas { align-items: center; gap: 10px; }
+.hero-ctas .btn {
+  border-radius: 12px;
+  font-size: 16px;
+  padding: 13px 22px;
+}
+.btn-frame {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 15px;
+  border: 0.5px solid var(--line);
+  background: color-mix(in oklab, var(--fg) 10%, transparent);
+  transition: transform 200ms ease, background 200ms ease;
+}
+.btn-frame:hover {
+  transform: scale(1.02);
+  background: color-mix(in oklab, var(--fg) 17%, transparent);
+}
+/* The frame does the scaling now; scaling the button too would push it past
+   its own border. */
+.btn-frame .btn-primary:hover { transform: none; }
+
 /* Scroll hint */
 .scroll-hint {
   position: absolute;
