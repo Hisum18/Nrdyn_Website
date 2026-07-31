@@ -147,6 +147,14 @@ body {
     backdrop-filter 420ms ease,
     -webkit-backdrop-filter 420ms ease;
 }
+/* Everything in the bar rides inside a centred container so the header can be
+   inset from the viewport edge rather than spanning it. */
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
 .nav.is-scrolled {
   padding: 13px var(--pad);
   backdrop-filter: blur(22px) saturate(150%);

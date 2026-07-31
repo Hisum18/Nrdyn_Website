@@ -57,7 +57,9 @@
     }
 
     toggle.setAttribute('aria-controls', panel.id);
-    nav.appendChild(toggle);
+    // The toggle belongs inside the centred container, not the full-bleed bar,
+    // so it tracks the capsule's edge rather than the viewport's.
+    (nav.querySelector('.nav-inner') || nav).appendChild(toggle);
     document.body.appendChild(panel);
 
     let open = false;
