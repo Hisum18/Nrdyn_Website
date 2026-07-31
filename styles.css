@@ -773,7 +773,9 @@ footer {
   border: 0.5px solid var(--line);
   border-radius: 22px;
   overflow: hidden;
-  background: color-mix(in oklab, var(--bg-2) 70%, transparent);
+  /* Near-opaque, same reasoning as .division-card: at 70% the geometry behind
+     the table showed through as a grey smudge across the middle column. */
+  background: color-mix(in oklab, var(--bg-2) 97%, transparent);
   backdrop-filter: blur(20px);
 }
 .compare-table thead th {

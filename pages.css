@@ -79,6 +79,14 @@
 .div-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  /* Wash behind the grid so the scene reads as soft atmosphere in the gutters
+     rather than a hard dark bar between the cards. */
+  background: radial-gradient(
+    ellipse 70% 70% at 50% 50%,
+    var(--bg) 0%,
+    color-mix(in oklab, var(--bg) 82%, transparent) 55%,
+    transparent 85%
+  );
   gap: 16px;
   margin-top: 56px;
 }
@@ -90,7 +98,9 @@
   min-height: 320px;
   border-radius: 22px;
   border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--bg-2) 85%, transparent);
+  /* Near-opaque: at 85% the dark geometry passing behind the grid showed
+     through the card face as a grey smear across the copy. */
+  background: color-mix(in oklab, var(--bg-2) 97%, transparent);
   backdrop-filter: blur(20px);
   text-decoration: none;
   color: var(--fg);
