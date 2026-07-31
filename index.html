@@ -143,7 +143,7 @@
 <!-- Content must never depend on JS to be visible: without it the
      IntersectionObserver in boot.js never fires and .reveal stays at
      opacity:0, hiding most of the page from users and non-JS crawlers. -->
-<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<noscript><style>.reveal,.rise{opacity:1 !important;filter:none !important;transform:none !important}</style></noscript>
 </head>
 <body>
 
@@ -194,22 +194,22 @@
 
 <!-- ─── Hero (entity definition) ─── -->
 <section class="hero" data-screen-label="01 Hero">
-  <div class="hero-eyebrow">
+  <div class="hero-eyebrow rise">
     <span class="dot"></span>
     <span class="hero-eyebrow-label">One company &nbsp;·&nbsp; Four divisions</span>
   </div>
-  <h1>
+  <h1 class="rise">
     <span class="accent">Nrdyn</span> builds AI, trains teams,<br />
     grows brands &amp; ships software.
   </h1>
-  <p class="lede">
+  <p class="lede rise">
     Nrdyn is a technology company with four divisions: custom AI solutions and engineering, AI &amp; DevOps training and certifications, a digital marketing agency, and Aldyn — our AI software for IRS tax audits. One accountable partner for the work most companies juggle across four vendors.
   </p>
-  <div class="hero-ctas">
+  <div class="hero-ctas rise">
     <a href="#divisions" class="btn btn-primary">Explore the divisions <span class="arrow">→</span></a>
     <a href="mailto:info@nrdyn.com" class="btn btn-ghost">Talk to us</a>
   </div>
-  <div class="scroll-hint">
+  <div class="scroll-hint rise">
     <span>Scroll</span>
     <div class="line"></div>
   </div>

@@ -72,7 +72,7 @@
 <!-- Content must never depend on JS to be visible: without it the
      IntersectionObserver in boot.js never fires and .reveal stays at
      opacity:0, hiding most of the page from users and non-JS crawlers. -->
-<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<noscript><style>.reveal,.rise{opacity:1 !important;filter:none !important;transform:none !important}</style></noscript>
 </head>
 <body>
 
