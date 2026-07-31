@@ -491,10 +491,8 @@ section { position: relative; z-index: 2; }
 .hero h1 { --rise-delay: 150ms; }
 .hero p.lede { --rise-delay: 260ms; }
 .hero .hero-ctas { --rise-delay: 370ms; }
-.hero .scroll-hint { --rise-delay: 620ms; }
 .hero-aside > .glass-card:nth-of-type(1) { --rise-delay: 480ms; }
 .hero-aside > .glass-card:nth-of-type(2) { --rise-delay: 580ms; }
-.hero .scroll-hint { --rise-delay: 700ms; }
 
 .hero-eyebrow {
   font-family: var(--font-editorial);
@@ -680,33 +678,6 @@ section { position: relative; z-index: 2; }
    its own border. */
 .btn-frame .btn-primary:hover { transform: none; }
 
-/* Scroll hint */
-/* In normal flow rather than pinned to the hero's bottom edge. Once the hero
-   became two columns, an absolutely positioned hint sat straight on top of the
-   right-hand cards. Below the grid it can't collide with anything. */
-.scroll-hint {
-  margin: clamp(30px, 4vw, 52px) auto 0;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.scroll-hint .line {
-  width: 1px; height: 32px;
-  background: linear-gradient(to bottom, var(--fg-dim), transparent);
-  animation: scrollLine 2.4s ease-in-out infinite;
-}
-@keyframes scrollLine {
-  0% { transform: scaleY(0.2); transform-origin: top; }
-  50% { transform: scaleY(1); transform-origin: top; }
-  51% { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0.2); transform-origin: bottom; }
-}
 
 /* ─── Glass cards ─── */
 /* Frosted panels sitting over the 3D scene, which is what they sample through
