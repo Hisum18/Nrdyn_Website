@@ -93,6 +93,27 @@
     }, { passive: true });
   })();
 
+  // Entrance animations also run ahead of the canvas guard. They used to live
+  // inside the Three.js boot, which meant a slow or blocked CDN left every
+  // .reveal element stuck at opacity 0 — the page looked empty rather than
+  // un-animated. Nothing here depends on the scene.
+  (function initReveal() {
+    const targets = document.querySelectorAll('.reveal, .rise');
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('in'));
+      return;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(el => io.observe(el));
+  })();
+
   const canvas = document.getElementById('scene');
   if (!canvas) return;
 
@@ -130,13 +151,6 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
     // Optional filter pills (Training page)
     const pills = document.querySelectorAll('.train-filter-pill');
