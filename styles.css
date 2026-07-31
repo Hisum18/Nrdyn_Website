@@ -157,6 +157,23 @@ body {
   border-bottom-color: var(--line);
   box-shadow: 0 10px 34px color-mix(in oklab, var(--bg) 34%, transparent);
 }
+/* ─── Scroll progress ─── */
+.nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.5px;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity: 0;
+  transition: opacity 420ms ease;
+  pointer-events: none;
+}
+.nav.is-scrolled::after { opacity: 1; }
+
 /* ─── Anchor offset ─── */
 /* Every in-page link (#services, #faq, #divisions, #courses, #features) landed
    its target underneath the fixed header, which read as "the link went to the

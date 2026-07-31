@@ -9,6 +9,8 @@
     let ticking = false;
     function update() {
       nav.classList.toggle('is-scrolled', window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      nav.style.setProperty('--scroll-progress', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
       ticking = false;
     }
     window.addEventListener('scroll', function () {
@@ -16,6 +18,7 @@
       ticking = true;
       requestAnimationFrame(update);
     }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
     update();
 
     // Mark the current page so the nav shows where you are.
