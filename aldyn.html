@@ -326,14 +326,24 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{ "variant": "agent", "theme": "dark",
     document.head.appendChild(s);
   }
   function mount() {
-    ['tweaks-panel.jsx', 'tweaks-app.jsx'].forEach(function (src) {
-      var s = document.createElement('script');
-      s.type = 'text/babel';
-      s.setAttribute('data-presets', 'react');
-      s.src = src;
-      document.body.appendChild(s);
+    // Compile and inject explicitly rather than relying on Babel's
+    // transformScriptTags: called after DOMContentLoaded it fetched both files
+    // but never executed them, and failed silently. This guarantees both order
+    // (panel defines the components app.jsx uses) and global-scope execution.
+    Promise.all(['tweaks-panel.jsx', 'tweaks-app.jsx'].map(function (f) {
+      return fetch(f).then(function (r) {
+        if (!r.ok) throw new Error(f + ' -> HTTP ' + r.status);
+        return r.text();
+      });
+    })).then(function (sources) {
+      sources.forEach(function (src) {
+        var s = document.createElement('script');
+        s.textContent = Babel.transform(src, { presets: ['react'] }).code;
+        document.body.appendChild(s);
+      });
+    }).catch(function (err) {
+      console.error('[tweaks] panel failed to load:', err);
     });
-    if (window.Babel && Babel.transformScriptTags) Babel.transformScriptTags();
   }
   next(0);
 })();
