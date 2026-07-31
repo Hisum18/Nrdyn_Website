@@ -672,6 +672,185 @@ section { position: relative; z-index: 2; }
   100% { transform: scaleY(0.2); transform-origin: bottom; }
 }
 
+/* ─── Overview panel ─── */
+/* A framed slab directly under the hero, giving the fold something concrete to
+   land on. Built in markup rather than dropped in as a screenshot so it stays
+   sharp at any density, follows the accent tokens per page, and costs no
+   image request. It is illustrative site art, not a product capture — hence
+   aria-hidden and no figures on it. */
+.showcase {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(32px, 6vw, 80px);
+  padding: 0 8px;
+  overflow: hidden;
+}
+/* The panel is meant to be glimpsed, not studied. Its lower half dissolves into
+   the page so the eye keeps travelling down instead of stopping to read it. */
+.showcase-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 35%, var(--bg) 100%);
+}
+.showcase-frame {
+  position: relative;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 14px;
+  border: 0.5px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--bg-2) 92%, transparent);
+  backdrop-filter: blur(20px);
+  /* Outer ring in the page colour, the way a device bezel separates a screen
+     from whatever is behind it. */
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--bg) 90%, transparent),
+    0 30px 70px color-mix(in oklab, #000 45%, transparent);
+}
+.showcase-screen {
+  aspect-ratio: 15 / 8;
+  border-radius: 12px;
+  border: 0.5px solid var(--line);
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.showcase-chrome {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  height: 40px;
+  flex: none;
+  border-bottom: 0.5px solid var(--line);
+  background: color-mix(in oklab, var(--bg-2) 60%, transparent);
+}
+.showcase-dots { display: flex; gap: 6px; }
+.showcase-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--fg) 16%, transparent);
+}
+.showcase-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.showcase-body { display: flex; flex: 1; min-height: 0; }
+.showcase-rail {
+  width: 30%;
+  max-width: 240px;
+  flex: none;
+  padding: 18px 14px;
+  border-right: 0.5px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.showcase-rail-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: clamp(11px, 1.15vw, 14px);
+  letter-spacing: -0.01em;
+  color: var(--fg-dim);
+}
+.showcase-rail-item i {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+.showcase-rail-item.is-active {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--fg) 7%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.showcase-main {
+  flex: 1;
+  min-width: 0;
+  padding: 20px clamp(14px, 2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 22px);
+}
+.showcase-heading {
+  font-size: clamp(13px, 1.55vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+.showcase-heading em {
+  font-style: normal;
+  color: var(--accent);
+}
+.showcase-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 1.2vw, 14px);
+}
+.showcase-tile {
+  padding: clamp(10px, 1.4vw, 16px);
+  border: 0.5px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--bg-2) 70%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.showcase-tile span {
+  font-family: var(--font-mono);
+  font-size: clamp(8px, 0.85vw, 10px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.showcase-tile b {
+  font-weight: 500;
+  font-size: clamp(11px, 1.15vw, 14px);
+  letter-spacing: -0.015em;
+  color: var(--fg-muted);
+}
+/* Abstract cadence bars — deliberately unlabelled, so the panel never reads as
+   a claim about real numbers. */
+.showcase-bars {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(4px, 0.8vw, 9px);
+  padding-top: 6px;
+}
+.showcase-bars i {
+  flex: 1;
+  height: var(--h);
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--accent) 55%, transparent),
+    color-mix(in oklab, var(--accent-2) 30%, transparent)
+  );
+  opacity: 0.65;
+}
+.showcase-bars i:nth-child(odd) { opacity: 0.4; }
+
+@media (max-width: 640px) {
+  /* Deliberately runs off the right edge on a phone: the panel is a glimpse of
+     depth, and cropping it keeps the hero above the fold rather than pushing
+     the whole slab into view at postage-stamp scale. */
+  .showcase { margin-right: -14rem; }
+  .showcase-rail { display: none; }
+}
+
 /* ─── Marquee strip ─── */
 .strip {
   padding: 56px 0;
