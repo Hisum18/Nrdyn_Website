@@ -1,0 +1,63 @@
+// boot.js — shared boot logic for all Nrdyn pages
+(function () {
+  const canvas = document.getElementById('scene');
+  if (!canvas) return;
+
+  function applyTweaks(t) {
+    if (!window.nrdynScene) return;
+    window.nrdynScene.setVariant(t.variant);
+    window.nrdynScene.setAccent(t.accent);
+    window.nrdynScene.setTheme(t.theme);
+    window.nrdynScene.setSpeed(t.speed);
+    window.nrdynScene.setIntensity(t.intensity);
+
+    document.documentElement.classList.toggle('theme-light', t.theme === 'light');
+    document.documentElement.classList.toggle('theme-dark', t.theme !== 'light');
+    document.documentElement.style.setProperty('--accent', t.accent);
+    document.documentElement.style.setProperty('--accent-2',
+      t.accent.toLowerCase() === '#7a8bff' ? '#FFB07A' :
+      t.accent.toLowerCase() === '#1f8a5b' ? '#a8e6c9' :
+      t.accent.toLowerCase() === '#d97757' ? '#ffd7a8' :
+      t.accent.toLowerCase() === '#e94e77' ? '#ffd7a8' :
+      t.accent.toLowerCase() === '#2a9d8f' ? '#a8e6c9' :
+      '#ffffff'
+    );
+  }
+  window.__applyNrdynTweaks = applyTweaks;
+
+  function boot() {
+    if (!window.THREE || !window.nrdynScene) { setTimeout(boot, 30); return; }
+    window.nrdynScene.init(canvas);
+    applyTweaks(window.TWEAK_DEFAULTS || { variant: 'agent', theme: 'dark', accent: '#7A8BFF', speed: 0.9, intensity: 0.9 });
+
+    function onScroll() {
+      const max = document.body.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      window.nrdynScene.setProgress(p);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Optional filter pills (Training page)
+    const pills = document.querySelectorAll('.train-filter-pill');
+    if (pills.length) {
+      const cards = document.querySelectorAll('[data-cat]');
+      pills.forEach(p => {
+        p.addEventListener('click', () => {
+          pills.forEach(x => x.classList.remove('is-active'));
+          p.classList.add('is-active');
+          const f = p.dataset.filter;
+          cards.forEach(c => { c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none'; });
+        });
+      });
+    }
+  }
+  boot();
+})();
