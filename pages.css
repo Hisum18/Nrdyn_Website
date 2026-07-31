@@ -425,12 +425,12 @@
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 40px;
 }
-.footer-brand .mark {
-  width: 28px; height: 28px; border-radius: 8px;
-  background: conic-gradient(from 140deg, var(--accent), var(--accent-2), var(--accent));
-  position: relative; margin-bottom: 16px;
+.footer-brand .footer-mark {
+  height: 30px;
+  width: auto;
+  display: block;
+  margin-bottom: 18px;
 }
-.footer-brand .mark::after { content: ""; position: absolute; inset: 6px; border-radius: 5px; background: var(--bg); }
 .footer-brand p {
   font-family: "Spectral", Georgia, "Times New Roman", serif;
   color: var(--fg-muted);
