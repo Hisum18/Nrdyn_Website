@@ -133,11 +133,14 @@
 .division-card h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(24px, 2.6vw, 32px);
+  font-size: clamp(23px, 2.3vw, 29px);
   letter-spacing: -0.025em;
-  line-height: 1.04;
+  line-height: 1.08;
   margin: 16px 0 12px;
-  max-width: 16ch;
+  /* No ch cap — it was narrower than the card, forcing "Custom AI Solutions &
+     Engineering" onto three lines while its neighbours took two. The card
+     padding is the only constraint the title needs. */
+  text-wrap: balance;
 }
 .division-card p { color: var(--fg-muted); font-size: 15px; line-height: 1.55; max-width: 46ch; }
 .division-tags {
