@@ -371,8 +371,10 @@ section { position: relative; z-index: 2; }
 
 .hero {
   /* Capped so the headline can't swallow a short laptop viewport and push the
-     lede and CTAs past the fold. */
-  min-height: min(100svh, 820px);
+     lede and CTAs past the fold. Held under a full viewport on purpose: the
+     top edge of the overview panel then breaks the fold, which says "keep
+     going" far more plainly than the scroll hint does on its own. */
+  min-height: min(86svh, 760px);
   padding: 96px var(--pad) 64px;
   display: flex;
   flex-direction: column;
