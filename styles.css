@@ -216,10 +216,18 @@ body {
 }
 .nav-brand:hover .brand-mark { transform: translateY(-1px); }
 
+/* Optically centred in the capsule rather than flowed between the brand and
+   the CTA — otherwise the links drift left or right as those two change width
+   from page to page. Taken out of flow so the brand and CTA sit at the edges. */
 .nav-links {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
-  gap: 28px;
+  gap: 30px;
   list-style: none;
+  white-space: nowrap;
 }
 .nav-links a {
   position: relative;
