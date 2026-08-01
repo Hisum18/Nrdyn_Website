@@ -10,6 +10,7 @@
 <meta name="author" content="Nrdyn" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 <link rel="canonical" href="https://nrdyn.com/training" />
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="Nrdyn — LLM-readable site summary" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Nrdyn" />
@@ -31,7 +32,50 @@
 
 <!-- Org -->
 <script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"Organization","name":"Nrdyn","alternateName":["NRDYN"],"url":"https://nrdyn.com/","logo":"https://nrdyn.com/logo.png","email":"info@nrdyn.com","sameAs":["https://www.linkedin.com/company/nrdyn","https://x.com/nrdyn","https://github.com/nrdyn","https://www.crunchbase.com/organization/nrdyn","https://www.youtube.com/@nrdyn"] }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nrdyn.com/#organization",
+      "name": "Nrdyn",
+      "url": "https://nrdyn.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nrdyn.com/training#webpage",
+      "url": "https://nrdyn.com/training",
+      "name": "Nrdyn — RHCSA, CCNA, AWS & NVIDIA AI Certification Training",
+      "description": "Nrdyn's academy delivers hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (Agentic AI Professional), AWS (Solutions Architect Associate SAA-C03), and Google Cloud, taught by working engineers.",
+      "isPartOf": {
+        "@id": "https://nrdyn.com/#website"
+      },
+      "about": {
+        "@id": "https://nrdyn.com/training#service"
+      },
+      "publisher": {
+        "@id": "https://nrdyn.com/#organization"
+      },
+      "dateModified": "2026-07-31",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nrdyn.com/training#service",
+      "name": "Training & Certifications",
+      "serviceType": "IT certification training",
+      "url": "https://nrdyn.com/training",
+      "description": "Nrdyn's academy delivers hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (Agentic AI Professional), AWS (Solutions Architect Associate SAA-C03), and Google Cloud, taught by working engineers.",
+      "provider": {
+        "@id": "https://nrdyn.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Worldwide"
+      }
+    }
+  ]
+}
 </script>
 <!-- Breadcrumb -->
 <script type="application/ld+json">
@@ -43,18 +87,18 @@
 <!-- Courses (Course + CourseInstance each) -->
 <script type="application/ld+json">
 { "@context":"https://schema.org","@type":"ItemList","itemListElement":[
-  {"@type":"Course","name":"RHCSA Certification Training (EX200)","description":"Hands-on Red Hat Certified System Administrator training covering Linux administration, storage, users, services, and SELinux, with exam-style labs.","provider":{"@type":"Organization","name":"Nrdyn","sameAs":"https://nrdyn.com/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT40H"}},
-  {"@type":"Course","name":"RHCE Training Course (EX294)","description":"Red Hat Certified Engineer training focused on automation with Ansible, advanced system administration, and the EX294 performance exam.","provider":{"@type":"Organization","name":"Nrdyn","sameAs":"https://nrdyn.com/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT40H"}},
-  {"@type":"Course","name":"Red Hat Ansible Automation Training","description":"Practical Ansible training: playbooks, roles, inventories, and automation patterns for real infrastructure at scale.","provider":{"@type":"Organization","name":"Nrdyn","sameAs":"https://nrdyn.com/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT24H"}},
-  {"@type":"Course","name":"CCNA Certification Training (200-301)","description":"Cisco Certified Network Associate training covering networking fundamentals, IP connectivity, security, and automation for the 200-301 exam.","provider":{"@type":"Organization","name":"Nrdyn","sameAs":"https://nrdyn.com/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT60H"}},
-  {"@type":"Course","name":"NVIDIA Agentic AI Professional Certification Training","description":"Training for the NVIDIA Agentic AI Professional certification: building, deploying, and operating agentic AI systems on NVIDIA's stack.","provider":{"@type":"Organization","name":"Nrdyn","sameAs":"https://nrdyn.com/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT32H"}},
-  {"@type":"Course","name":"AWS Solutions Architect Associate Course (SAA-C03)","description":"AWS Certified Solutions Architect Associate training covering core AWS services, well-architected design, security, and cost optimization.","provider":{"@type":"Organization","name":"Nrdyn","sameAs":"https://nrdyn.com/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT40H"}},
-  {"@type":"Course","name":"GCP Certification Training","description":"Google Cloud certification training spanning Associate Cloud Engineer and Professional Cloud Architect tracks with hands-on labs.","provider":{"@type":"Organization","name":"Nrdyn","sameAs":"https://nrdyn.com/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT40H"}}
+  {"@type":"Course","name":"RHCSA Certification Training (EX200)","description":"Hands-on Red Hat Certified System Administrator training covering Linux administration, storage, users, services, and SELinux, with exam-style labs.","provider":{"@id":"https://nrdyn.com/#organization"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT40H"}},
+  {"@type":"Course","name":"RHCE Training Course (EX294)","description":"Red Hat Certified Engineer training focused on automation with Ansible, advanced system administration, and the EX294 performance exam.","provider":{"@id":"https://nrdyn.com/#organization"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT40H"}},
+  {"@type":"Course","name":"Red Hat Ansible Automation Training","description":"Practical Ansible training: playbooks, roles, inventories, and automation patterns for real infrastructure at scale.","provider":{"@id":"https://nrdyn.com/#organization"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT24H"}},
+  {"@type":"Course","name":"CCNA Certification Training (200-301)","description":"Cisco Certified Network Associate training covering networking fundamentals, IP connectivity, security, and automation for the 200-301 exam.","provider":{"@id":"https://nrdyn.com/#organization"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT60H"}},
+  {"@type":"Course","name":"NVIDIA Agentic AI Professional Certification Training","description":"Training for the NVIDIA Agentic AI Professional certification: building, deploying, and operating agentic AI systems on NVIDIA's stack.","provider":{"@id":"https://nrdyn.com/#organization"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT32H"}},
+  {"@type":"Course","name":"AWS Solutions Architect Associate Course (SAA-C03)","description":"AWS Certified Solutions Architect Associate training covering core AWS services, well-architected design, security, and cost optimization.","provider":{"@id":"https://nrdyn.com/#organization"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT40H"}},
+  {"@type":"Course","name":"GCP Certification Training","description":"Google Cloud certification training spanning Associate Cloud Engineer and Professional Cloud Architect tracks with hands-on labs.","provider":{"@id":"https://nrdyn.com/#organization"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":["online","onsite"],"courseWorkload":"PT40H"}}
 ]}
 </script>
 <!-- FAQ -->
 <script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{ "@context":"https://schema.org","@type":"FAQPage","@id":"https://nrdyn.com/training#faq","isPartOf":{"@id":"https://nrdyn.com/training#webpage"},"mainEntity":[
   {"@type":"Question","name":"What is the best RHCSA training course?","acceptedAnswer":{"@type":"Answer","text":"The best RHCSA training is hands-on and exam-aligned. Nrdyn's RHCSA course (EX200) is taught by working Linux engineers using exam-style labs covering administration, storage, users, services, and SELinux, so you practice the exact tasks the performance exam tests."}},
   {"@type":"Question","name":"How long does it take to get CCNA certified?","acceptedAnswer":{"@type":"Answer","text":"Most candidates take 8 to 12 weeks to prepare for the CCNA 200-301 exam with consistent study. Nrdyn's CCNA course delivers roughly 60 hours of instruction plus labs, and learners with networking experience often move faster."}},
   {"@type":"Question","name":"Where can I get NVIDIA Agentic AI certification training?","acceptedAnswer":{"@type":"Answer","text":"Nrdyn offers NVIDIA Agentic AI Professional certification training: a hands-on program on building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who deploy agents in production."}},
@@ -69,7 +113,7 @@
 <link rel="stylesheet" href="pages.css" />
 <link rel="stylesheet" href="training.css" />
 
-<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script defer src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 
 <!-- Content must never depend on JS to be visible: without it the
      IntersectionObserver in boot.js never fires and .reveal stays at
@@ -270,11 +314,11 @@
   <div class="footer-base"><span>© 2026 Nrdyn. All rights reserved.</span><span>One brand · Four divisions</span></div>
 </footer>
 
-<script src="scene.js"></script>
+<script defer src="scene.js"></script>
 <script>
 window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{ "variant": "neural", "theme": "dark", "accent": "#1F8A5B", "speed": 0.7, "intensity": 0.85 }/*EDITMODE-END*/;
 </script>
-<script src="boot.js"></script>
+<script defer src="boot.js"></script>
 
 
 <!-- Design tweaks panel — internal tool. Loaded only with ?tweaks=1 so visitors

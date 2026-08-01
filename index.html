@@ -11,6 +11,7 @@
 <meta name="author" content="Nrdyn" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <link rel="canonical" href="https://nrdyn.com/" />
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="Nrdyn — LLM-readable site summary" />
 
 <!-- ─── Open Graph ─── -->
 <meta property="og:type" content="website" />
@@ -39,70 +40,85 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Nrdyn",
-  "alternateName": ["NRDYN", "Nrdyn Inc."],
-  "url": "https://nrdyn.com/",
-  "logo": "https://nrdyn.com/logo.png",
-  "image": "https://nrdyn.com/og-image.png",
-  "description": "Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product.",
-  "foundingDate": "2024",
-  "email": "info@nrdyn.com",
-  "areaServed": "Worldwide",
-  "sameAs": [
-    "https://www.linkedin.com/company/nrdyn",
-    "https://x.com/nrdyn",
-    "https://github.com/nrdyn",
-    "https://www.crunchbase.com/organization/nrdyn",
-    "https://www.youtube.com/@nrdyn",
-    "https://www.instagram.com/nrdyn",
-    "https://www.facebook.com/nrdyn"
-  ],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "email": "info@nrdyn.com",
-    "contactType": "Sales",
-    "availableLanguage": ["English"]
-  },
-  "knowsAbout": [
-    "Custom AI Agents",
-    "Agentic AI Development",
-    "AI Infrastructure",
-    "System Engineering",
-    "Network Engineering",
-    "AI Observability",
-    "Cloud Consulting",
-    "DevOps Training",
-    "Red Hat Certification",
-    "Cisco CCNA",
-    "AWS Certification",
-    "Digital Marketing",
-    "SEO",
-    "IRS Audit Software"
-  ],
-  "department": [
-    { "@type": "Organization", "name": "Nrdyn Custom AI Solutions", "url": "https://nrdyn.com/custom-ai-solutions" },
-    { "@type": "Organization", "name": "Nrdyn Training & Certifications", "url": "https://nrdyn.com/training" },
-    { "@type": "Organization", "name": "Nrdyn Digital Marketing", "url": "https://nrdyn.com/digital-marketing" },
-    { "@type": "Organization", "name": "Aldyn by Nrdyn", "url": "https://nrdyn.com/aldyn" }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nrdyn.com/#organization",
+      "name": "Nrdyn",
+      "alternateName": ["NRDYN"],
+      "url": "https://nrdyn.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://nrdyn.com/#logo",
+        "url": "https://nrdyn.com/logo.png",
+        "width": 512,
+        "height": 512,
+        "caption": "Nrdyn"
+      },
+      "image": { "@id": "https://nrdyn.com/#logo" },
+      "description": "Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product.",
+      "foundingDate": "2024",
+      "email": "info@nrdyn.com",
+      "areaServed": { "@type": "Place", "name": "Worldwide" },
+      "sameAs": [
+        "https://github.com/aldyn-nrdyn"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "info@nrdyn.com",
+        "contactType": "sales",
+        "availableLanguage": ["English"]
+      },
+      "knowsAbout": [
+        "Custom AI Agents",
+        "Agentic AI Development",
+        "AI Infrastructure",
+        "System Engineering",
+        "Network Engineering",
+        "AI Observability",
+        "Cloud Consulting",
+        "DevOps Training",
+        "Red Hat Certification",
+        "Cisco CCNA",
+        "AWS Certification",
+        "Digital Marketing",
+        "SEO",
+        "IRS Audit Software"
+      ],
+      "department": [
+        { "@id": "https://nrdyn.com/custom-ai-solutions#service" },
+        { "@id": "https://nrdyn.com/training#service" },
+        { "@id": "https://nrdyn.com/digital-marketing#service" }
+      ],
+      "owns": { "@id": "https://nrdyn.com/aldyn#software" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nrdyn.com/#website",
+      "name": "Nrdyn",
+      "alternateName": "NRDYN",
+      "url": "https://nrdyn.com/",
+      "publisher": { "@id": "https://nrdyn.com/#organization" },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": { "@type": "EntryPoint", "urlTemplate": "https://nrdyn.com/?q={search_term_string}" },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nrdyn.com/#webpage",
+      "url": "https://nrdyn.com/",
+      "name": "Nrdyn — Custom AI, Training, Marketing & Aldyn Software",
+      "description": "Nrdyn is one company with four divisions: custom AI solutions, AI/DevOps/cloud training and certifications, a digital marketing agency, and the Aldyn IRS-audit software.",
+      "isPartOf": { "@id": "https://nrdyn.com/#website" },
+      "about": { "@id": "https://nrdyn.com/#organization" },
+      "primaryImageOfPage": { "@id": "https://nrdyn.com/#logo" },
+      "dateModified": "2026-07-31",
+      "inLanguage": "en-US"
+    }
   ]
-}
-</script>
-
-<!-- ─── JSON-LD: WebSite + SearchAction ─── -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Nrdyn",
-  "alternateName": "NRDYN",
-  "url": "https://nrdyn.com/",
-  "publisher": { "@type": "Organization", "name": "Nrdyn" },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": { "@type": "EntryPoint", "urlTemplate": "https://nrdyn.com/?q={search_term_string}" },
-    "query-input": "required name=search_term_string"
-  }
 }
 </script>
 
@@ -111,6 +127,9 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "@id": "https://nrdyn.com/#faq",
+  "isPartOf": { "@id": "https://nrdyn.com/#webpage" },
+  "about": { "@id": "https://nrdyn.com/#organization" },
   "mainEntity": [
     {
       "@type": "Question",
@@ -138,7 +157,7 @@
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="pages.css" />
 
-<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script defer src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 
 <!-- Content must never depend on JS to be visible: without it the
      IntersectionObserver in boot.js never fires and .reveal stays at
@@ -436,7 +455,7 @@
 </footer>
 
 <!-- ─── 3D scene ─── -->
-<script src="scene.js"></script>
+<script defer src="scene.js"></script>
 
 <script>
 window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
@@ -449,7 +468,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 </script>
 
 
-<script src="boot.js"></script>
+<script defer src="boot.js"></script>
 
 
 <!-- Design tweaks panel — internal tool. Loaded only with ?tweaks=1 so visitors
