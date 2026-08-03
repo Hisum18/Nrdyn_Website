@@ -11,6 +11,15 @@
       nav.classList.toggle('is-scrolled', window.scrollY > 24);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       nav.style.setProperty('--scroll-progress', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
+
+      // Pull the 3D scene back as soon as body copy starts scrolling over it.
+      // The hero is the only screen with nothing but a headline on top of the
+      // canvas, so it keeps the scene at full strength; everything past it
+      // settles at a third. Without this the particles read as specks sitting
+      // on the words rather than as depth behind them.
+      const past = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.8)));
+      document.documentElement.style.setProperty('--scene-fade', (1 - 0.66 * past).toFixed(3));
+
       ticking = false;
     }
     window.addEventListener('scroll', function () {
@@ -112,6 +121,25 @@
       });
     }, { threshold: 0.12 });
     targets.forEach(el => io.observe(el));
+
+    // Reloading part-way down the page restores the scroll position before the
+    // canvas and webfonts have settled the layout, and elements that end up on
+    // screen after that reflow can miss their intersection entirely — the
+    // section stays at opacity 0 and the visitor gets a blank screen until they
+    // happen to scroll. Sweeping once everything has loaded closes that gap.
+    // The threshold is deliberately ignored here: if any part of the element is
+    // on screen it has already been seen, so there is nothing left to animate.
+    function sweep() {
+      targets.forEach(el => {
+        if (el.classList.contains('in')) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          el.classList.add('in');
+          io.unobserve(el);
+        }
+      });
+    }
+    window.addEventListener('load', sweep);
   })();
 
   const canvas = document.getElementById('scene');

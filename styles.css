@@ -82,31 +82,22 @@ body {
   height: 100% !important;
   display: block;
   /* The scene is atmosphere, not content. Holding it back keeps the geometry
-     from competing with body copy that sits directly over it. */
-  opacity: 0.6;
+     from competing with body copy that sits directly over it.
+     --scene-fade is driven by scroll in boot.js: the hero gets the scene at
+     full strength because nothing but the headline sits over it, and it drops
+     away once real body copy scrolls in. Particles were landing on top of
+     words in the FAQ and the manifesto. */
+  opacity: calc(0.6 * var(--scene-fade, 1));
+  transition: opacity 200ms linear;
 }
 
-/* ─── Readability scrim ─── */
-/* Text that sits over the 3D scene carries a soft local wash of the page
-   background, so the dark geometry can never pass behind a headline and eat
-   its contrast. Painted as the element's own background (not a z-index:-1
-   pseudo-element, which would slip behind the fixed canvas). The scene stays
-   fully visible around the edges of each block. */
-.section-head,
-.manifesto-quote,
-.manifesto-body,
-.hero h1,
-.hero .lede,
-.cta h2,
-.cta > p {
-  background: radial-gradient(
-    ellipse 76% 78% at 50% 50%,
-    var(--bg) 0%,
-    color-mix(in oklab, var(--bg) 90%, transparent) 42%,
-    color-mix(in oklab, var(--bg) 58%, transparent) 68%,
-    transparent 86%
-  );
-}
+/* Text over the scene used to carry a local wash of the page background as a
+   readability scrim. It is gone: --scene-fade holds the canvas back far enough
+   that there is nothing left to hide, and the wash was darker than the page
+   around it, so it read as a black rectangle behind every heading rather than
+   as a halo. The hero headline's mask-image had been concealing that on the
+   one element where it was still visible — mask-image clips an element's
+   background as well as its text — so removing the mask exposed it there too. */
 
 /* Soft vignette / atmosphere */
 .atmosphere {
@@ -582,11 +573,10 @@ section { position: relative; z-index: 2; }
   letter-spacing: -0.04em;
   max-width: 15ch;
   margin-bottom: 24px;
-  /* A whisper of a fade off the last baseline. Held at 92% deliberately: the
-     reference cuts in at 80%, which on a three-line headline starts eating the
-     final line rather than softening it. */
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%);
+  /* The reference fades the headline off its last baseline. Dropped here: at
+     four lines the fade lands inside the final line instead of below it, so
+     "ships software." rendered visibly washed out and read as a bug rather
+     than as a flourish. */
 }
 .hero h1 .accent {
   background: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 60%, var(--accent) 100%);
@@ -847,8 +837,11 @@ section { position: relative; z-index: 2; }
   position: relative;
   display: flex;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  /* Wide fades. At 18/82 a partial word still sat at ~30% alpha against the
+     card edge — bright enough to read "Infras" and look like a clipping bug
+     rather than an item on its way out. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 26%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 26%, #000 74%, transparent 100%);
 }
 .marquee-track {
   display: flex;
@@ -880,7 +873,7 @@ section { position: relative; z-index: 2; }
 .section-head {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 120px var(--pad) 56px;
+  padding: 96px var(--pad) 48px;
   display: grid;
   /* Weighted toward the headline and tightened, so the lede reads as its
      subtitle rather than as a detached second column. */
@@ -912,8 +905,11 @@ section { position: relative; z-index: 2; }
 }
 .section-head h2 em {
   font-style: normal;
-  font-weight: 300;
-  color: var(--fg-muted);
+  /* 300 against the 600 of the first clause dropped the second half far enough
+     that it read as disabled rather than de-emphasised — at 76px the weight
+     difference alone carries the contrast, so the colour no longer has to. */
+  font-weight: 400;
+  color: color-mix(in oklab, var(--fg) 84%, transparent);
 }
 .section-head .lede {
   font-size: clamp(15px, 1.2vw, 18px);
@@ -1127,7 +1123,7 @@ section { position: relative; z-index: 2; }
 .manifesto {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 80px var(--pad) 200px;
+  padding: 72px var(--pad) 132px;
   position: relative;
 }
 .manifesto-quote {
@@ -1224,7 +1220,7 @@ section { position: relative; z-index: 2; }
 
 /* ─── CTA ─── */
 .cta {
-  padding: 200px var(--pad);
+  padding: 148px var(--pad);
   text-align: center;
   position: relative;
 }
@@ -1409,7 +1405,7 @@ footer {
 .faq {
   max-width: 980px;
   margin: 0 auto;
-  padding: 0 var(--pad) 160px;
+  padding: 0 var(--pad) 120px;
 }
 .faq-list {
   margin-top: 48px;
