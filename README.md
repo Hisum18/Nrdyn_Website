@@ -37,10 +37,16 @@ in-page tweaks panel.
 Serve the folder over HTTP rather than opening the files via `file://`:
 
 ```bash
-python3 -m http.server 8000
+python3 serve.py
 ```
 
-Then visit <http://localhost:8000>.
+Then visit <http://localhost:8121>.
+
+Use `serve.py` rather than `python3 -m http.server`. The stdlib server sends
+`Last-Modified` but no `Cache-Control` and no `ETag`, so the browser falls back
+to heuristic freshness and reuses files without revalidating — edits look like
+they haven't taken and you end up debugging a page that no longer exists.
+`serve.py` sends `no-store` on every response.
 
 ## A note on internal links
 
