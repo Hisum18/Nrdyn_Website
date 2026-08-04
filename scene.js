@@ -12,15 +12,15 @@
   let scroll = 0;
   let state = {
     variant: 'agent',
-    accent: '#7A8BFF',
+    accent: '#C98A5E',
     theme: 'dark',
     speed: 1,
     intensity: 1,
   };
 
   const COLORS = {
-    accent: new THREE.Color('#7A8BFF'),
-    accent2: new THREE.Color('#FFB07A'),
+    accent: new THREE.Color('#C98A5E'),
+    accent2: new THREE.Color('#8FA8C4'),
   };
 
   function init(canvas) {

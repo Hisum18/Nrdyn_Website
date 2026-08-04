@@ -1,15 +1,19 @@
 @charset "UTF-8";
 /* nrdyn 3D landing — Apple-inspired editorial scroll */
 
+/* Warm neutral ground. The greys carry a red bias rather than the blue one a
+   default dark theme lands on, and the page sits a little off pure black so
+   surfaces have somewhere to separate to. The accent is a terracotta with a
+   cool slate blue as its counterweight — warm leads, cool supports. */
 :root {
-  --bg: #050507;
-  --bg-2: #0a0a0d;
-  --fg: #f5f5f7;
-  --fg-muted: rgba(245, 245, 247, 0.76);
-  --fg-dim: rgba(245, 245, 247, 0.6);
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #7A8BFF;
-  --accent-2: #FFB07A;
+  --bg: #0B0A0A;
+  --bg-2: #141212;
+  --fg: #F4F1EC;
+  --fg-muted: rgba(244, 241, 236, 0.76);
+  --fg-dim: rgba(244, 241, 236, 0.58);
+  --line: rgba(244, 241, 236, 0.10);
+  --accent: #C98A5E;
+  --accent-2: #8FA8C4;
   --max: 1280px;
   --pad: clamp(20px, 4vw, 64px);
   --font-display: "Helvetica Neue", Helvetica, Arial, "system-ui", sans-serif;
@@ -19,12 +23,12 @@
 }
 
 html.theme-light {
-  --bg: #f5f5f7;
-  --bg-2: #ffffff;
-  --fg: #050507;
-  --fg-muted: rgba(5, 5, 7, 0.74);
-  --fg-dim: rgba(5, 5, 7, 0.6);
-  --line: rgba(0, 0, 0, 0.08);
+  --bg: #F4F1EC;
+  --bg-2: #FFFFFF;
+  --fg: #14100E;
+  --fg-muted: rgba(20, 16, 14, 0.74);
+  --fg-dim: rgba(20, 16, 14, 0.58);
+  --line: rgba(20, 16, 14, 0.10);
 }
 
 /* ─── Screen-reader only (for AI/SEO crawlers) ─── */
@@ -158,9 +162,46 @@ body {
   /* High opacity on purpose: at 74% the buttons and headings sliding under the
      bar stayed legible through it and read as a floating popup. */
   background: color-mix(in oklab, var(--bg) 88%, transparent);
-  border-color: var(--line);
+  border-color: transparent;
   box-shadow: 0 14px 40px color-mix(in oklab, #000 40%, transparent);
 }
+
+/* Flexible capsule edge.
+   A 1px gradient ring drawn as a masked pseudo-element rather than a flat
+   border, so the edge can carry light instead of sitting at one uniform value.
+   The bright arc is positioned by --scroll-progress, which boot.js already
+   maintains, so the highlight travels around the capsule as the page moves —
+   the border reads as responding to the scroll rather than decorating it.
+   Painted behind the contents, and inert to the pointer. */
+.nav-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--fg) 6%, transparent) 0%,
+    color-mix(in oklab, var(--fg) 6%, transparent)
+      calc(var(--scroll-progress, 0) * 100% - 22%),
+    color-mix(in oklab, var(--accent) 70%, transparent)
+      calc(var(--scroll-progress, 0) * 100%),
+    color-mix(in oklab, var(--accent-2) 46%, transparent)
+      calc(var(--scroll-progress, 0) * 100% + 12%),
+    color-mix(in oklab, var(--fg) 6%, transparent)
+      calc(var(--scroll-progress, 0) * 100% + 30%),
+    color-mix(in oklab, var(--fg) 6%, transparent) 100%
+  );
+  /* Ring, not fill: paint the padding box and knock the content box back out. */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 460ms ease;
+  pointer-events: none;
+}
+.nav.is-scrolled .nav-inner::before { opacity: 1; }
 
 /* ─── Anchor offset ─── */
 /* Every in-page link (#services, #faq, #divisions, #courses, #features) landed
@@ -475,94 +516,11 @@ section { position: relative; z-index: 2; }
     transparent 100%
   );
 }
-
-/* The hero cascade. Each step is ~100ms behind the last, so the eye is led
-   down the block in the reading order rather than everything arriving at once. */
-.hero .hero-eyebrow { --rise-delay: 40ms; }
 .hero h1 { --rise-delay: 150ms; }
 .hero p.lede { --rise-delay: 260ms; }
 .hero .hero-ctas { --rise-delay: 370ms; }
 .hero-aside > .glass-card:nth-of-type(1) { --rise-delay: 480ms; }
 .hero-aside > .glass-card:nth-of-type(2) { --rise-delay: 580ms; }
-
-.hero-eyebrow {
-  font-family: var(--font-editorial);
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  letter-spacing: -0.005em;
-  text-transform: none;
-  color: var(--fg-muted);
-  text-decoration: none;
-  margin-bottom: 28px;
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  /* Tight on the right so the arrow capsule sits flush inside the pill. */
-  padding: 5px 5px 5px 17px;
-  border-radius: 999px;
-  border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--bg) 50%, transparent);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 6px 22px color-mix(in oklab, #000 26%, transparent);
-  white-space: nowrap;
-  max-width: 92vw;
-  transition: background 300ms ease, border-color 300ms ease, color 300ms ease;
-}
-.hero-eyebrow:hover {
-  color: var(--fg);
-  background: color-mix(in oklab, var(--bg-2) 92%, transparent);
-  border-color: color-mix(in oklab, var(--fg) 20%, transparent);
-}
-/* Hairline between the label and the affordance. */
-.hero-eyebrow .hero-eyebrow-rule {
-  width: 1px;
-  height: 17px;
-  flex: none;
-  background: color-mix(in oklab, var(--fg) 22%, transparent);
-}
-/* A one-cell window over a two-arrow track. On hover the track slides right,
-   so the arrow you were looking at leaves and an identical one enters behind
-   it — a continuous nudge rather than a jump. */
-.hero-eyebrow .hero-eyebrow-arrow {
-  width: 26px;
-  height: 26px;
-  flex: none;
-  overflow: hidden;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--fg) 12%, transparent);
-  transition: background 500ms ease;
-}
-.hero-eyebrow:hover .hero-eyebrow-arrow {
-  background: color-mix(in oklab, var(--fg) 20%, transparent);
-}
-.hero-eyebrow .hero-eyebrow-arrow > span {
-  display: flex;
-  width: 52px;
-  transform: translateX(-50%);
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.hero-eyebrow:hover .hero-eyebrow-arrow > span { transform: translateX(0); }
-.hero-eyebrow .hero-eyebrow-arrow > span > span {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  line-height: 1;
-  color: var(--fg);
-}
-.hero-eyebrow .hero-eyebrow-label {
-  position: relative;
-  top: 1px;
-}
-.hero-eyebrow .dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-}
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 700;
@@ -710,7 +668,6 @@ section { position: relative; z-index: 2; }
    its own border. */
 .btn-frame .btn-primary:hover { transform: none; }
 
-
 /* ─── Glass cards ─── */
 /* Frosted panels sitting over the 3D scene, which is what they sample through
    backdrop-filter — the geometry drifting behind them is the whole point. The
@@ -789,13 +746,6 @@ section { position: relative; z-index: 2; }
   transition: background 220ms ease, color 220ms ease;
 }
 .glass-list a:hover { background: color-mix(in oklab, var(--fg) 8%, transparent); color: var(--fg); }
-.glass-list i {
-  font-family: var(--font-mono);
-  font-style: normal;
-  font-size: 11px;
-  color: var(--fg-dim);
-  flex: none;
-}
 .glass-list span { flex: 1; min-width: 0; }
 .glass-list em {
   font-style: normal;
@@ -910,7 +860,6 @@ section { position: relative; z-index: 2; }
   to { transform: translateX(-33.3333%); }
 }
 
-
 /* ─── Section heading ─── */
 .section-head {
   max-width: var(--max);
@@ -923,19 +872,19 @@ section { position: relative; z-index: 2; }
   gap: 32px;
   align-items: end;
 }
+/* Section kicker. Was monospace, uppercase, widely tracked, and prefixed with a
+   little accent rule — a combination that has become shorthand for
+   machine-generated layout. It is the page's own typeface now, at a normal
+   weight and modest tracking, with no ornament in front of it. It still labels
+   the section; it just no longer announces itself. */
 .section-head .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-  margin-bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.section-head .eyebrow::before {
-  content: ""; width: 24px; height: 1px; background: var(--accent);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--fg-dim);
+  margin-bottom: 18px;
 }
 .section-head h2 {
   font-family: var(--font-display);

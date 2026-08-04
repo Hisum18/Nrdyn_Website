@@ -2,32 +2,6 @@
 /* pages.css — shared components for Nrdyn division & product pages
    Builds on styles.css (variables, nav, hero, buttons, faq, compare, reveal). */
 
-/* ─── Breadcrumb (inner pages) ─── */
-.breadcrumb {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 96px var(--pad) 0;
-  position: relative;
-  z-index: 2;
-}
-.breadcrumb ol {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-}
-.breadcrumb a { color: var(--fg-muted); text-decoration: none; }
-.breadcrumb a:hover { color: var(--fg); }
-.breadcrumb li::after { content: "/"; margin-left: 8px; color: var(--fg-dim); opacity: 0.5; }
-.breadcrumb li:last-child::after { content: ""; }
-.breadcrumb li[aria-current] { color: var(--accent); }
-
 /* ─── Nav dropdown (Divisions) ─── */
 .nav-links li.has-menu { position: relative; }
 .nav-menu {
@@ -123,13 +97,6 @@
   pointer-events: none;
 }
 .division-card:hover::after { opacity: 1; }
-.division-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-}
 .division-card h3 {
   font-family: var(--font-display);
   font-weight: 600;
@@ -180,8 +147,9 @@
 .svc-list { display: flex; flex-direction: column; gap: 16px; margin-top: 56px; }
 .svc-row {
   display: grid;
-  grid-template-columns: 64px 1.1fr 1fr;
-  gap: 32px;
+  /* Two columns, not three — the 64px gutter held the "01"–"06" markers. */
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(24px, 3vw, 44px);
   align-items: start;
   padding: 40px;
   border-radius: 22px;
@@ -191,13 +159,6 @@
   transition: border-color 400ms ease, transform 400ms cubic-bezier(0.2,0.7,0.2,1);
 }
 .svc-row:hover { border-color: color-mix(in oklab, var(--fg) 16%, transparent); transform: translateY(-2px); }
-.svc-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-  padding-top: 6px;
-}
 .svc-head h3 {
   font-family: var(--font-display);
   font-weight: 600;
@@ -401,7 +362,9 @@ body:has(.page-hero-grid) .scene-stage canvas {
 .page-hero-grid {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 40px var(--pad) 96px;
+  /* The breadcrumb above used to supply the clearance under the fixed header.
+     With it gone the hero owns its own top space, matched to the homepage. */
+  padding: clamp(112px, 15vh, 156px) var(--pad) 96px;
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(28px, 4vw, 56px);
@@ -431,18 +394,18 @@ body:has(.page-hero-grid) .scene-stage canvas {
   max-width: 15ch;
 }
 .page-hero-grid > .page-hero .lede { max-width: 52ch; }
+/* The "Division 01 · Engineering" kicker this styled is gone. The rule stays for
+   any remaining hero kicker, matched to the section kickers rather than set in
+   tracked-out monospace with an accent rule in front of it. */
 .page-hero .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--fg-dim);
+  margin-bottom: 18px;
 }
-.page-hero .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--accent); }
 .page-hero h1 {
   font-family: var(--font-display);
   font-weight: 600;

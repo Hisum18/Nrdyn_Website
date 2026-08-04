@@ -10,8 +10,6 @@ Last modified: 2026-08-03
 
 Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product for IRS tax audits. Contact info@nrdyn.com.
 
-One company  ·  Four divisions
-
 # Nrdyn builds AI, trains teams, grows brands & ships software.
 
 Nrdyn is a technology company with four divisions: custom AI solutions and engineering, AI & DevOps training and certifications, a digital marketing agency, and Aldyn — our AI software for IRS tax audits. One accountable partner for the work most companies juggle across four vendors.
@@ -24,13 +22,13 @@ Four divisions
 
 One accountable partner
 
-- 01 Custom AI Solutions
+- Custom AI Solutions
 
-- 02 Training & Certifications
+- Training & Certifications
 
-- 03 Digital Marketing
+- Digital Marketing
 
-- 04 Aldyn
+- Aldyn
 
 Build Engineering
 
@@ -52,8 +50,6 @@ The divisions
 
 Each division stands on its own — and together they cover the full arc from strategy and software to the infrastructure and growth behind it.
 
-01 — Engineering
-
 ### Custom AI Solutions & Engineering
 
 Custom AI agents and the infrastructure to run them: system and network engineering, observability, and cloud — built and secured end-to-end.
@@ -61,8 +57,6 @@ Custom AI agents and the infrastructure to run them: system and network engineer
 AI agents Infrastructure Cloud Observability
 
 Explore Custom AI
-
-02 — Academy
 
 ### Training & Certifications
 
@@ -72,8 +66,6 @@ Red Hat CCNA AWS NVIDIA
 
 Explore Training
 
-03 — Agency
-
 ### Digital Marketing Agency
 
 Full-service growth: website design, SEO, paid ads, social, content, email, branding, conversion optimization, and lead generation.
@@ -81,8 +73,6 @@ Full-service growth: website design, SEO, paid ads, social, content, email, bran
 SEO PPC Web design Content
 
 Explore Marketing
-
-04 — Product
 
 ### Aldyn — IRS Audit Software
 
@@ -152,8 +142,6 @@ Or reach us directly at info@nrdyn.com
 Source: https://nrdyn.com/custom-ai-solutions
 Last modified: 2026-08-03
 
-Division 01 · Engineering
-
 # Custom AI agents, engineered end-to-end.
 
 Nrdyn designs, builds, and deploys custom AI agents — and the AI infrastructure, system engineering, networking, observability, and cloud that keep them running. One team owns the agent and the stack beneath it.
@@ -175,8 +163,6 @@ Capabilities
 
 Six disciplines that usually live in six different vendors. Nrdyn delivers them as one continuous engineering practice.
 
-01
-
 ### Custom AI agent development
 
 Custom AI agents are software agents built for your business that handle inquiries, analyze data, and execute tasks 24/7.
@@ -186,8 +172,6 @@ We design the agent's tools, memory, and guardrails, then deploy it directly int
 - Workflow automation & task execution
 - Inquiry triage and intelligent routing
 - Data-analysis agents with evaluation & guardrails
-
-02
 
 ### AI infrastructure
 
@@ -199,8 +183,6 @@ We provision and harden the environment your agents depend on, sized for real wo
 - High-availability architecture
 - Capacity planning for AI workloads
 
-03
-
 ### System engineering
 
 System engineering covers server provisioning, administration, hardening, and zero-trust security for production systems.
@@ -210,8 +192,6 @@ We stand up and lock down the servers your AI runs on — enterprise firewalls, 
 - Server provisioning & administration
 - Hardening & zero-trust policy
 - Identity & access controls
-
-04
 
 ### Network engineering
 
@@ -223,8 +203,6 @@ We design redundant data paths and balance traffic so latency stays low and the 
 - Load balancing for AI traffic
 - Latency budgeting & routing
 
-05
-
 ### AI observability & telemetry
 
 Observability and telemetry is continuous monitoring of metrics, logs, and traces across the AI and infrastructure stack.
@@ -234,8 +212,6 @@ We instrument every layer so issues surface as signals, not outages. Alerting is
 - Metrics, logs & distributed tracing
 - SLO/SLI design for AI services
 - Alerting that doesn't cause fatigue
-
-06
 
 ### Cloud consulting
 
@@ -276,8 +252,6 @@ Train your team
 
 Source: https://nrdyn.com/training
 Last modified: 2026-08-03
-
-Division 02 · Academy
 
 # Get certified in AI, cloud & DevOps.
 
@@ -403,8 +377,6 @@ See AI services
 Source: https://nrdyn.com/digital-marketing
 Last modified: 2026-08-03
 
-Division 03 · Agency
-
 # A digital marketing agency that drives growth.
 
 Nrdyn's digital marketing agency builds growth as one connected system: website design, SEO, paid ads, social, content, email, branding, conversion optimization, analytics, and lead generation — measured against pipeline, not vanity metrics.
@@ -499,8 +471,6 @@ Meet Aldyn
 
 Source: https://nrdyn.com/aldyn
 Last modified: 2026-08-03
-
-Division 04 · Product
 
 # Aldyn: AI software for IRS tax audits.
 

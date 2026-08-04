@@ -260,14 +260,16 @@
     document.documentElement.classList.toggle('theme-light', t.theme === 'light');
     document.documentElement.classList.toggle('theme-dark', t.theme !== 'light');
     document.documentElement.style.setProperty('--accent', t.accent);
-    document.documentElement.style.setProperty('--accent-2',
-      t.accent.toLowerCase() === '#7a8bff' ? '#FFB07A' :
-      t.accent.toLowerCase() === '#1f8a5b' ? '#a8e6c9' :
-      t.accent.toLowerCase() === '#d97757' ? '#ffd7a8' :
-      t.accent.toLowerCase() === '#e94e77' ? '#ffd7a8' :
-      t.accent.toLowerCase() === '#2a9d8f' ? '#a8e6c9' :
-      '#ffffff'
-    );
+    // Each division's accent has a fixed counterweight: warm accents pair with a
+    // cool support and vice versa, so no page ends up gradient-ing warm into warm.
+    const SUPPORT = {
+      '#c98a5e': '#8FA8C4',  // terracotta  -> slate blue   (brand, custom AI)
+      '#9aa86a': '#D9C9A3',  // olive       -> warm sand    (training)
+      '#c4646b': '#E8B79A',  // clay rose   -> soft apricot (marketing)
+      '#6e8fa8': '#C9B8A0',  // slate blue  -> warm stone   (aldyn)
+    };
+    document.documentElement.style.setProperty(
+      '--accent-2', SUPPORT[t.accent.toLowerCase()] || '#C9B8A0');
   }
   window.__applyNrdynTweaks = applyTweaks;
 
