@@ -6,7 +6,7 @@
 ---
 
 Source: https://nrdyn.com/
-Last modified: 2026-07-31
+Last modified: 2026-08-03
 
 Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product for IRS tax audits. Contact info@nrdyn.com.
 
@@ -150,7 +150,7 @@ Or reach us directly at info@nrdyn.com
 ---
 
 Source: https://nrdyn.com/custom-ai-solutions
-Last modified: 2026-07-31
+Last modified: 2026-08-03
 
 Division 01 · Engineering
 
@@ -275,7 +275,7 @@ Train your team
 ---
 
 Source: https://nrdyn.com/training
-Last modified: 2026-07-31
+Last modified: 2026-08-03
 
 Division 02 · Academy
 
@@ -401,7 +401,7 @@ See AI services
 ---
 
 Source: https://nrdyn.com/digital-marketing
-Last modified: 2026-07-31
+Last modified: 2026-08-03
 
 Division 03 · Agency
 
@@ -498,7 +498,7 @@ Meet Aldyn
 ---
 
 Source: https://nrdyn.com/aldyn
-Last modified: 2026-07-31
+Last modified: 2026-08-03
 
 Division 04 · Product
 

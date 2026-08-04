@@ -578,22 +578,56 @@ section { position: relative; z-index: 2; }
      "ships software." rendered visibly washed out and read as a bug rather
      than as a flourish. */
 }
+/* Gradient shimmer.
+   A narrow multi-stop highlight band that sweeps across the word and fades back
+   into the base text colour at its edges, rather than a two-stop gradient
+   sliding under the whole glyph run. The band's saturated core spans
+   ±(--gs-spread-mid * 0.44) and dissolves through a soft mix at ±--gs-spread-mid
+   to plain text at ±--gs-spread. Both variables are set by boot.js after
+   measuring, so the band keeps its proportions at any font size.
+
+   -webkit-text-fill-color rather than `color: transparent`, so `currentColor`
+   in --gs-base still resolves to the real text colour and the band has
+   something to fade into. */
 .hero h1 .accent {
-  background: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 60%, var(--accent) 100%);
-  background-size: 200% 100%;
+  --gs-base: currentColor;
+  --gs-spread: 15px;
+  --gs-spread-mid: 10.8px;
+  background-image: linear-gradient(
+    105deg,
+    var(--gs-base) calc(50% - var(--gs-spread)),
+    color-mix(in oklab, var(--gs-base) 42%, #B6D3EF) calc(50% - var(--gs-spread-mid)),
+    #B6D3EF calc(50% + var(--gs-spread-mid) * -0.4400),
+    #CAD1D7 calc(50% + var(--gs-spread-mid) * -0.3054),
+    #D7CFC8 calc(50% + var(--gs-spread-mid) * -0.2182),
+    #E1CDB9 calc(50% + var(--gs-spread-mid) * -0.1399),
+    #EAC6A5 calc(50% + var(--gs-spread-mid) * -0.0669),
+    #EDB185 calc(50% + var(--gs-spread-mid) *  0.0044),
+    #EF9B62 calc(50% + var(--gs-spread-mid) *  0.0757),
+    #F18F60 calc(50% + var(--gs-spread-mid) *  0.1487),
+    #F48D7A calc(50% + var(--gs-spread-mid) *  0.2270),
+    #F78A94 calc(50% + var(--gs-spread-mid) *  0.3142),
+    #F888A0 calc(50% + var(--gs-spread-mid) *  0.4400),
+    color-mix(in oklab, var(--gs-base) 42%, #F888A0) calc(50% + var(--gs-spread-mid)),
+    var(--gs-base) calc(50% + var(--gs-spread))
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-color: var(--gs-base);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
-  animation: shimmer 8s ease-in-out infinite;
+  -webkit-text-fill-color: transparent;
   display: inline-block;
   font-family: var(--font-editorial);
   font-style: normal;
   font-weight: 400;
   letter-spacing: -0.02em;
 }
-@keyframes shimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+/* Without background-clip:text the transparent fill would erase the word, so
+   the text has to be handed back its normal colour. */
+.no-bg-clip-text .hero h1 .accent {
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
 }
 .hero p.lede {
   max-width: 56ch;
@@ -1326,7 +1360,8 @@ footer {
   .reveal { opacity: 1 !important; transform: none !important; }
   .rise { opacity: 1 !important; filter: none !important; transform: none !important; }
   .marquee-track { animation: none !important; transform: none !important; }
-  .hero h1 .accent { animation: none !important; }
+  /* The shimmer sweep is a Web Animation, gated in boot.js rather than here —
+     the band stays, it just stops travelling. */
 }
 
 /* ─── Comparison table (build vs buy) ─── */
