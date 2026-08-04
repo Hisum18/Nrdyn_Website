@@ -618,6 +618,14 @@ section { position: relative; z-index: 2; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
+  /* background-clip: text paints only inside the background box. The h1 runs at
+     line-height 1, so an inline-block ends at the baseline and the descender of
+     the "y" fell outside it — no gradient painted there, and with a transparent
+     text fill that reads as a chopped-off letter. The padding lengthens the box
+     past the baseline and the negative margin takes the space back so the line
+     doesn't grow. */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
   font-family: var(--font-editorial);
   font-style: normal;
   font-weight: 400;
