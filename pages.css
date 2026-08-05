@@ -751,3 +751,22 @@ body:has(.page-hero-grid) .scene-stage canvas {
   align-items: center;
   gap: 10px;
 }
+
+
+/* ─── Course card CTA ─── */
+/* The cards were <article> with no link anywhere on them: seven certifications
+   and the only way to act on any of them was one mailto: at the foot of the
+   page. Until per-course pages exist this routes to the form. */
+.course-cta {
+  margin-top: 4px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+.course-cta .arrow { transition: transform 200ms ease; }
+.course-card:hover .course-cta .arrow { transform: translateX(4px); }

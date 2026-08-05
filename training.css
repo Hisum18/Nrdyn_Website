@@ -47,11 +47,13 @@
   color: var(--fg-muted);
 }
 
-/* Filter strip */
+/* Filter strip. Sits directly above the results it controls — it used to float
+   in the hero grid, detached from the cards, with no indication of what it had
+   done. */
 .train-filters {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 100px var(--pad) 0;
+  padding: 0 var(--pad) 26px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -73,8 +75,7 @@
   padding: 8px 16px;
   border-radius: 999px;
   border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--bg-2) 50%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--surface-2);
   color: var(--fg-muted);
   cursor: pointer;
   letter-spacing: -0.005em;
@@ -88,6 +89,13 @@
   background: var(--fg);
   color: var(--bg);
   border-color: var(--fg);
+}
+/* Result count, announced politely so filtering is not a silent change. */
+.train-filter-count {
+  flex-basis: 100%;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--fg-dim);
 }
 
 /* Module grid */

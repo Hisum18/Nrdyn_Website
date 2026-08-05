@@ -1,5 +1,44 @@
 // boot.js — shared boot logic for all Nrdyn pages
 (function () {
+  // Course filters (Training). Deliberately outside boot(): that function waits
+  // on Three.js, so filtering used to stop working entirely if the 3D scene was
+  // slow, blocked or absent. Filtering a catalogue has nothing to do with a
+  // canvas.
+  (function initCourseFilters() {
+    const pills = document.querySelectorAll('.train-filter-pill');
+    if (!pills.length) return;
+    const cards = document.querySelectorAll('.course-card[data-cat]');
+    const count = document.querySelector('.train-filter-count');
+    if (!cards.length) return;
+
+    function apply(filter) {
+      let shown = 0;
+      cards.forEach(function (c) {
+        const match = filter === 'all' || c.dataset.cat === filter;
+        c.hidden = !match;
+        if (match) shown++;
+      });
+      if (count) {
+        count.textContent = shown === cards.length
+          ? 'Showing all ' + cards.length + ' certifications'
+          : 'Showing ' + shown + ' of ' + cards.length + ' certifications';
+      }
+    }
+
+    pills.forEach(function (p) {
+      p.addEventListener('click', function () {
+        pills.forEach(function (x) {
+          const on = x === p;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        apply(p.dataset.filter);
+      });
+    });
+
+    apply('all');
+  })();
+
   // Nav state runs before the canvas guard below and is independent of the 3D
   // scene, so the header still behaves if Three.js is slow, blocked, or absent.
   (function initNav() {
@@ -305,19 +344,6 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Optional filter pills (Training page)
-    const pills = document.querySelectorAll('.train-filter-pill');
-    if (pills.length) {
-      const cards = document.querySelectorAll('[data-cat]');
-      pills.forEach(p => {
-        p.addEventListener('click', () => {
-          pills.forEach(x => x.classList.remove('is-active'));
-          p.classList.add('is-active');
-          const f = p.dataset.filter;
-          cards.forEach(c => { c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none'; });
-        });
-      });
-    }
   }
   boot();
 })();
