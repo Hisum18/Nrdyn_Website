@@ -536,5 +536,15 @@
     renderer.render(scene, camera);
   }
 
-  window.nrdynScene = { init, setVariant, setAccent, setTheme, setSpeed, setProgress, setIntensity };
+  // Scrolling past the hero fades the canvas to nothing. Once it is invisible
+  // there is no reason to keep rendering it, so boot.js switches the loop off
+  // and back on rather than paying for frames nobody can see.
+  function setActive(on) {
+    if (on) { startLoop(); return; }
+    if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+  }
+
+  window.nrdynScene = {
+    init, setVariant, setAccent, setTheme, setSpeed, setProgress, setIntensity, setActive,
+  };
 })();

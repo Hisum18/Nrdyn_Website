@@ -104,13 +104,16 @@ body {
   width: 100% !important;
   height: 100% !important;
   display: block;
-  /* The scene is atmosphere, not content. Holding it back keeps the geometry
-     from competing with body copy that sits directly over it.
-     --scene-fade is driven by scroll in boot.js: the hero gets the scene at
-     full strength because nothing but the headline sits over it, and it drops
-     away once real body copy scrolls in. Particles were landing on top of
-     words in the FAQ and the manifesto. */
+  /* The scene belongs to the hero. --scene-fade (boot.js) takes it to zero by
+     the end of the first viewport; the mask below handles the other axis, so
+     the field is strongest at the top of the screen and has already dissolved
+     before it reaches the fold. Between them the canvas never has a visible
+     edge and never sits under body copy. */
   opacity: calc(0.6 * var(--scene-fade, 1));
+  -webkit-mask-image: radial-gradient(125% 110% at 50% 0%,
+    #000 0%, #000 34%, rgba(0, 0, 0, 0.35) 58%, transparent 78%);
+          mask-image: radial-gradient(125% 110% at 50% 0%,
+    #000 0%, #000 34%, rgba(0, 0, 0, 0.35) 58%, transparent 78%);
   transition: opacity 200ms linear;
 }
 

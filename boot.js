@@ -7,18 +7,29 @@
     if (!nav) return;
 
     let ticking = false;
+    let sceneActive = true;
     function update() {
       nav.classList.toggle('is-scrolled', window.scrollY > 24);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       nav.style.setProperty('--scroll-progress', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
 
-      // Pull the 3D scene back as soon as body copy starts scrolling over it.
-      // The hero is the only screen with nothing but a headline on top of the
-      // canvas, so it keeps the scene at full strength; everything past it
-      // settles at a third. Without this the particles read as specks sitting
-      // on the words rather than as depth behind them.
+      // The scene belongs to the hero and nowhere else. It used to settle at a
+      // third of strength and carry on behind every section, which meant card
+      // surfaces were tinted by whatever particles happened to be behind them
+      // and body copy sat on moving specks. It now goes to zero by the end of
+      // the first viewport, and the renderer is stopped once it is invisible
+      // so the rest of the page costs nothing.
       const past = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.8)));
-      document.documentElement.style.setProperty('--scene-fade', (1 - 0.66 * past).toFixed(3));
+      const fade = 1 - past;
+      document.documentElement.style.setProperty('--scene-fade', fade.toFixed(3));
+
+      const wantScene = fade > 0.01;
+      if (wantScene !== sceneActive) {
+        sceneActive = wantScene;
+        if (window.nrdynScene && window.nrdynScene.setActive) {
+          window.nrdynScene.setActive(wantScene);
+        }
+      }
 
       ticking = false;
     }

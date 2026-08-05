@@ -613,3 +613,87 @@ body:has(.page-hero-grid) .scene-stage canvas {
   color: var(--fg-dim);
   border-top: 1px solid var(--line);
 }
+
+/* ─── Platform / logo cloud ─── */
+/* Ported from a React + Framer Motion block; the mechanic is entirely CSS, so
+   none of that came with it. Resting state is a quiet grid. On hover the grid
+   recedes — dims and blurs — while the link underneath scales up out of it, so
+   the row carries a destination without printing a second CTA on the page. */
+.logo-cloud {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 88px) var(--pad) clamp(16px, 3vw, 32px);
+  position: relative;
+  z-index: 2;
+}
+.logo-cloud-title {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--fg-dim);
+  text-align: center;
+  margin-bottom: 34px;
+}
+.logo-cloud-group { position: relative; }
+
+.logo-grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 640px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(28px, 5vw, 56px) clamp(32px, 6vw, 64px);
+  place-items: center;
+  transition: opacity 500ms ease, filter 500ms ease;
+}
+.logo-grid svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+  color: var(--fg-dim);
+  transition: color 500ms ease;
+}
+
+/* The reveal sits over the grid and is inert until the group is hovered. */
+.logo-cloud-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--fg);
+  text-decoration: none;
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+.logo-cloud-group:hover .logo-cloud-reveal,
+.logo-cloud-reveal:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.logo-cloud-group:hover .logo-grid,
+.logo-cloud-group:focus-within .logo-grid {
+  opacity: 0.4;
+  filter: blur(2px);
+}
+.logo-cloud-reveal:focus-visible { opacity: 1; transform: scale(1); pointer-events: auto; }
+.logo-cloud-reveal .arrow { transition: transform 300ms ease; }
+.logo-cloud-group:hover .logo-cloud-reveal .arrow { transform: translateX(3px); }
+
+/* Touch has no hover state, so the grid must never be left dimmed and the
+   link must never be the only way through. Both are always legible here. */
+@media (hover: none) {
+  .logo-cloud-reveal { position: static; opacity: 1; transform: none; pointer-events: auto; margin-top: 28px; }
+  .logo-cloud-group:hover .logo-grid { opacity: 1; filter: none; }
+}
+@media (max-width: 560px) {
+  .logo-grid { grid-template-columns: repeat(3, 1fr); }
+}
