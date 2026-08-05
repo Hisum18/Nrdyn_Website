@@ -770,3 +770,59 @@ body:has(.page-hero-grid) .scene-stage canvas {
 }
 .course-cta .arrow { transition: transform 200ms ease; }
 .course-card:hover .course-cta .arrow { transform: translateX(4px); }
+
+/* ─── Hero aurora ─── */
+/* A radial gradient anchored at 50% 20%: near-black through the middle, warmth
+   appearing further out, back to page ground at the edge — so it reads as a
+   halo behind the headline rather than a coloured panel.
+   The source component drove the breathing by recomputing the gradient string
+   inside a requestAnimationFrame loop, which runs forever whether or not the
+   effect is enabled. Scaling the layer instead is the same motion on the
+   compositor: no repaint, no script, and it stops when the tab does. */
+.hero-aurora {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(560px, 92vh, 900px);
+  /* Negative, so the halo paints above the page background but beneath the
+     canvas at z-index 0. At z-index 1 it covered the particle field entirely
+     and marketing lost the scene the other three pages have. Warmth behind,
+     geometry in front. */
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-aurora::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background: radial-gradient(
+    125% 125% at 50% 20%,
+    var(--bg) 34%,
+    color-mix(in oklab, var(--accent) 26%, var(--bg)) 52%,
+    color-mix(in oklab, var(--accent) 44%, var(--bg)) 64%,
+    color-mix(in oklab, var(--accent-2) 34%, var(--bg)) 78%,
+    color-mix(in oklab, var(--accent-2) 15%, var(--bg)) 90%,
+    var(--bg) 100%
+  );
+  transform-origin: 50% 20%;
+  animation: aurora-breathe 14s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes aurora-breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.045); }
+}
+
+/* Fade the halo out at the bottom so it never ends on a visible line. */
+.hero-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, var(--bg) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora::before { animation: none; }
+}
