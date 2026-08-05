@@ -273,10 +273,18 @@
   }
   window.__applyNrdynTweaks = applyTweaks;
 
+  // Three.js and scene.js are both deferred, so boot() may run before either has
+  // parsed. Poll — but give up rather than spin forever if the script never
+  // arrives at all (blocked by CSP, offline, adblocker). ~4s at 30ms.
+  let bootTries = 0;
   function boot() {
-    if (!window.THREE || !window.nrdynScene) { setTimeout(boot, 30); return; }
+    if (!window.THREE || !window.nrdynScene) {
+      if (++bootTries > 130) { canvas.remove(); return; }
+      setTimeout(boot, 30);
+      return;
+    }
     window.nrdynScene.init(canvas);
-    applyTweaks(window.TWEAK_DEFAULTS || { variant: 'agent', theme: 'dark', accent: '#7A8BFF', speed: 0.9, intensity: 0.9 });
+    applyTweaks(window.TWEAK_DEFAULTS || { variant: 'agent', theme: 'dark', accent: '#C98A5E', speed: 0.9, intensity: 0.9 });
 
     function onScroll() {
       const max = document.body.scrollHeight - window.innerHeight;

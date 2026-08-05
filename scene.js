@@ -67,7 +67,14 @@
     window.addEventListener('mousemove', onMouse, { passive: true });
     window.addEventListener('resize', onResize);
 
-    animate();
+    // Re-evaluate if the user flips the OS setting mid-session.
+    if (reduceMotion) {
+      const onPrefChange = function () { startLoop(); };
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onPrefChange);
+      else if (reduceMotion.addListener) reduceMotion.addListener(onPrefChange);
+    }
+
+    startLoop();
   }
 
   // ───────────────────────────────────────────────────────────────
@@ -390,10 +397,31 @@
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+    // With the loop stopped there is nothing to repaint the resized buffer.
+    if (raf === null) frame();
   }
+
+  // CSS cannot stop a WebGL render loop, so prefers-reduced-motion has to be
+  // handled here: paint a single still frame and leave rAF alone entirely.
+  const reduceMotion = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
 
   function animate() {
     raf = requestAnimationFrame(animate);
+    frame();
+  }
+
+  function startLoop() {
+    if (reduceMotion && reduceMotion.matches) {
+      if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+      frame();               // one static frame, then nothing
+      return;
+    }
+    if (raf === null) animate();
+  }
+
+  function frame() {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.getElapsedTime();
 

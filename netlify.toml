@@ -1,0 +1,93 @@
+# Deploy config for nrdyn.com.
+#
+# The canonical URL for every page is extensionless (/training, not
+# /training.html). That form has to actually resolve, or every canonical and
+# every sitemap entry points at a 404 and the pages fall out of the index.
+# Two halves make it work:
+#
+#   1. pretty_urls serves foo.html at /foo.
+#   2. The redirects below send anyone who lands on the .html form — an old
+#      link, a stale crawl — to the canonical one, permanently.
+#
+# serve.py resolves extensionless paths the same way, so local dev and
+# production agree on what a URL means.
+
+[build]
+  publish = "."
+
+[build.processing]
+  skip_processing = true
+
+[build.processing.html]
+  pretty_urls = true
+
+# ─── Canonical URL form: .html → extensionless ───
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/custom-ai-solutions.html"
+  to = "/custom-ai-solutions"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training.html"
+  to = "/training"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/digital-marketing.html"
+  to = "/digital-marketing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/aldyn.html"
+  to = "/aldyn"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thanks.html"
+  to = "/thanks"
+  status = 301
+  force = true
+
+# ─── Headers ───
+# Copied verbatim from what nrdyn.com already serves, so committing this file
+# cannot change production's security posture. Note script-src 'self': the
+# ?tweaks=1 panel pulls React and Babel from unpkg and is therefore blocked in
+# production by design. It is a local authoring tool.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+
+# Three.js is version-pinned in the filename, so it can be cached forever.
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -18,6 +18,20 @@ ROOT = Path(__file__).parent
 
 
 class NoCacheHandler(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        """Resolve /training the way Netlify's pretty_urls does.
+
+        Canonicals and the sitemap declare extensionless URLs. If those only
+        work in production, local dev tests a set of URLs that does not exist
+        and the 404s only show up after deploy.
+        """
+        local = super().translate_path(path)
+        if not Path(local).exists():
+            candidate = Path(local + ".html")
+            if candidate.is_file():
+                return str(candidate)
+        return local
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
         self.send_header("Pragma", "no-cache")

@@ -44,8 +44,27 @@ html.theme-light {
   border: 0;
 }
 
-/* Ensure <noscript> fallback never shows when JS is enabled (some envs render it) */
-noscript { display: none !important; }
+/* There used to be a `noscript { display: none !important }` here, meant to stop
+   the fallback showing when JS is on. But this is an author stylesheet — it
+   applies unconditionally, so with JS *off* it hid the fallback in exactly the
+   case the fallback exists for. Browsers already skip <noscript> content when
+   scripting is enabled; the rule solved nothing and broke the safety net. */
+
+/* ─── Skip link ─── */
+/* Off-screen until focused, so keyboard users can jump the nav. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 16px;
+  z-index: 200;
+  padding: 12px 20px;
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.skip-link:focus { left: 16px; }
 
 /* ─── Keyboard focus ─── */
 :focus-visible {
@@ -1302,8 +1321,10 @@ footer {
 .rise.is-solid.in { filter: none; }
 
 /* ─── Reduced motion ─── */
-/* Honour the OS setting: no reveal animation, no marquee, no shimmer, and the
-   3D scene holds still. Content must never depend on an animation to appear. */
+/* Honour the OS setting: no reveal animation, no marquee, no shimmer. Content
+   must never depend on an animation to appear. The 3D scene is not reachable
+   from here — CSS cannot stop a rAF loop — so scene.js matches this query
+   itself and paints a single still frame. Keep the two in step. */
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto; }
 
