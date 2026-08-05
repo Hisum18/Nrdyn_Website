@@ -535,7 +535,6 @@ section { position: relative; z-index: 2; }
     transparent 100%
   );
 }
-.hero h1 { --rise-delay: 150ms; }
 .hero p.lede { --rise-delay: 260ms; }
 .hero .hero-ctas { --rise-delay: 370ms; }
 .hero-aside > .glass-card:nth-of-type(1) { --rise-delay: 480ms; }
@@ -1474,7 +1473,12 @@ footer {
 
 /* ─── Responsive ─── */
 @media (max-width: 800px) {
-  .nav-links { display: none; }
+  /* Scoped to html.js on purpose. The hamburger and its panel are built at
+     runtime by boot.js, so hiding these unconditionally meant that if boot.js
+     never ran — blocked, errored, offline — a phone visitor had no navigation
+     at all. The inline script in <head> sets .js, so the links only disappear
+     once something exists to replace them. */
+  html.js .nav-links { display: none; }
   .section-head { grid-template-columns: 1fr; gap: 20px; padding-top: 100px; }
   .cap-grid { grid-template-columns: 1fr; }
   .cap-feature { padding: 32px; min-height: 0; }

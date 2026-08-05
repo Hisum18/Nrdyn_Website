@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>document.documentElement.classList.add('js')</script>
 
 <title>Aldyn by Nrdyn — AI IRS Tax Audit &amp; Case Software</title>
 <meta name="description" content="Aldyn is AI software for IRS tax audits: case management, a cross-check that reviews your tax attorney's work, connected AI email across inboxes, and automatic deadline tracking." />
@@ -58,18 +59,11 @@
       "publisher": {
         "@id": "https://nrdyn.com/#organization"
       },
-      "dateModified": "2026-07-31",
+      "dateModified": "2026-08-05",
       "inLanguage": "en-US"
     }
   ]
 }
-</script>
-<!-- Breadcrumb -->
-<script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-  {"@type":"ListItem","position":1,"name":"Home","item":"https://nrdyn.com/"},
-  {"@type":"ListItem","position":2,"name":"Aldyn","item":"https://nrdyn.com/aldyn"}
-]}
 </script>
 <!-- SoftwareApplication -->
 <script type="application/ld+json">
@@ -84,7 +78,7 @@
   "url":"https://nrdyn.com/aldyn",
   "publisher":{"@type":"Organization","name":"Nrdyn","url":"https://nrdyn.com/"},
   "description":"Aldyn is AI software for IRS tax audits. It manages audit cases, cross-checks your tax attorney's work, runs connected AI email across inboxes, and automatically creates and tracks deadlines from incoming messages.",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Contact Nrdyn for Aldyn pricing and a demo."},
+  "offers":{"@type":"Offer","category":"Paid","availability":"https://schema.org/InStock","description":"Contact Nrdyn for Aldyn pricing and a demo."},
   "featureList":[
     "AI IRS-audit case management",
     "Cross-check of your tax attorney's work",
@@ -100,14 +94,16 @@
 { "@context":"https://schema.org","@type":"FAQPage","@id":"https://nrdyn.com/aldyn#faq","isPartOf":{"@id":"https://nrdyn.com/aldyn#webpage"},"mainEntity":[
   {"@type":"Question","name":"What is Aldyn?","acceptedAnswer":{"@type":"Answer","text":"Aldyn is AI software for IRS tax audits, built by Nrdyn. It manages audit cases, cross-checks your tax attorney's work, runs connected AI email across your inboxes, and automatically creates and tracks deadlines — for business owners facing audits and the firms that represent them."}},
   {"@type":"Question","name":"How does Aldyn help with an IRS audit?","acceptedAnswer":{"@type":"Answer","text":"Aldyn centralizes your IRS audit as a managed case: it organizes documents and correspondence, summarizes what's happening, surfaces required actions, and creates deadlines automatically from incoming emails so nothing is missed during the audit."}},
-  {"@type":"Question","name":"Can Aldyn check whether my tax attorney is doing their job correctly?","acceptedAnswer":{"@type":"Answer","text":"Yes. Aldyn's attorney-work cross-check reviews the work product on your case, catches issues, and flags when a business owner may be getting poor representation or being taken advantage of — giving you an independent second opinion on your own case."}},
+  {"@type":"Question","name":"What does Aldyn's cross-check actually do?","acceptedAnswer":{"@type":"Answer","text":"Aldyn cross-checks the documents and correspondence on your case and reports gaps and inconsistencies it finds, so you can raise them with your representation. It is an independent second read of the file, not a legal opinion and not a substitute for professional advice."}},
   {"@type":"Question","name":"What can Aldyn's AI do with my email?","acceptedAnswer":{"@type":"Answer","text":"Aldyn connects multiple inboxes and applies AI to auto-tag and summarize messages, let you chat with your inbox to find anything instantly, and automatically extract dates to create deadlines on a tracking dashboard."}}
 ]}
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Spectral:ital@0;1&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Spectral:ital@0;1&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Spectral:ital@0;1&amp;display=swap" /></noscript>
 <link rel="stylesheet" href="/styles.css" />
 <link rel="stylesheet" href="/pages.css" />
 
@@ -194,9 +190,9 @@
   <article class="feature-card reveal">
     <div class="feature-text">
       <div class="feature-eyebrow">Attorney cross-check</div>
-      <h3>An independent check on your attorney's work.</h3>
-      <p class="feature-lead">Aldyn reviews your tax attorney's work and flags if you're being taken advantage of.</p>
-      <p class="feature-body">Aldyn's AI cross-checks the work product on your case, catches issues, and tells you in plain language when representation looks weak or when a business owner may be getting a bad deal — a second opinion on the case that's about your money.</p>
+      <h3>An independent second read of your case file.</h3>
+      <p class="feature-lead">Aldyn reads the work product on your case and surfaces what's missing or inconsistent.</p>
+      <p class="feature-body">Aldyn cross-checks filings and correspondence against the record, then explains in plain language what it found: gaps, inconsistencies, and questions worth raising. An independent second read of your own case file, so you can ask better questions of your representation.</p>
     </div>
     <div class="feature-vis" role="img" aria-label="Illustration of an AI cross-check shield flagging an issue">
       <svg viewBox="0 0 200 150" fill="none" aria-hidden="true">
@@ -233,7 +229,7 @@
       <div class="feature-eyebrow">Automatic deadlines</div>
       <h3>Deadlines created from your email, tracked for you.</h3>
       <p class="feature-lead">Aldyn reads incoming email and auto-creates deadlines on a tracking dashboard.</p>
-      <p class="feature-body">When the IRS or your attorney sets a date, Aldyn extracts it automatically and publishes it to a deadline dashboard — with reminders — so a missed response deadline never costs you the case.</p>
+      <p class="feature-body">When the IRS or your attorney sets a date, Aldyn extracts it automatically and publishes it to a deadline dashboard — with reminders — so a date buried in a thread doesn't slip past you. Always confirm extracted dates against the original notice.</p>
     </div>
     <div class="feature-vis" role="img" aria-label="Illustration of a deadline tracking calendar dashboard">
       <svg viewBox="0 0 200 150" fill="none" aria-hidden="true">
@@ -257,7 +253,7 @@
     <p class="lede">What changes when your audit is run by software instead of scattered across folders and inboxes.</p>
   </div>
   <table class="compare-table reveal">
-    <caption>Comparison of managing an IRS audit manually versus with Aldyn. Last updated June 2026.</caption>
+    <caption>Comparison of managing an IRS audit manually versus with Aldyn.</caption>
     <thead><tr><th scope="col">Task</th><th scope="col">Manual / spreadsheets</th><th scope="col" class="is-nrdyn">With Aldyn</th></tr></thead>
     <tbody>
       <tr><th scope="row">Case organization</th><td>Folders &amp; email threads</td><td class="is-nrdyn"><span class="yes">One managed case</span></td></tr>
@@ -284,8 +280,8 @@
       <div class="faq-answer"><p>Aldyn centralizes your IRS audit as a managed case: it organizes documents and correspondence, summarizes what's happening, surfaces required actions, and creates deadlines automatically from incoming emails so nothing is missed during the audit.</p></div>
     </details>
     <details class="faq-item">
-      <summary>Can Aldyn check whether my tax attorney is doing their job correctly? <span class="faq-plus" aria-hidden="true">+</span></summary>
-      <div class="faq-answer"><p>Yes. Aldyn's attorney-work cross-check reviews the work product on your case, catches issues, and flags when a business owner may be getting poor representation or being taken advantage of — giving you an independent second opinion on your own case.</p></div>
+      <summary>What does Aldyn's cross-check actually do? <span class="faq-plus" aria-hidden="true">+</span></summary>
+      <div class="faq-answer"><p>Aldyn cross-checks the documents and correspondence on your case and reports gaps and inconsistencies it finds, so you can raise them with your representation. It is an independent second read of the file, not a legal opinion and not a substitute for professional advice.</p></div>
     </details>
     <details class="faq-item">
       <summary>What can Aldyn's AI do with my email? <span class="faq-plus" aria-hidden="true">+</span></summary>
@@ -322,6 +318,7 @@
     </ul></nav>
     <div class="footer-col"><h3>Get in touch</h3><ul><li><a href="mailto:info@nrdyn.com">info@nrdyn.com</a></li></ul></div>
   </div>
+  <p class="footer-disclaimer">Aldyn is software. Nrdyn is not a law firm, a certified public accountant, or an enrolled agent, and does not represent taxpayers before the Internal Revenue Service. Aldyn's summaries, document reviews, and cross-check findings are automated analyses provided for information only. They are not legal, tax, or accounting advice, they do not replace professional representation, and using Aldyn creates no attorney-client or practitioner-client relationship. Deadlines identified automatically from correspondence should always be verified against the original notice. Consult a qualified tax professional before acting on anything Aldyn reports.</p>
   <div class="footer-base"><span>© 2026 Nrdyn. All rights reserved.</span><span>One brand · Four divisions</span></div>
 </footer>
 

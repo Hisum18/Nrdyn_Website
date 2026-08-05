@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>document.documentElement.classList.add('js')</script>
 
 <title>Nrdyn — Digital Marketing Agency: SEO, PPC &amp; Web Design</title>
 <meta name="description" content="Nrdyn's digital marketing agency offers website design, SEO, PPC and paid ads, social media, content, email marketing, branding, conversion optimization, analytics, and lead generation." />
@@ -58,7 +59,7 @@
       "publisher": {
         "@id": "https://nrdyn.com/#organization"
       },
-      "dateModified": "2026-07-31",
+      "dateModified": "2026-08-05",
       "inLanguage": "en-US"
     },
     {
@@ -78,13 +79,6 @@
     }
   ]
 }
-</script>
-<!-- Breadcrumb -->
-<script type="application/ld+json">
-{ "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-  {"@type":"ListItem","position":1,"name":"Home","item":"https://nrdyn.com/"},
-  {"@type":"ListItem","position":2,"name":"Digital Marketing","item":"https://nrdyn.com/digital-marketing"}
-]}
 </script>
 <!-- Services -->
 <script type="application/ld+json">
@@ -113,7 +107,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Spectral:ital@0;1&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Spectral:ital@0;1&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Spectral:ital@0;1&amp;display=swap" /></noscript>
 <link rel="stylesheet" href="/styles.css" />
 <link rel="stylesheet" href="/pages.css" />
 
@@ -178,16 +174,16 @@
 
 <section id="services" aria-label="Marketing services">
   <div class="course-grid">
-    <article class="course-card reveal"><span class="course-badge">Web</span><h3>Website design services</h3><p class="course-summary">Custom websites built to convert, load fast, and rank — the foundation every other channel points to.</p></article>
-    <article class="course-card reveal"><span class="course-badge">Organic</span><h3>SEO services</h3><p class="course-summary">Technical, on-page, and content SEO that grows organic traffic and compounds over time.</p></article>
-    <article class="course-card reveal"><span class="course-badge">Paid</span><h3>PPC &amp; ad campaign management</h3><p class="course-summary">Paid search and paid social across Google and Meta — managed for ROAS, not just clicks.</p></article>
-    <article class="course-card reveal"><span class="course-badge">Social</span><h3>Social media marketing</h3><p class="course-summary">Organic social strategy, content, and community management that builds an audience.</p></article>
-    <article class="course-card reveal"><span class="course-badge">Content</span><h3>Content marketing &amp; copywriting</h3><p class="course-summary">Content strategy and copy that earns traffic, answers buyer questions, and builds trust.</p></article>
-    <article class="course-card reveal"><span class="course-badge">Email</span><h3>Email marketing services</h3><p class="course-summary">Lifecycle email, newsletters, and automation that turn subscribers into revenue.</p></article>
-    <article class="course-card reveal"><span class="course-badge">Brand</span><h3>Branding &amp; visual identity</h3><p class="course-summary">Brand strategy and identity systems that make you recognizable and memorable.</p></article>
-    <article class="course-card reveal"><span class="course-badge">CRO</span><h3>Landing pages &amp; conversion optimization</h3><p class="course-summary">Landing page design and CRO testing that turn existing traffic into more customers.</p></article>
-    <article class="course-card reveal"><span class="course-badge">Data</span><h3>Marketing analytics &amp; reporting</h3><p class="course-summary">Tracking, dashboards, and clear reporting so every marketing dollar is accountable.</p></article>
-    <article class="course-card reveal"><span class="course-badge">Pipeline</span><h3>Lead generation services</h3><p class="course-summary">Multi-channel lead generation that fills your pipeline with qualified prospects.</p></article>
+    <article id="web-design" class="course-card reveal"><span class="course-badge">Web</span><h3>Website design services</h3><p class="course-summary">Custom websites built to convert, load fast, and rank — the foundation every other channel points to.</p></article>
+    <article id="seo" class="course-card reveal"><span class="course-badge">Organic</span><h3>SEO services</h3><p class="course-summary">Technical, on-page, and content SEO that grows organic traffic and compounds over time.</p></article>
+    <article id="ppc" class="course-card reveal"><span class="course-badge">Paid</span><h3>PPC &amp; ad campaign management</h3><p class="course-summary">Paid search and paid social across Google and Meta — managed for ROAS, not just clicks.</p></article>
+    <article id="social-media" class="course-card reveal"><span class="course-badge">Social</span><h3>Social media marketing</h3><p class="course-summary">Organic social strategy, content, and community management that builds an audience.</p></article>
+    <article id="content-marketing" class="course-card reveal"><span class="course-badge">Content</span><h3>Content marketing &amp; copywriting</h3><p class="course-summary">Content strategy and copy that earns traffic, answers buyer questions, and builds trust.</p></article>
+    <article id="email-marketing" class="course-card reveal"><span class="course-badge">Email</span><h3>Email marketing services</h3><p class="course-summary">Lifecycle email, newsletters, and automation that turn subscribers into revenue.</p></article>
+    <article id="branding" class="course-card reveal"><span class="course-badge">Brand</span><h3>Branding &amp; visual identity</h3><p class="course-summary">Brand strategy and identity systems that make you recognizable and memorable.</p></article>
+    <article id="cro" class="course-card reveal"><span class="course-badge">CRO</span><h3>Landing pages &amp; conversion optimization</h3><p class="course-summary">Landing page design and CRO testing that turn existing traffic into more customers.</p></article>
+    <article id="analytics" class="course-card reveal"><span class="course-badge">Data</span><h3>Marketing analytics &amp; reporting</h3><p class="course-summary">Tracking, dashboards, and clear reporting so every marketing dollar is accountable.</p></article>
+    <article id="lead-generation" class="course-card reveal"><span class="course-badge">Pipeline</span><h3>Lead generation services</h3><p class="course-summary">Multi-channel lead generation that fills your pipeline with qualified prospects.</p></article>
   </div>
 </section>
 

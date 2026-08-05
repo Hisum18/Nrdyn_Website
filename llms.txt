@@ -2,7 +2,7 @@
 
 > Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product for IRS tax audits.
 
-Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Serves clients worldwide. Contact: info@nrdyn.com · Website: https://nrdyn.com/
+Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Serves clients worldwide. Last updated: 2026-08-05. Contact: info@nrdyn.com · Website: https://nrdyn.com/
 
 The four divisions:
 
@@ -20,6 +20,8 @@ Why one company: Nrdyn removes the seams between vendors. The team that engineer
 - [Training & Certifications](https://nrdyn.com/training): Hands-on certification training for RHCSA, RHCE, Red Hat Ansible, CCNA, NVIDIA-Certified Professional: Agentic AI (NCP-AAI), AWS Solutions Architect Associate, and GCP.
 - [Digital Marketing Agency](https://nrdyn.com/digital-marketing): Website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion rate optimization, analytics, and lead generation.
 - [Aldyn](https://nrdyn.com/aldyn): AI software for IRS tax audits — case management, attorney-work cross-check, connected multi-inbox AI email, and automatic deadline tracking. For business owners facing audits and the tax firms that represent them.
+- [Contact](https://nrdyn.com/contact): Contact form routed by division, or email info@nrdyn.com.
+- [Privacy policy](https://nrdyn.com/privacy): How nrdyn.com handles data.
 
 ## Optional
 

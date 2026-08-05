@@ -24,7 +24,11 @@ PAGES = [
     ("training.html", "https://nrdyn.com/training", "0.9"),
     ("digital-marketing.html", "https://nrdyn.com/digital-marketing", "0.9"),
     ("aldyn.html", "https://nrdyn.com/aldyn", "0.9"),
+    ("contact.html", "https://nrdyn.com/contact", "0.7"),
+    ("privacy.html", "https://nrdyn.com/privacy", "0.3"),
 ]
+
+# /thanks and /404 are noindex and deliberately absent from the sitemap.
 
 
 def last_modified(path):

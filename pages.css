@@ -599,3 +599,17 @@ body:has(.page-hero-grid) .scene-stage canvas {
 }
 .notfound p { color: var(--fg-muted); margin-bottom: 32px; }
 .notfound-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+/* ─── Legal disclaimer (Aldyn) ─── */
+/* Sits above the copyright line rather than on a buried legal page: Aldyn makes
+   claims about a regulated professional's work product, so the qualification
+   belongs in the same view as the CTA. Small, but not hidden. */
+.footer-disclaimer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 28px var(--pad) 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--fg-dim);
+  border-top: 1px solid var(--line);
+}
