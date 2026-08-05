@@ -14,6 +14,16 @@
   --line: rgba(244, 241, 236, 0.10);
   --accent: #C98A5E;
   --accent-2: #8FA8C4;
+  /* Opaque surface ladder. Cards used to be var(--bg-2) at 70-97% over a live
+     canvas, which meant a card's background was a function of whichever
+     particles happened to be behind it — the value drifted as you scrolled and
+     averaged toward grey. With the scene confined to the hero there is nothing
+     left to borrow from, so these are flat steps instead. Roughly +7 lightness
+     per rung, warmth held. */
+  --surface-1: #141110;
+  --surface-2: #1C1917;
+  --surface-3: #262220;
+  --surface-hover: #302A27;
   --max: 1280px;
   --pad: clamp(20px, 4vw, 64px);
   --font-display: "Helvetica Neue", Helvetica, Arial, "system-ui", sans-serif;
@@ -29,6 +39,10 @@ html.theme-light {
   --fg-muted: rgba(20, 16, 14, 0.74);
   --fg-dim: rgba(20, 16, 14, 0.58);
   --line: rgba(20, 16, 14, 0.10);
+  --surface-1: #FFFFFF;
+  --surface-2: #FFFFFF;
+  --surface-3: #FBF9F5;
+  --surface-hover: #F1ECE4;
 }
 
 /* ─── Screen-reader only (for AI/SEO crawlers) ─── */
@@ -1028,8 +1042,7 @@ section { position: relative; z-index: 2; }
   padding: 36px;
   border-radius: 22px;
   border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--bg-2) 85%, transparent);
-  backdrop-filter: blur(20px);
+  background: var(--surface-2);
   min-height: 360px;
   display: flex;
   flex-direction: column;
@@ -1358,8 +1371,7 @@ footer {
   overflow: hidden;
   /* Near-opaque, same reasoning as .division-card: at 70% the geometry behind
      the table showed through as a grey smudge across the middle column. */
-  background: color-mix(in oklab, var(--bg-2) 97%, transparent);
-  backdrop-filter: blur(20px);
+  background: var(--surface-2);
 }
 .compare-table thead th {
   text-align: left;

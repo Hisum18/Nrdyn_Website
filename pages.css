@@ -72,16 +72,17 @@
   min-height: 320px;
   border-radius: 22px;
   border: 0.5px solid var(--line);
-  /* Near-opaque: at 85% the dark geometry passing behind the grid showed
-     through the card face as a grey smear across the copy. */
-  background: color-mix(in oklab, var(--bg-2) 97%, transparent);
-  backdrop-filter: blur(20px);
+  background: var(--surface-2);
   text-decoration: none;
   color: var(--fg);
   overflow: hidden;
-  transition: transform 400ms cubic-bezier(0.2,0.7,0.2,1), border-color 400ms ease;
+  transition: transform 400ms cubic-bezier(0.2,0.7,0.2,1), border-color 400ms ease, background 400ms ease;
 }
-.division-card:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--fg) 20%, transparent); }
+.division-card:hover {
+  transform: translateY(-3px);
+  background: var(--surface-3);
+  border-color: color-mix(in oklab, var(--fg) 20%, transparent);
+}
 .division-card::after {
   content: "";
   position: absolute;
@@ -154,11 +155,14 @@
   padding: 40px;
   border-radius: 22px;
   border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--bg-2) 82%, transparent);
-  backdrop-filter: blur(20px);
-  transition: border-color 400ms ease, transform 400ms cubic-bezier(0.2,0.7,0.2,1);
+  background: var(--surface-2);
+  transition: border-color 400ms ease, transform 400ms cubic-bezier(0.2,0.7,0.2,1), background 400ms ease;
 }
-.svc-row:hover { border-color: color-mix(in oklab, var(--fg) 16%, transparent); transform: translateY(-2px); }
+.svc-row:hover {
+  transform: translateY(-2px);
+  background: var(--surface-3);
+  border-color: color-mix(in oklab, var(--fg) 16%, transparent);
+}
 .svc-head h3 {
   font-family: var(--font-display);
   font-weight: 600;
@@ -195,16 +199,19 @@
   padding: 34px;
   border-radius: 22px;
   border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--bg-2) 84%, transparent);
-  backdrop-filter: blur(20px);
-  transition: border-color 400ms ease, transform 400ms cubic-bezier(0.2,0.7,0.2,1);
+  background: var(--surface-2);
+  transition: border-color 400ms ease, transform 400ms cubic-bezier(0.2,0.7,0.2,1), background 400ms ease;
 }
-.course-card:hover { border-color: color-mix(in oklab, var(--fg) 16%, transparent); transform: translateY(-2px); }
+.course-card:hover {
+  transform: translateY(-2px);
+  background: var(--surface-3);
+  border-color: color-mix(in oklab, var(--fg) 16%, transparent);
+}
 .course-card.is-featured {
   grid-column: 1 / -1;
   background:
     radial-gradient(ellipse 60% 100% at 88% 50%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
-    color-mix(in oklab, var(--bg-2) 88%, transparent);
+    var(--surface-2);
   border-color: color-mix(in oklab, var(--accent) 28%, var(--line));
 }
 .course-badge {
@@ -258,8 +265,7 @@
   padding: 48px;
   border-radius: 24px;
   border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--bg-2) 84%, transparent);
-  backdrop-filter: blur(20px);
+  background: var(--surface-2);
 }
 .feature-card:nth-child(even) .feature-vis { order: -1; }
 .feature-eyebrow {
@@ -305,8 +311,7 @@
   gap: 24px;
   border-radius: 24px;
   border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--bg-2) 70%, transparent);
-  backdrop-filter: blur(20px);
+  background: var(--surface-2);
 }
 .stat-band .stat { display: flex; flex-direction: column; gap: 6px; text-align: center; }
 
@@ -529,7 +534,7 @@ body:has(.page-hero-grid) .scene-stage canvas {
   padding: 14px 16px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: color-mix(in oklab, var(--bg-2) 85%, transparent);
+  background: var(--surface-1);
   color: var(--fg);
   font: inherit;
   font-size: 15px;
