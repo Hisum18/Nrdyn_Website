@@ -105,6 +105,12 @@ body {
   font-size: 17px;
   line-height: 1.5;
   letter-spacing: -0.01em;
+  /* html carries the page background above, and that one paints as the canvas
+     behind everything. body must not paint its own: an element with a negative
+     z-index renders behind its parent's background box, so a duplicate here
+     hides anything sitting below the content layer — which is where the hero
+     halo lives. */
+  background: transparent;
 }
 
 /* ─── Fixed canvas backdrop ─── */

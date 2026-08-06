@@ -810,6 +810,13 @@ body:has(.page-hero-grid) .scene-stage canvas {
   animation: aurora-breathe 14s ease-in-out infinite;
   will-change: transform;
 }
+/* The single-column hero carries a scrim (.page-hero--focus::before) that
+   settles to an opaque var(--bg) across the copy. That was the right call over
+   a bare particle field, but over the halo it paints a hard-edged dark
+   rectangle — the halo's own dark centre already gives the text its ground. So
+   where there is a halo, the scrim stands down. */
+body:has(.hero-aurora) .page-hero--focus::before { content: none; }
+
 @keyframes aurora-breathe {
   0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.045); }
