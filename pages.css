@@ -797,6 +797,27 @@ body:has(.page-hero-grid) .scene-stage canvas {
   content: "";
   position: absolute;
   inset: -8%;
+  /* The source component's default palette and stops, verbatim:
+     ["#0A0A0A","#2979FF","#FF80AB","#FF6D00","#FFD600","#00E676","#3D5AFE"]
+     at [35,50,60,70,80,90,100]. Swap to .hero-aurora--brand below for the
+     version tinted to this page's own accents. */
+  background: radial-gradient(
+    125% 125% at 50% 20%,
+    #0A0A0A 35%,
+    #2979FF 50%,
+    #FF80AB 60%,
+    #FF6D00 70%,
+    #FFD600 80%,
+    #00E676 90%,
+    #3D5AFE 100%
+  );
+  transform-origin: 50% 20%;
+  animation: aurora-breathe 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Same geometry, this page's accents instead of the stock rainbow. */
+.hero-aurora--brand::before {
   background: radial-gradient(
     125% 125% at 50% 20%,
     var(--bg) 34%,
@@ -806,10 +827,8 @@ body:has(.page-hero-grid) .scene-stage canvas {
     color-mix(in oklab, var(--accent-2) 15%, var(--bg)) 90%,
     var(--bg) 100%
   );
-  transform-origin: 50% 20%;
-  animation: aurora-breathe 14s ease-in-out infinite;
-  will-change: transform;
 }
+
 /* The single-column hero carries a scrim (.page-hero--focus::before) that
    settles to an opaque var(--bg) across the copy. That was the right call over
    a bare particle field, but over the halo it paints a hard-edged dark
