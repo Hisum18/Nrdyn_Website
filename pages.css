@@ -780,11 +780,11 @@ body:has(.page-hero-grid) .scene-stage canvas {
    effect is enabled. Scaling the layer instead is the same motion on the
    compositor: no repaint, no script, and it stops when the tab does. */
 .hero-aurora {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: clamp(560px, 92vh, 900px);
+  /* Fixed, not absolute: with the particle field gone this is the page's only
+     background, so it has to stay put as the content scrolls over it rather
+     than ending somewhere down the hero. */
+  position: fixed;
+  inset: 0;
   /* Negative, so the halo paints above the page background but beneath the
      canvas at z-index 0. At z-index 1 it covered the particle field entirely
      and marketing lost the scene the other three pages have. Warmth behind,
@@ -839,14 +839,6 @@ body:has(.hero-aurora) .page-hero--focus::before { content: none; }
 @keyframes aurora-breathe {
   0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.045); }
-}
-
-/* Fade the halo out at the bottom so it never ends on a visible line. */
-.hero-aurora::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 55%, var(--bg) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -296,32 +296,43 @@
     });
   })();
 
-  const canvas = document.getElementById('scene');
-  if (!canvas) return;
+  // Palette tokens are page identity, not scene configuration. They used to be
+  // set inside applyTweaks, which sat behind the canvas guard AND returned
+  // early without window.nrdynScene — so a page with no 3D scene silently kept
+  // the global default accent instead of its own. Set them first, always.
+  // Each division's accent has a fixed counterweight: warm accents pair with a
+  // cool support and vice versa, so no page ends up gradient-ing warm into warm.
+  const SUPPORT = {
+    '#c98a5e': '#8FA8C4',  // terracotta  -> slate blue   (brand, custom AI)
+    '#9aa86a': '#D9C9A3',  // olive       -> warm sand    (training)
+    '#c4646b': '#E8B79A',  // clay rose   -> soft apricot (marketing)
+    '#6e8fa8': '#C9B8A0',  // slate blue  -> warm stone   (aldyn)
+  };
+
+  function applyTheme(t) {
+    const root = document.documentElement;
+    root.classList.toggle('theme-light', t.theme === 'light');
+    root.classList.toggle('theme-dark', t.theme !== 'light');
+    root.style.setProperty('--accent', t.accent);
+    root.style.setProperty('--accent-2', SUPPORT[t.accent.toLowerCase()] || '#C9B8A0');
+  }
+
+  const DEFAULTS = { variant: 'agent', theme: 'dark', accent: '#C98A5E', speed: 0.9, intensity: 0.9 };
+  applyTheme(window.TWEAK_DEFAULTS || DEFAULTS);
 
   function applyTweaks(t) {
+    applyTheme(t);
     if (!window.nrdynScene) return;
     window.nrdynScene.setVariant(t.variant);
     window.nrdynScene.setAccent(t.accent);
     window.nrdynScene.setTheme(t.theme);
     window.nrdynScene.setSpeed(t.speed);
     window.nrdynScene.setIntensity(t.intensity);
-
-    document.documentElement.classList.toggle('theme-light', t.theme === 'light');
-    document.documentElement.classList.toggle('theme-dark', t.theme !== 'light');
-    document.documentElement.style.setProperty('--accent', t.accent);
-    // Each division's accent has a fixed counterweight: warm accents pair with a
-    // cool support and vice versa, so no page ends up gradient-ing warm into warm.
-    const SUPPORT = {
-      '#c98a5e': '#8FA8C4',  // terracotta  -> slate blue   (brand, custom AI)
-      '#9aa86a': '#D9C9A3',  // olive       -> warm sand    (training)
-      '#c4646b': '#E8B79A',  // clay rose   -> soft apricot (marketing)
-      '#6e8fa8': '#C9B8A0',  // slate blue  -> warm stone   (aldyn)
-    };
-    document.documentElement.style.setProperty(
-      '--accent-2', SUPPORT[t.accent.toLowerCase()] || '#C9B8A0');
   }
   window.__applyNrdynTweaks = applyTweaks;
+
+  const canvas = document.getElementById('scene');
+  if (!canvas) return;
 
   // Three.js and scene.js are both deferred, so boot() may run before either has
   // parsed. Poll — but give up rather than spin forever if the script never
@@ -334,7 +345,7 @@
       return;
     }
     window.nrdynScene.init(canvas);
-    applyTweaks(window.TWEAK_DEFAULTS || { variant: 'agent', theme: 'dark', accent: '#C98A5E', speed: 0.9, intensity: 0.9 });
+    applyTweaks(window.TWEAK_DEFAULTS || DEFAULTS);
 
     function onScroll() {
       const max = document.body.scrollHeight - window.innerHeight;
