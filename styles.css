@@ -45,6 +45,25 @@ html.theme-light {
   --surface-hover: #F1ECE4;
 }
 
+/* Cool ground. Opt-in per page via <html class="theme-cool">, currently the
+   marketing division. The warm ladder above reads as mud under a blue
+   background, so this is the same structure rotated to a cool hue: the greys
+   carry a blue bias, the foreground drops its ivory warmth, and the accent
+   pair goes sky-into-pale rather than clay-into-apricot. Same rung spacing, so
+   every component that uses the tokens carries over untouched. */
+html.theme-cool {
+  --bg: #0A0B0E;
+  --bg-2: #14161C;
+  --fg: #EEF1F5;
+  --fg-muted: rgba(238, 241, 245, 0.76);
+  --fg-dim: rgba(238, 241, 245, 0.56);
+  --line: rgba(238, 241, 245, 0.11);
+  --surface-1: #14161C;
+  --surface-2: #1B1F27;
+  --surface-3: #252A34;
+  --surface-hover: #2F3540;
+}
+
 /* ─── Screen-reader only (for AI/SEO crawlers) ─── */
 .sr-only {
   position: absolute;

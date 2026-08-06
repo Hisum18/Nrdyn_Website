@@ -801,15 +801,20 @@ body:has(.page-hero-grid) .scene-stage canvas {
      ["#0A0A0A","#2979FF","#FF80AB","#FF6D00","#FFD600","#00E676","#3D5AFE"]
      at [35,50,60,70,80,90,100]. Swap to .hero-aurora--brand below for the
      version tinted to this page's own accents. */
+  /* The source palette runs blue -> pink -> orange -> yellow -> green ->
+     indigo. At the viewport it was first seen in, only the blue reached the
+     screen; on a taller window the pink stop creeps into the lower corners,
+     which is off-brand now the page has committed to cool. Same two blues from
+     the original list (#2979FF, #3D5AFE), the warmer stops replaced by a
+     descent back to page ground so the ramp holds at any aspect ratio. */
   background: radial-gradient(
     125% 125% at 50% 20%,
-    #0A0A0A 35%,
-    #2979FF 50%,
-    #FF80AB 60%,
-    #FF6D00 70%,
-    #FFD600 80%,
-    #00E676 90%,
-    #3D5AFE 100%
+    var(--bg) 35%,
+    #2979FF 52%,
+    #3D5AFE 64%,
+    #2B3F8C 76%,
+    #16203F 88%,
+    var(--bg) 100%
   );
   transform-origin: 50% 20%;
   animation: aurora-breathe 14s ease-in-out infinite;
