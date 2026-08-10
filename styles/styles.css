@@ -1,4 +1,3 @@
-@charset "UTF-8";
 /* nrdyn 3D landing — Apple-inspired editorial scroll */
 
 /* Warm neutral ground. The greys carry a red bias rather than the blue one a
@@ -28,8 +27,10 @@
   --pad: clamp(20px, 4vw, 64px);
   --font-display: "Helvetica Neue", Helvetica, Arial, "system-ui", sans-serif;
   --font-body: "Helvetica Neue", Helvetica, Arial, "system-ui", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --font-editorial: "Helvetica Neue", Helvetica, Arial, "system-ui", sans-serif;
+  /* Hero headlines only — matches the reference hero component's display type. */
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
 }
 
 html.theme-light {
@@ -132,38 +133,6 @@ body {
   background: transparent;
 }
 
-/* ─── Fixed canvas backdrop ─── */
-.scene-stage {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-.scene-stage canvas {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-  /* The scene belongs to the hero. --scene-fade (boot.js) takes it to zero by
-     the end of the first viewport; the mask below handles the other axis, so
-     the field is strongest at the top of the screen and has already dissolved
-     before it reaches the fold. Between them the canvas never has a visible
-     edge and never sits under body copy. */
-  opacity: calc(0.6 * var(--scene-fade, 1));
-  -webkit-mask-image: radial-gradient(125% 110% at 50% 0%,
-    #000 0%, #000 34%, rgba(0, 0, 0, 0.35) 58%, transparent 78%);
-          mask-image: radial-gradient(125% 110% at 50% 0%,
-    #000 0%, #000 34%, rgba(0, 0, 0, 0.35) 58%, transparent 78%);
-  transition: opacity 200ms linear;
-}
-
-/* Text over the scene used to carry a local wash of the page background as a
-   readability scrim. It is gone: --scene-fade holds the canvas back far enough
-   that there is nothing left to hide, and the wash was darker than the page
-   around it, so it read as a black rectangle behind every heading rather than
-   as a halo. The hero headline's mask-image had been concealing that on the
-   one element where it was still visible — mask-image clips an element's
-   background as well as its text — so removing the mask exposed it there too. */
-
 /* Soft vignette / atmosphere */
 .atmosphere {
   position: fixed;
@@ -203,9 +172,14 @@ body {
   max-width: var(--max);
   margin: 0 auto;
   padding: 14px clamp(14px, 2.4vw, 26px);
-  border: 0.5px solid transparent;
+  border: 0.5px solid color-mix(in oklab, var(--fg) 10%, transparent);
   border-radius: 18px;
-  background: transparent;
+  /* A faint capsule even before scrolling — reads against the hero wash the
+     way the reference component's nav does, instead of being fully invisible
+     until .is-scrolled takes over. */
+  background: color-mix(in oklab, var(--bg) 20%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   transition:
     max-width 460ms cubic-bezier(0.2, 0.7, 0.2, 1),
     padding 460ms cubic-bezier(0.2, 0.7, 0.2, 1),
@@ -463,11 +437,23 @@ body.nav-open { overflow: hidden; }
 section { position: relative; z-index: 2; }
 
 .hero {
-  /* No min-height any more: the two columns set their own height, and forcing a
-     viewport minimum on top of them only stranded whitespace under the cards. */
+  /* Min-height is back, but centered this time: a new tab should land on the
+     intro alone, with the divisions below the fold. Flex-centering the grid
+     inside a full-viewport box (rather than pinning it to the top padding, as
+     a bare min-height did before) is what avoids the stranded whitespace this
+     comment used to warn about. */
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding: clamp(112px, 15vh, 156px) var(--pad) clamp(56px, 8vh, 88px);
   text-align: center;
   position: relative;
+}
+@media (max-width: 900px) {
+  /* Below this the two columns stack and the glass cards run long enough that
+     forcing a full viewport would either clip them or force inner scrolling. */
+  .hero { min-height: auto; }
 }
 /* Copy on the left, supporting cards on the right — 7/5 rather than an even
    split, so the headline keeps the dominant column. */
@@ -582,8 +568,8 @@ section { position: relative; z-index: 2; }
 .hero-aside > .glass-card:nth-of-type(1) { --rise-delay: 480ms; }
 .hero-aside > .glass-card:nth-of-type(2) { --rise-delay: 580ms; }
 .hero h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-weight: 400;
   /* Sized to the 7-column measure, not the viewport. At the old 7.2vw the
      headline was set for a full-width hero and simply ran out of column here. */
   font-size: clamp(36px, 4.2vw, 58px);
@@ -644,10 +630,8 @@ section { position: relative; z-index: 2; }
      doesn't grow. */
   padding-bottom: 0.22em;
   margin-bottom: -0.22em;
-  font-family: var(--font-editorial);
   font-style: normal;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: inherit;
 }
 /* Without background-clip:text the transparent fill would erase the word, so
    the text has to be handed back its normal colour. */
@@ -1361,10 +1345,8 @@ footer {
 .rise.is-solid.in { filter: none; }
 
 /* ─── Reduced motion ─── */
-/* Honour the OS setting: no reveal animation, no marquee, no shimmer. Content
-   must never depend on an animation to appear. The 3D scene is not reachable
-   from here — CSS cannot stop a rAF loop — so scene.js matches this query
-   itself and paints a single still frame. Keep the two in step. */
+/* Honour the OS setting: no reveal animation, no marquee, no shimmer, no scroll
+   cue. Content must never depend on an animation to appear. */
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto; }
 

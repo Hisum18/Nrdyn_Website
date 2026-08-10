@@ -1,4 +1,3 @@
-@charset "UTF-8";
 /* pages.css — shared components for Nrdyn division & product pages
    Builds on styles.css (variables, nav, hero, buttons, faq, compare, reveal). */
 
@@ -72,7 +71,11 @@
   min-height: 320px;
   border-radius: 22px;
   border: 0.5px solid var(--line);
-  background: var(--surface-2);
+  /* Glass, not a flat panel — the animated background behind the page should
+     still read as moving through the cards, not just in the gaps around them. */
+  background: color-mix(in oklab, var(--surface-2) 62%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
   text-decoration: none;
   color: var(--fg);
   overflow: hidden;
@@ -80,7 +83,7 @@
 }
 .division-card:hover {
   transform: translateY(-3px);
-  background: var(--surface-3);
+  background: color-mix(in oklab, var(--surface-3) 68%, transparent);
   border-color: color-mix(in oklab, var(--fg) 20%, transparent);
 }
 .division-card::after {
@@ -155,12 +158,14 @@
   padding: 40px;
   border-radius: 22px;
   border: 0.5px solid var(--line);
-  background: var(--surface-2);
+  background: color-mix(in oklab, var(--surface-2) 62%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
   transition: border-color 400ms ease, transform 400ms cubic-bezier(0.2,0.7,0.2,1), background 400ms ease;
 }
 .svc-row:hover {
   transform: translateY(-2px);
-  background: var(--surface-3);
+  background: color-mix(in oklab, var(--surface-3) 68%, transparent);
   border-color: color-mix(in oklab, var(--fg) 16%, transparent);
 }
 .svc-head h3 {
@@ -199,19 +204,21 @@
   padding: 34px;
   border-radius: 22px;
   border: 0.5px solid var(--line);
-  background: var(--surface-2);
+  background: color-mix(in oklab, var(--surface-2) 62%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
   transition: border-color 400ms ease, transform 400ms cubic-bezier(0.2,0.7,0.2,1), background 400ms ease;
 }
 .course-card:hover {
   transform: translateY(-2px);
-  background: var(--surface-3);
+  background: color-mix(in oklab, var(--surface-3) 68%, transparent);
   border-color: color-mix(in oklab, var(--fg) 16%, transparent);
 }
 .course-card.is-featured {
   grid-column: 1 / -1;
   background:
     radial-gradient(ellipse 60% 100% at 88% 50%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
-    var(--surface-2);
+    color-mix(in oklab, var(--surface-2) 68%, transparent);
   border-color: color-mix(in oklab, var(--accent) 28%, var(--line));
 }
 .course-badge {
@@ -265,7 +272,9 @@
   padding: 48px;
   border-radius: 24px;
   border: 0.5px solid var(--line);
-  background: var(--surface-2);
+  background: color-mix(in oklab, var(--surface-2) 62%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
 }
 .feature-card:nth-child(even) .feature-vis { order: -1; }
 .feature-eyebrow {
@@ -350,15 +359,6 @@
 }
 
 /* ─── Page hero (inner) ─── */
-/* The homepage hero can carry the scene at full strength because its copy sits
-   over a mostly empty part of it. The division heroes put a five-line lede
-   directly over the densest part of the point field, so the particles land on
-   the words. Only these pages have a .page-hero-grid, so this scopes to them
-   without a body class; browsers without :has() simply keep the brighter scene. */
-body:has(.page-hero-grid) .scene-stage canvas {
-  opacity: calc(0.42 * var(--scene-fade, 1));
-}
-
 /* The division heroes used to be a single column: an 18ch headline and a 60ch
    lede on the left, and the entire right half of the fold empty. The stat band
    sat underneath as a thin full-width strip. Pairing them puts the band in the
@@ -412,8 +412,8 @@ body:has(.page-hero-grid) .scene-stage canvas {
   margin-bottom: 18px;
 }
 .page-hero h1 {
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-weight: 400;
   font-size: clamp(40px, 6.5vw, 88px);
   line-height: 0.98;
   letter-spacing: -0.04em;
@@ -437,6 +437,11 @@ body:has(.page-hero-grid) .scene-stage canvas {
 
 /* Footer with internal links */
 .site-footer {
+  /* A legacy bare `footer {}` rule in styles.css sets display:flex — lower
+     specificity than this class, but .site-footer never restated `display`,
+     so that flex leaked through and laid footer-grid/footer-base (and, where
+     present, footer-disclaimer) out as row items instead of stacked blocks. */
+  display: block;
   border-top: 0.5px solid var(--line);
   padding: 72px var(--pad) 40px;
   position: relative;
@@ -457,7 +462,7 @@ body:has(.page-hero-grid) .scene-stage canvas {
   margin-bottom: 18px;
 }
 .footer-brand p {
-  font-family: "Spectral", Georgia, "Times New Roman", serif;
+  font-family: var(--font-spectral-serif), Georgia, "Times New Roman", serif;
   color: var(--fg-muted);
   font-size: 16px;
   line-height: 1.7;
@@ -484,7 +489,7 @@ body:has(.page-hero-grid) .scene-stage canvas {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  font-family: "Spectral", Georgia, "Times New Roman", serif;
+  font-family: var(--font-spectral-serif), Georgia, "Times New Roman", serif;
   font-size: 14px;
   color: var(--fg-dim);
   letter-spacing: 0;
@@ -715,6 +720,22 @@ body:has(.page-hero-grid) .scene-stage canvas {
   max-width: 1080px;
   padding: clamp(132px, 17vh, 184px) var(--pad) clamp(8px, 2vh, 24px);
 }
+/* A new tab should land on the intro alone, not a sliver of the next section —
+   so the hero claims the full viewport and centers its copy inside that box
+   rather than pinning it to the top padding. svh (not vh) so mobile browser
+   chrome collapsing/expanding after load doesn't leave a gap at the fold. */
+.page-hero--focus {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+@media (max-width: 640px) {
+  /* Below this the lede + two stacked CTAs can run taller than one screen;
+     forcing the full viewport would clip content or force scrolling inside it. */
+  .page-hero--focus { min-height: auto; }
+}
 /* The two-column version had the stat band occupying the right half. With one
    column that side is open, so the particle field reads as noise beside the
    copy rather than depth behind it. This is the radial framing from the source
@@ -772,66 +793,32 @@ body:has(.page-hero-grid) .scene-stage canvas {
 .course-card:hover .course-cta .arrow { transform: translateX(4px); }
 
 /* ─── Hero aurora ─── */
-/* A radial gradient anchored at 50% 20%: near-black through the middle, warmth
-   appearing further out, back to page ground at the edge — so it reads as a
-   halo behind the headline rather than a coloured panel.
-   The source component drove the breathing by recomputing the gradient string
-   inside a requestAnimationFrame loop, which runs forever whether or not the
-   effect is enabled. Scaling the layer instead is the same motion on the
-   compositor: no repaint, no script, and it stops when the tab does. */
+/* The reference component's animated background, for real — a fixed pair of
+   WebGL mesh-gradient shaders (HeroBackground in components/hero-background,
+   @paper-design/shaders-react) behind the whole page, recoloured per page via
+   real hex values rather than CSS custom properties, since the shader reads
+   its `colors` prop directly and has no way to resolve var(--accent) at
+   render time. This div is just the positioning/vignette frame the shader
+   canvases mount into. */
 .hero-aurora {
-  /* Fixed, not absolute: with the particle field gone this is the page's only
-     background, so it has to stay put as the content scrolls over it rather
-     than ending somewhere down the hero. */
+  /* Fixed, not absolute: this is the page's only background, so it has to
+     stay put as the content scrolls over it rather than ending somewhere
+     down the hero. */
   position: fixed;
   inset: 0;
-  /* Negative, so the halo paints above the page background but beneath the
-     canvas at z-index 0. At z-index 1 it covered the particle field entirely
-     and marketing lost the scene the other three pages have. Warmth behind,
-     geometry in front. */
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
 }
-.hero-aurora::before {
-  content: "";
+/* Corner vignette plus the fade back to page ground at the true edges —
+   the reference's ring-1 ring-black/30, widened into a full falloff since
+   this sits behind the whole page rather than one bounded panel. */
+.hero-aurora-vignette {
   position: absolute;
-  inset: -8%;
-  /* The source component's default palette and stops, verbatim:
-     ["#0A0A0A","#2979FF","#FF80AB","#FF6D00","#FFD600","#00E676","#3D5AFE"]
-     at [35,50,60,70,80,90,100]. Swap to .hero-aurora--brand below for the
-     version tinted to this page's own accents. */
-  /* The source palette runs blue -> pink -> orange -> yellow -> green ->
-     indigo. At the viewport it was first seen in, only the blue reached the
-     screen; on a taller window the pink stop creeps into the lower corners,
-     which is off-brand now the page has committed to cool. Same two blues from
-     the original list (#2979FF, #3D5AFE), the warmer stops replaced by a
-     descent back to page ground so the ramp holds at any aspect ratio. */
-  background: radial-gradient(
-    125% 125% at 50% 20%,
-    var(--bg) 35%,
-    #2979FF 52%,
-    #3D5AFE 64%,
-    #2B3F8C 76%,
-    #16203F 88%,
-    var(--bg) 100%
-  );
-  transform-origin: 50% 20%;
-  animation: aurora-breathe 14s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Same geometry, this page's accents instead of the stock rainbow. */
-.hero-aurora--brand::before {
-  background: radial-gradient(
-    125% 125% at 50% 20%,
-    var(--bg) 34%,
-    color-mix(in oklab, var(--accent) 26%, var(--bg)) 52%,
-    color-mix(in oklab, var(--accent) 44%, var(--bg)) 64%,
-    color-mix(in oklab, var(--accent-2) 34%, var(--bg)) 78%,
-    color-mix(in oklab, var(--accent-2) 15%, var(--bg)) 90%,
-    var(--bg) 100%
-  );
+  inset: 0;
+  background:
+    radial-gradient(80% 80% at 50% 20%, transparent 55%, var(--bg) 100%),
+    radial-gradient(150% 150% at 50% 50%, transparent 68%, rgba(0,0,0,0.32) 100%);
 }
 
 /* The single-column hero carries a scrim (.page-hero--focus::before) that
@@ -841,11 +828,67 @@ body:has(.page-hero-grid) .scene-stage canvas {
    where there is a halo, the scrim stands down. */
 body:has(.hero-aurora) .page-hero--focus::before { content: none; }
 
-@keyframes aurora-breathe {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.045); }
+/* ─── Hero intro ─── */
+/* A short, staggered entrance for the hero's own content (badge, headline,
+   lede, CTAs) on load — plain CSS, no JS: the hero is always above the fold,
+   so there's nothing to wait on the way .reveal/.rise do for scroll-position
+   content further down the page. Since App Router remounts the page (not the
+   shared layout/Nav) on every route change, this replays each time you land
+   on a different tab. */
+@keyframes hero-intro {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-intro {
+  animation: hero-intro 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-intro-1 { animation-delay: 0ms; }
+.hero-intro-2 { animation-delay: 90ms; }
+.hero-intro-3 { animation-delay: 190ms; }
+.hero-intro-4 { animation-delay: 290ms; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro { animation: none; }
 }
 
+/* ─── Hero scroll cue ─── */
+/* With the hero now claiming the full viewport, a quiet nudge that there is
+   more below replaces the sliver of the next section that used to do that job.
+   Kept deliberately small and low-opacity — an affordance, not a decoration. */
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 4vh, 40px);
+  display: block;
+  width: 20px;
+  height: 20px;
+  color: var(--fg-dim);
+  opacity: 0.45;
+  transition: opacity 200ms ease;
+  /* transform handles the fixed centering; translate (the standalone property)
+     carries the bob so reduced-motion can drop the animation without also
+     losing the centering that shares the transform property. */
+  transform: translateX(-50%);
+  translate: 0 0;
+  animation: hero-scroll-cue-bob 2s ease-in-out infinite;
+}
+.hero-scroll-cue:hover,
+.hero-scroll-cue:focus-visible { opacity: 0.85; }
+.hero-scroll-cue span {
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 0 auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+@keyframes hero-scroll-cue-bob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 5px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-aurora::before { animation: none; }
+  .hero-scroll-cue { animation: none; }
+}
+@media (max-width: 640px) {
+  .hero-scroll-cue { display: none; }
 }
