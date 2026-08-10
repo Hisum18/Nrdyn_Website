@@ -9,11 +9,12 @@
 #   2. The redirects below send anyone who lands on the .html form — an old
 #      link, a stale crawl — to the canonical one, permanently.
 #
-# serve.py resolves extensionless paths the same way, so local dev and
+# `next dev` resolves extensionless paths the same way, so local dev and
 # production agree on what a URL means.
 
 [build]
-  publish = "."
+  command = "npm run build && python3 build-seo.py"
+  publish = "out"
 
 [build.processing]
   skip_processing = true
@@ -72,15 +73,17 @@
   force = true
 
 # ─── Headers ───
-# Copied verbatim from what nrdyn.com already serves, so committing this file
-# cannot change production's security posture. Note script-src 'self': the
-# ?tweaks=1 panel pulls React and Babel from unpkg and is therefore blocked in
-# production by design. It is a local authoring tool.
+# script-src 'self' covers Next's own bundle — no CDN scripts load in
+# production. Fonts are self-hosted via next/font (built into the bundle at
+# build time), so there's no runtime request to Google's font CDN and no
+# font-src/style-src exception needed for it. The hero background is a WebGL
+# shader (@paper-design/shaders-react) rendered from the bundle, not an
+# external image, so img-src stays at 'self' data:.
 
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"

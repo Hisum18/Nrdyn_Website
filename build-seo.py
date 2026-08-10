@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Regenerate llms-full.txt and sitemap.xml from the pages themselves.
+"""Regenerate llms-full.txt and sitemap.xml from the built pages.
 
 Both files drift the moment someone edits a page and forgets to update them, so
-they are generated rather than hand-maintained. `lastmod` comes from git, which
-means it reflects when a page actually changed rather than when this ran.
+they are generated rather than hand-maintained. Content is scraped from the
+static export (`out/`, produced by `next build`) rather than the .tsx sources,
+since that's the actual HTML a crawler sees. `lastmod` comes from git history
+on the corresponding page source instead — `out/` is a gitignored build
+artifact with no history of its own.
 
-    python3 build-seo.py
+    npm run build && python3 build-seo.py
 
 Run it on every deploy, or wire it into a pre-commit hook.
 """
@@ -16,26 +19,28 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+OUT = ROOT / "out"
+PUBLIC = ROOT / "public"
 
-# file, live route, sitemap priority
+# built file (in out/), source file (for git lastmod), live route, sitemap priority
 PAGES = [
-    ("index.html", "https://nrdyn.com/", "1.0"),
-    ("custom-ai-solutions.html", "https://nrdyn.com/custom-ai-solutions", "0.9"),
-    ("training.html", "https://nrdyn.com/training", "0.9"),
-    ("digital-marketing.html", "https://nrdyn.com/digital-marketing", "0.9"),
-    ("aldyn.html", "https://nrdyn.com/aldyn", "0.9"),
-    ("contact.html", "https://nrdyn.com/contact", "0.7"),
-    ("privacy.html", "https://nrdyn.com/privacy", "0.3"),
+    ("index.html", "app/page.tsx", "https://nrdyn.com/", "1.0"),
+    ("custom-ai-solutions.html", "app/custom-ai-solutions/page.tsx", "https://nrdyn.com/custom-ai-solutions", "0.9"),
+    ("training.html", "app/training/page.tsx", "https://nrdyn.com/training", "0.9"),
+    ("digital-marketing.html", "app/digital-marketing/page.tsx", "https://nrdyn.com/digital-marketing", "0.9"),
+    ("aldyn.html", "app/aldyn/page.tsx", "https://nrdyn.com/aldyn", "0.9"),
+    ("contact.html", "app/contact/page.tsx", "https://nrdyn.com/contact", "0.7"),
+    ("privacy.html", "app/privacy/page.tsx", "https://nrdyn.com/privacy", "0.3"),
 ]
 
 # /thanks and /404 are noindex and deliberately absent from the sitemap.
 
 
-def last_modified(path):
-    """Committed date of the file, falling back to today for uncommitted work."""
+def last_modified(source_path):
+    """Committed date of the source file, falling back to today for uncommitted work."""
     try:
         out = subprocess.run(
-            ["git", "log", "-1", "--format=%cs", "--", path],
+            ["git", "log", "-1", "--format=%cs", "--", source_path],
             cwd=ROOT, capture_output=True, text=True, check=True,
         ).stdout.strip()
         if out:
@@ -46,14 +51,16 @@ def last_modified(path):
     return datetime.date.today().isoformat()
 
 
-def page_text(path):
-    """Strip a page down to readable markdown — no nav, no chrome, no scripts."""
-    src = (ROOT / path).read_text()
+def page_text(built_path):
+    """Strip a built page down to readable markdown — no nav, no chrome, no scripts."""
+    src = (OUT / built_path).read_text()
     body = src.split("</head>", 1)[1] if "</head>" in src else src
 
     # Chrome and machinery carry no meaning for a reader.
     body = re.sub(r"<(script|style|noscript|svg|nav|footer)\b.*?</\1>", "", body, flags=re.S)
-    body = re.sub(r'<div class="scene-stage".*?</div>', "", body, flags=re.S)
+    # The mobile nav panel duplicates the same links as a sibling of <nav>, not
+    # a child of it, so the tag-based strip above doesn't catch it.
+    body = re.sub(r'<div id="nav-panel".*?</div>', "", body, flags=re.S)
     # Purely decorative nodes are already hidden from assistive tech; hide them here too.
     body = re.sub(r"<span\b[^>]*aria-hidden=\"true\"[^>]*>.*?</span>", " ", body, flags=re.S)
 
@@ -88,26 +95,31 @@ def build_llms_full():
         "> Canonical summary: https://nrdyn.com/llms.txt",
         "",
     ]
-    for path, url, _ in PAGES:
+    for built_path, source_path, url, _ in PAGES:
         parts.append("---")
         parts.append("")
         parts.append(f"Source: {url}")
-        parts.append(f"Last modified: {last_modified(path)}")
+        parts.append(f"Last modified: {last_modified(source_path)}")
         parts.append("")
-        parts.append(page_text(path))
+        parts.append(page_text(built_path))
         parts.append("")
     out = "\n".join(parts).rstrip() + "\n"
-    (ROOT / "llms-full.txt").write_text(out)
+    # Written to both: public/ so it's committed and next dev serves it, and
+    # out/ directly since next build already copied public/ before this ran —
+    # without the second write, this deploy would publish yesterday's file.
+    (PUBLIC / "llms-full.txt").write_text(out)
+    if OUT.is_dir():
+        (OUT / "llms-full.txt").write_text(out)
     return len(out)
 
 
 def build_sitemap():
     rows = []
-    for path, url, priority in PAGES:
+    for _, source_path, url, priority in PAGES:
         rows.append(
             "  <url>\n"
             f"    <loc>{url}</loc>\n"
-            f"    <lastmod>{last_modified(path)}</lastmod>\n"
+            f"    <lastmod>{last_modified(source_path)}</lastmod>\n"
             "    <changefreq>weekly</changefreq>\n"
             f"    <priority>{priority}</priority>\n"
             "  </url>"
@@ -118,11 +130,15 @@ def build_sitemap():
         + "\n".join(rows)
         + "\n</urlset>\n"
     )
-    (ROOT / "sitemap.xml").write_text(out)
+    (PUBLIC / "sitemap.xml").write_text(out)
+    if OUT.is_dir():
+        (OUT / "sitemap.xml").write_text(out)
     return len(PAGES)
 
 
 if __name__ == "__main__":
+    if not OUT.is_dir():
+        sys.exit("out/ not found — run `npm run build` first.")
     size = build_llms_full()
     count = build_sitemap()
     print(f"llms-full.txt  {size:,} bytes")
