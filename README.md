@@ -8,53 +8,64 @@ Live site: <https://nrdyn.com>
 
 ## Stack
 
-Static HTML/CSS/JS — no build step, no bundler, no dependencies to install.
-Three.js drives the background scene; React + Babel (loaded from CDN) power the
-in-page tweaks panel.
+Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui, exported as
+static HTML (`output: "export"`) — no backend, deployed as a static site the
+same way the previous plain-HTML version was.
+
+The existing hand-authored design system (`styles/styles.css`,
+`styles/pages.css`, `styles/training.css`) is imported into `app/globals.css`
+alongside Tailwind, so every page's look carries over unchanged; Tailwind
+utilities and shadcn components (`/components/ui`) are available on top of it
+for new work, including components pulled in from 21st.dev.
 
 ## Pages
 
-| File                       | Route on live site      |
-| -------------------------- | ----------------------- |
-| `index.html`               | `/`                     |
-| `custom-ai-solutions.html` | `/custom-ai-solutions`  |
-| `training.html`            | `/training`             |
-| `digital-marketing.html`   | `/digital-marketing`    |
-| `aldyn.html`               | `/aldyn`                |
+| Route                       | Source                                    |
+| ---------------------------- | ------------------------------------------ |
+| `/`                           | `app/page.tsx`                              |
+| `/custom-ai-solutions`        | `app/custom-ai-solutions/page.tsx`          |
+| `/training`                   | `app/training/page.tsx`                     |
+| `/digital-marketing`          | `app/digital-marketing/page.tsx`            |
+| `/aldyn`                      | `app/aldyn/page.tsx`                        |
+| `/contact`                    | `app/contact/page.tsx`                      |
+| `/privacy`                    | `app/privacy/page.tsx`                      |
+| `/thanks`                     | `app/thanks/page.tsx`                       |
+| 404 fallback                  | `app/not-found.tsx`                         |
 
-## Assets
+## Structure
 
-- `styles.css` — global design system, layout, and the shared shell
-- `pages.css` — division/sub-page styles
-- `training.css` — training-page-specific styles
-- `scene.js` — Three.js background scene
-- `boot.js` — bootstrapping and scroll/reveal behaviour
-- `tweaks-app.jsx`, `tweaks-panel.jsx` — React tweaks panel (compiled in-browser)
-- `robots.txt`, `sitemap.xml` — crawler directives
+- `app/` — routes, one folder per page, plus the shared `layout.tsx` and `globals.css`
+- `components/` — shared chrome (`nav.tsx`, `footer.tsx`), `components/ui` (shadcn), page-specific pieces (e.g. `components/training/course-grid.tsx`)
+- `hooks/` — `use-reveal`, `use-shimmer` (ported from the old `boot.js`)
+- `lib/` — `seo.tsx` (metadata + JSON-LD helper), `theme.ts` (per-page accent/cool-theme CSS vars)
+- `styles/` — the pre-Next design system, imported wholesale into `app/globals.css`
+- `public/` — static assets, `robots.txt`, `sitemap.xml`, `llms.txt`/`llms-full.txt`
 
 ## Running locally
 
-Serve the folder over HTTP rather than opening the files via `file://`:
-
 ```bash
-python3 serve.py
+npm install
+npm run dev
 ```
 
-Then visit <http://localhost:8121>.
+Then visit <http://localhost:3000>.
 
-Use `serve.py` rather than `python3 -m http.server`. The stdlib server sends
-`Last-Modified` but no `Cache-Control` and no `ETag`, so the browser falls back
-to heuristic freshness and reuses files without revalidating — edits look like
-they haven't taken and you end up debugging a page that no longer exists.
-`serve.py` sends `no-store` on every response.
+## Building
 
-## A note on internal links
+```bash
+npm run build          # static export into out/
+python3 build-seo.py   # regenerate llms-full.txt and sitemap.xml from out/
+```
 
-The deployed site mixes extensionless routes (`/training`, `/aldyn`) with
-spaced filenames (`Custom AI Solutions.html`, `Digital Marketing.html`). In this
-repo all pages use consistent kebab-case `.html` filenames and relative links,
-so the site works when opened locally or served from any static host, including
-GitHub Pages. `<link rel="canonical">` tags still point at the production URLs.
+`build-seo.py` scrapes the built HTML in `out/` (not the `.tsx` sources) since
+that's what a crawler actually sees, and pulls `lastmod` from git history on
+the corresponding page source. It runs automatically as part of the Netlify
+build (see `netlify.toml`).
 
-If you deploy this repo directly, either add rewrite rules to keep the clean
-URLs, or let the `.html` links serve as-is.
+## Deploying
+
+Netlify, configured in `netlify.toml`: `npm run build && python3 build-seo.py`,
+publishing `out/`. Canonical URLs are extensionless (`/training`, not
+`/training.html`); Netlify serves `out/training.html` at that path by default,
+and the `.html` → extensionless redirects in `netlify.toml` catch anyone who
+lands on the old form.
