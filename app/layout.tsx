@@ -1,0 +1,66 @@
+import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, JetBrains_Mono, Spectral } from "next/font/google";
+import "./globals.css";
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
+const spectral = Spectral({
+  variable: "--font-spectral-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://nrdyn.com"),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0B0A0A" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F1EC" },
+  ],
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`theme-dark ${instrumentSerif.variable} ${jetbrainsMono.variable} ${spectral.variable}`}
+      // The inline script below appends 'js' to this element's classList
+      // before React hydrates, so the server/client className will always
+      // differ by that one token — expected, not a real mismatch.
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Marks JS-capable visitors so mobile nav CSS can hide the flat link
+            row in favor of the hamburger boot.js/Nav builds — without this,
+            a no-JS visitor would lose navigation entirely at mobile widths. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
