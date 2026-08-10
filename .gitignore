@@ -13,3 +13,10 @@
 # Local env
 .env
 .env.local
+
+# Next.js
+/node_modules
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
