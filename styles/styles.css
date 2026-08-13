@@ -269,18 +269,18 @@ body {
   font-size: 19px;
 }
 /* Symbol lockup. 1.2x cap height is the usual relationship for a non-letterform
-   mark, and it suited the old hexagon, which was square. The monogram that
-   replaced it is 0.64 as wide as it is tall, so at the same height it lost a
-   third of its area and read as a speck beside the wordmark. Matched on optical
-   weight instead — it takes the full line height rather than cap height.
+   mark, and it suited the old hexagon — a solid shape with nothing inside it to
+   resolve. This mark is a mesh of about twenty nodes and the hairlines between
+   them, so it is set by the size its detail needs rather than by cap height:
+   below roughly 30px the mesh silts up into a grey block.
 
    The mark inherits the wordmark's colour rather than taking --accent. The
-   old hexagon ran an --accent/--accent-2 gradient, but that mark was a solid
-   shape; this one is thin strokes, and an olive mark on Training's
-   olive-tinted capsule all but disappears. Cream holds on all four grounds,
-   and the accent still carries the page everywhere else. */
+   hexagon ran an --accent/--accent-2 gradient, but it was a solid shape; these
+   are hairlines, and an olive mesh on Training's olive-tinted capsule all but
+   disappears. Cream holds on all four grounds, and the accent still carries
+   the page everywhere else. */
 .nav-brand .brand-mark {
-  height: 1.55em;
+  height: 1.9em;
   width: auto;
   flex: none;
   transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
