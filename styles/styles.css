@@ -263,10 +263,18 @@ body {
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  /* No gap: the mark is the wordmark's N, not a symbol sitting beside it, so
+     it needs a letter's side bearing rather than a lockup's. */
+  gap: 0;
   font-weight: 600;
   letter-spacing: -0.02em;
-  font-size: 19px;
+  /* Was 19px, when the mark was a separate symbol and could be any size. As a
+     letter it has to carry its mesh at roughly the height of a capital, and
+     the mesh needs about 30px before its hairlines stop silting together —
+     which sets the type, rather than the other way round. Below about 24px
+     the mesh greys out and the mark's solid right bar is all that survives,
+     so the word reads "|rdyn". */
+  font-size: 24px;
 }
 /* Symbol lockup. 1.2x cap height is the usual relationship for a non-letterform
    mark, and it suited the old hexagon — a solid shape with nothing inside it to
@@ -280,9 +288,14 @@ body {
    disappears. Cream holds on all four grounds, and the accent still carries
    the page everywhere else. */
 .nav-brand .brand-mark {
-  height: 1.9em;
+  /* Overshoots the cap height on both sides — standard for a lettermark, and
+     here it buys the mesh the pixels it needs. The negative margins pull the
+     overshoot back out of the line box so the capsule doesn't grow, and tuck
+     the "r" against the mark's bar the way it would sit against a real N. */
+  height: 1.25em;
   width: auto;
   flex: none;
+  margin: -0.3em -0.04em -0.22em 0;
   transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .nav-brand:hover .brand-mark { transform: translateY(-1px); }

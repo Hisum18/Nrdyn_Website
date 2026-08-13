@@ -86,7 +86,12 @@ export function Nav({
             style={{ textDecoration: "none", color: "inherit" }}
           >
             <BrandMark className="brand-mark" />
-            <span>Nrdyn</span>
+            {/* The mark is the N. The letter is kept here but hidden, so the
+                DOM text, copy-paste and any text extraction still read
+                "Nrdyn" rather than "rdyn". */}
+            <span>
+              <span className="sr-only">N</span>rdyn
+            </span>
           </Link>
           <ul className="nav-links">
             {LINKS.map((link) => (
