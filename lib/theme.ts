@@ -5,9 +5,8 @@ import type { CSSProperties } from "react";
 const SUPPORT: Record<string, string> = {
   "#c98a5e": "#8FA8C4", // terracotta  -> slate blue   (brand, custom AI)
   "#9aa86a": "#D9C9A3", // olive       -> warm sand    (training)
-  "#c4646b": "#E8B79A", // clay rose   -> soft apricot (marketing)
   "#6e8fa8": "#C9B8A0", // slate blue  -> warm stone   (aldyn)
-  "#7fa9d9": "#A9C4DE", // sky blue    -> pale blue    (marketing, cool)
+  "#7fa9d9": "#A9C4DE", // sky blue    -> pale blue    (marketing)
 };
 
 /** The fixed counterweight for a page's accent — same pairing accentVars uses. */

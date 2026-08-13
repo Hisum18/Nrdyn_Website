@@ -64,38 +64,6 @@
   --glass-lift: 0 18px 44px color-mix(in oklab, #000 34%, transparent);
 }
 
-html.theme-light {
-  --bg: #F4F1EC;
-  --bg-2: #FFFFFF;
-  --fg: #14100E;
-  --fg-muted: rgba(20, 16, 14, 0.74);
-  --fg-dim: rgba(20, 16, 14, 0.58);
-  --line: rgba(20, 16, 14, 0.10);
-  --surface-1: #FFFFFF;
-  --surface-2: #FFFFFF;
-  --surface-3: #FBF9F5;
-  --surface-hover: #F1ECE4;
-}
-
-/* Cool ground. Opt-in per page via <html class="theme-cool">, currently the
-   marketing division. The warm ladder above reads as mud under a blue
-   background, so this is the same structure rotated to a cool hue: the greys
-   carry a blue bias, the foreground drops its ivory warmth, and the accent
-   pair goes sky-into-pale rather than clay-into-apricot. Same rung spacing, so
-   every component that uses the tokens carries over untouched. */
-html.theme-cool {
-  --bg: #0A0B0E;
-  --bg-2: #14161C;
-  --fg: #EEF1F5;
-  --fg-muted: rgba(238, 241, 245, 0.76);
-  --fg-dim: rgba(238, 241, 245, 0.56);
-  --line: rgba(238, 241, 245, 0.11);
-  --surface-1: #14161C;
-  --surface-2: #1B1F27;
-  --surface-3: #252A34;
-  --surface-hover: #2F3540;
-}
-
 /* ─── Screen-reader only (for AI/SEO crawlers) ─── */
 .sr-only {
   position: absolute;
@@ -719,29 +687,13 @@ section { position: relative; z-index: 2; }
 /* ─── Hero actions ─── */
 /* The hero pair is squared off rather than pill-shaped: at this size a full
    radius reads soft, and the flat corner sits better under a tightly tracked
-   display headline. The primary action carries a thin outer frame so it has
-   visible weight against the ghost button beside it. */
+   display headline. */
 .hero-ctas { align-items: center; gap: 10px; }
 .hero-ctas .btn {
   border-radius: 12px;
   font-size: 16px;
   padding: 13px 22px;
 }
-.btn-frame {
-  display: inline-flex;
-  padding: 2px;
-  border-radius: 15px;
-  border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--fg) 10%, transparent);
-  transition: transform 200ms ease, background 200ms ease;
-}
-.btn-frame:hover {
-  transform: scale(1.02);
-  background: color-mix(in oklab, var(--fg) 17%, transparent);
-}
-/* The frame does the scaling now; scaling the button too would push it past
-   its own border. */
-.btn-frame .btn-primary:hover { transform: none; }
 
 /* ─── Glass cards ─── */
 /* Frosted panels sitting over the 3D scene, which is what they sample through
@@ -985,205 +937,6 @@ section { position: relative; z-index: 2; }
   padding-bottom: 8px;
 }
 
-/* ─── Capability grid ─── */
-.cap-grid {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 var(--pad) 140px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-/* Featured AI card — spans both columns */
-.cap-feature {
-  grid-column: 1 / -1;
-  min-height: 480px;
-  padding: 48px;
-  background:
-    radial-gradient(ellipse 80% 100% at 85% 50%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
-    color-mix(in oklab, var(--bg-2) 88%, transparent);
-  border: 0.5px solid color-mix(in oklab, var(--accent) 25%, var(--line));
-}
-.cap-feature::before { opacity: 0.5; }
-.cap-feature:hover::before { opacity: 1; }
-.cap-feature-body {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 48px;
-  align-items: center;
-  height: 100%;
-}
-.cap-feature-text { display: flex; flex-direction: column; gap: 18px; }
-.cap-feature-title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(28px, 3.8vw, 48px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  max-width: 18ch;
-}
-.cap-feature-title em {
-  font-family: var(--font-editorial);
-  font-style: normal;
-  font-weight: 400;
-  background: linear-gradient(110deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.cap-feature p {
-  color: var(--fg-muted);
-  font-size: clamp(15px, 1.1vw, 17px);
-  line-height: 1.55;
-  max-width: 48ch;
-}
-.cap-feature-bullets {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 8px 0;
-}
-.cap-feature-bullets li {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  color: var(--fg-muted);
-  font-size: 14px;
-  letter-spacing: -0.005em;
-}
-.cap-feature-bullets li span {
-  color: var(--accent);
-  font-size: 9px;
-  transform: translateY(-2px);
-}
-.cap-feature-cta { align-self: flex-start; margin-top: 4px; }
-.cap-feature-vis {
-  position: relative;
-  height: 100%;
-  min-height: 320px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.cap-feature-tag {
-  position: absolute;
-  top: 24px; right: 28px;
-  font-family: var(--font-editorial);
-  font-style: normal;
-  font-size: 17px;
-  color: var(--accent);
-  letter-spacing: -0.01em;
-}
-.glyph-ai-large { width: 100%; max-width: 360px; height: auto; }
-.cap {
-  position: relative;
-  padding: 36px;
-  border-radius: 22px;
-  border: 0.5px solid var(--line);
-  background: var(--surface-2);
-  min-height: 360px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 400ms ease;
-}
-.cap:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in oklab, var(--fg) 18%, transparent);
-}
-.cap::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: 22px;
-  padding: 1px;
-  background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 50%, transparent), transparent 50%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 400ms ease;
-  pointer-events: none;
-}
-.cap:hover::before { opacity: 1; }
-.cap-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: var(--fg-dim);
-}
-.cap-vis {
-  height: 120px;
-  margin: 24px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-.cap-vis svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.cap h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 26px;
-  letter-spacing: -0.02em;
-  margin-bottom: 12px;
-}
-.cap p {
-  color: var(--fg-muted);
-  font-size: 15px;
-  line-height: 1.5;
-  letter-spacing: -0.005em;
-}
-
-/* SVG glyph animations */
-.glyph-net circle, .glyph-net line {
-  stroke: var(--accent);
-  stroke-width: 1;
-  fill: none;
-}
-.glyph-net .node { fill: var(--accent); }
-.glyph-net .pulse {
-  animation: pulse 3s ease-in-out infinite;
-  transform-origin: center;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 1; }
-}
-
-.glyph-shield path { stroke: var(--accent); stroke-width: 1.2; fill: none; }
-.glyph-shield .check { stroke-dasharray: 30; stroke-dashoffset: 30; animation: drawCheck 3s ease forwards infinite; }
-@keyframes drawCheck {
-  0%, 30% { stroke-dashoffset: 30; }
-  60%, 100% { stroke-dashoffset: 0; }
-}
-
-.glyph-chart rect { fill: var(--accent); transform-origin: bottom; animation: bar 2.4s ease-in-out infinite; }
-.glyph-chart rect:nth-child(1) { animation-delay: 0s; }
-.glyph-chart rect:nth-child(2) { animation-delay: 0.2s; }
-.glyph-chart rect:nth-child(3) { animation-delay: 0.4s; }
-.glyph-chart rect:nth-child(4) { animation-delay: 0.6s; }
-.glyph-chart rect:nth-child(5) { animation-delay: 0.8s; }
-@keyframes bar { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
-
-.glyph-ai .ring {
-  stroke: var(--accent);
-  stroke-width: 1;
-  fill: none;
-  transform-origin: center;
-  animation: spin 16s linear infinite;
-}
-.glyph-ai .ring-2 { animation-duration: 22s; animation-direction: reverse; }
-.glyph-ai .core { fill: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
 /* ─── Manifesto / bridge section ─── */
 .manifesto {
   max-width: 1180px;
@@ -1215,72 +968,6 @@ section { position: relative; z-index: 2; }
   color: var(--fg-muted);
   font-size: clamp(15px, 1.15vw, 18px);
   line-height: 1.6;
-}
-
-/* ─── Advantage list ─── */
-.advantages {
-  background: var(--bg-2);
-  border-top: 0.5px solid var(--line);
-  border-bottom: 0.5px solid var(--line);
-  padding: 140px 0;
-}
-.adv-inner {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 var(--pad);
-}
-.adv-list {
-  margin-top: 60px;
-  list-style: none;
-}
-.adv-item {
-  display: grid;
-  grid-template-columns: 80px 1fr 1fr 80px;
-  gap: 40px;
-  align-items: baseline;
-  padding: 36px 0;
-  border-top: 0.5px solid var(--line);
-  transition: padding 400ms ease;
-  cursor: default;
-}
-.adv-item:last-child { border-bottom: 0.5px solid var(--line); }
-.adv-item:hover { padding-left: 12px; }
-.adv-item .num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--fg-dim);
-  letter-spacing: 0.1em;
-}
-.adv-item h4 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(22px, 2.4vw, 32px);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-.adv-item p {
-  font-size: 15px;
-  color: var(--fg-muted);
-  line-height: 1.5;
-  max-width: 48ch;
-}
-.adv-item .arrow-icon {
-  justify-self: end;
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  border: 0.5px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  color: var(--fg-muted);
-  transition: transform 300ms ease, background 300ms ease, color 300ms ease;
-}
-.adv-item:hover .arrow-icon {
-  background: var(--accent);
-  color: var(--bg);
-  border-color: var(--accent);
-  transform: rotate(-45deg);
 }
 
 /* ─── CTA ─── */
@@ -1558,13 +1245,6 @@ footer {
      once something exists to replace them. */
   html.js .nav-links { display: none; }
   .section-head { grid-template-columns: 1fr; gap: 20px; padding-top: 100px; }
-  .cap-grid { grid-template-columns: 1fr; }
-  .cap-feature { padding: 32px; min-height: 0; }
-  .cap-feature-body { grid-template-columns: 1fr; gap: 24px; }
-  .cap-feature-vis { min-height: 200px; }
-  .adv-item { grid-template-columns: 48px 1fr; }
-  .adv-item p { grid-column: 2; }
-  .adv-item .arrow-icon { display: none; }
   .compare { overflow-x: auto; }
   .compare-table { min-width: 640px; }
 }
