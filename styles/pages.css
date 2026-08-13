@@ -73,9 +73,10 @@
   border: 0.5px solid var(--line);
   /* Glass, not a flat panel — the animated background behind the page should
      still read as moving through the cards, not just in the gaps around them. */
-  background: color-mix(in oklab, var(--surface-2) 62%, transparent);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
   text-decoration: none;
   color: var(--fg);
   overflow: hidden;
@@ -83,7 +84,7 @@
 }
 .division-card:hover {
   transform: translateY(-3px);
-  background: color-mix(in oklab, var(--surface-3) 68%, transparent);
+  background: var(--glass-bg-hover);
   border-color: color-mix(in oklab, var(--fg) 20%, transparent);
 }
 .division-card::after {
@@ -158,14 +159,15 @@
   padding: 40px;
   border-radius: 22px;
   border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--surface-2) 62%, transparent);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
   transition: border-color 400ms ease, transform 400ms cubic-bezier(0.2,0.7,0.2,1), background 400ms ease;
 }
 .svc-row:hover {
   transform: translateY(-2px);
-  background: color-mix(in oklab, var(--surface-3) 68%, transparent);
+  background: var(--glass-bg-hover);
   border-color: color-mix(in oklab, var(--fg) 16%, transparent);
 }
 .svc-head h3 {
@@ -204,21 +206,24 @@
   padding: 34px;
   border-radius: 22px;
   border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--surface-2) 62%, transparent);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
   transition: border-color 400ms ease, transform 400ms cubic-bezier(0.2,0.7,0.2,1), background 400ms ease;
 }
 .course-card:hover {
   transform: translateY(-2px);
-  background: color-mix(in oklab, var(--surface-3) 68%, transparent);
+  background: var(--glass-bg-hover);
   border-color: color-mix(in oklab, var(--fg) 16%, transparent);
 }
+/* The featured card keeps the shared glass and adds an accent bloom on top,
+   so it reads as the same material with a light behind it. */
 .course-card.is-featured {
   grid-column: 1 / -1;
   background:
-    radial-gradient(ellipse 60% 100% at 88% 50%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
-    color-mix(in oklab, var(--surface-2) 68%, transparent);
+    radial-gradient(ellipse 60% 100% at 88% 50%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%),
+    var(--glass-bg);
   border-color: color-mix(in oklab, var(--accent) 28%, var(--line));
 }
 .course-badge {
@@ -272,9 +277,10 @@
   padding: 48px;
   border-radius: 24px;
   border: 0.5px solid var(--line);
-  background: color-mix(in oklab, var(--surface-2) 62%, transparent);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
 }
 .feature-card:nth-child(even) .feature-vis { order: -1; }
 .feature-eyebrow {
@@ -821,12 +827,41 @@
     radial-gradient(150% 150% at 50% 50%, transparent 68%, rgba(0,0,0,0.32) 100%);
 }
 
-/* The single-column hero carries a scrim (.page-hero--focus::before) that
-   settles to an opaque var(--bg) across the copy. That was the right call over
-   a bare particle field, but over the halo it paints a hard-edged dark
-   rectangle — the halo's own dark centre already gives the text its ground. So
-   where there is a halo, the scrim stands down. */
-body:has(.hero-aurora) .page-hero--focus::before { content: none; }
+/* Hero legibility over the animated background.
+
+   The stock scrim above settles to an opaque var(--bg), which over a backdrop
+   painted a hard-edged rectangle — so it used to stand down entirely wherever
+   a hero backdrop existed. That held while the backdrop was a dark CSS
+   gradient with its own dark centre. It does not hold for the shader: bright
+   accent-coloured light drifts across the frame, and where it passes behind
+   the headline the accent-tinted words drop to almost no contrast (worst on
+   Training and Aldyn, whose accents are pale to begin with).
+
+   So the scrim comes back, reshaped: anchored under the copy on the left,
+   ending fully transparent rather than at page ground, so it darkens the text
+   column without drawing an edge across the open half. */
+body:has(.hero-aurora) .page-hero--focus::before {
+  content: "";
+  /* Full-bleed rather than inset to the hero's own box. Bounded to the hero,
+     the gradient was still dark when it hit the element's left edge, drawing a
+     visible vertical seam down the page; spanning the viewport puts that edge
+     off-screen. body is overflow-x: hidden, so 100vw can't add a scrollbar. */
+  left: 50%;
+  right: auto;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    100deg,
+    color-mix(in oklab, #000 70%, transparent) 0%,
+    color-mix(in oklab, #000 54%, transparent) 26%,
+    color-mix(in oklab, #000 24%, transparent) 48%,
+    transparent 70%
+  );
+  /* The gradient only falls off horizontally, so its top and bottom edges cut
+     off square and drew a faint rule across the page. Mask them out. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 74%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 74%, transparent 100%);
+}
 
 /* ─── Hero intro ─── */
 /* A short, staggered entrance for the hero's own content (badge, headline,

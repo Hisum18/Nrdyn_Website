@@ -31,6 +31,37 @@
   --font-editorial: "Helvetica Neue", Helvetica, Arial, "system-ui", sans-serif;
   /* Hero headlines only — matches the reference hero component's display type. */
   --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+
+  /* ─── Liquid glass ───
+     Every translucent surface (cards, service rows, the compare table, the FAQ
+     panel) draws from these so they read as one material instead of seven
+     hand-tuned approximations.
+
+     Apple's Liquid Glass also refracts what's behind it. On the web that needs
+     an SVG feDisplacementMap fed through backdrop-filter, which Chrome doesn't
+     support — it would silently degrade for most visitors, so it's left out.
+     What's here is the rest of the recipe, and it carries most of the effect:
+
+       --glass-bg     a directional sheen over the tinted base, so the surface
+                      looks lit from the upper left rather than evenly frosted
+       --glass-blur   heavy blur plus a saturation lift — the colour boost is
+                      what sells it as a lens rather than frosted plastic
+       --glass-edge   a bright top rim and a dark bottom rim; together they
+                      give the panel apparent thickness. Insets rather than a
+                      pseudo-element so this works on <table> too, and so it
+                      can't collide with the ::before/::after several of these
+                      surfaces already use for hover rings and bloom. */
+  --glass-bg:
+    linear-gradient(157deg, color-mix(in oklab, #fff 7%, transparent) 0%, transparent 42%),
+    color-mix(in oklab, var(--surface-2) 58%, transparent);
+  --glass-bg-hover:
+    linear-gradient(157deg, color-mix(in oklab, #fff 10%, transparent) 0%, transparent 46%),
+    color-mix(in oklab, var(--surface-3) 64%, transparent);
+  --glass-blur: blur(28px) saturate(180%);
+  --glass-edge:
+    inset 0 1px 0 color-mix(in oklab, #fff 17%, transparent),
+    inset 0 -1px 0 color-mix(in oklab, #000 26%, transparent);
+  --glass-lift: 0 18px 44px color-mix(in oklab, #000 34%, transparent);
 }
 
 html.theme-light {
@@ -724,10 +755,10 @@ section { position: relative; z-index: 2; }
   padding: clamp(20px, 2.2vw, 28px);
   border-radius: 24px;
   border: 0.5px solid color-mix(in oklab, var(--fg) 14%, transparent);
-  background: color-mix(in oklab, var(--fg) 7%, transparent);
-  backdrop-filter: blur(26px) saturate(150%);
-  -webkit-backdrop-filter: blur(26px) saturate(150%);
-  box-shadow: 0 28px 60px color-mix(in oklab, #000 45%, transparent);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), 0 28px 60px color-mix(in oklab, #000 45%, transparent);
 }
 /* Soft bloom bleeding in from the top-right corner, so the surface has a light
    source rather than reading as uniformly frosted. */
@@ -1372,13 +1403,19 @@ footer {
 }
 .compare-table {
   width: 100%;
-  border-collapse: collapse;
+  /* separate, not collapse: collapsed borders defeat border-radius on the
+     table box, so the rounded corners were being squared off by the cells. */
+  border-collapse: separate;
+  border-spacing: 0;
   border: 0.5px solid var(--line);
   border-radius: 22px;
   overflow: hidden;
-  /* Near-opaque, same reasoning as .division-card: at 70% the geometry behind
-     the table showed through as a grey smudge across the middle column. */
-  background: var(--surface-2);
+  /* Glass, matching .division-card/.course-card — as a flat opaque slab this
+     read as a foreign panel dropped onto the animated background. */
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
 }
 .compare-table thead th {
   text-align: left;
@@ -1419,19 +1456,29 @@ footer {
   vertical-align: top;
   border-left: 0.5px solid var(--line);
 }
-.compare-table tbody tr { border-top: 0.5px solid var(--line); }
+/* Row separators live on the cells, not the <tr>: with border-collapse
+   separate (needed for the rounded corners) a border on the row itself
+   doesn't paint. */
+.compare-table tbody tr > * { border-top: 0.5px solid var(--line); }
 .compare-table td.is-nrdyn {
   color: var(--fg);
   background: color-mix(in oklab, var(--accent) 8%, transparent);
 }
 .compare-table td .yes { color: var(--accent); font-weight: 600; }
+/* The caption is a description of the table for screen readers first; on
+   screen it reads as a quiet footnote rather than the mono "code comment"
+   it used to, which looked like leftover debris under the panel. */
 .compare-table caption {
   caption-side: bottom;
-  padding: 16px 4px 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  /* 24px matches the cells' side padding so the note lines up with the first
+     column, and it clears the table's own corner radius — at 2px the rounded
+     bottom-left corner clipped the caption's first letter, since overflow is
+     hidden on the table to round those corners in the first place. */
+  padding: 14px 24px 0;
+  font-size: 12.5px;
+  line-height: 1.5;
   color: var(--fg-dim);
-  letter-spacing: 0.04em;
+  letter-spacing: -0.005em;
   text-align: left;
 }
 
@@ -1441,17 +1488,26 @@ footer {
   margin: 0 auto;
   padding: 0 var(--pad) 120px;
 }
+/* Glass panel, like the cards and the compare table. As bare hairlines the
+   questions sat straight on the animated background, which moves underneath
+   them and made the text hard to hold onto. */
 .faq-list {
   margin-top: 48px;
-  border-top: 0.5px solid var(--line);
+  border-radius: 22px;
+  border: 0.5px solid var(--line);
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
 }
-.faq-item {
-  border-bottom: 0.5px solid var(--line);
+.faq-item + .faq-item {
+  border-top: 0.5px solid var(--line);
 }
 .faq-item summary {
   list-style: none;
   cursor: pointer;
-  padding: 28px 8px;
+  padding: 26px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1484,7 +1540,7 @@ footer {
   border-color: var(--accent);
 }
 .faq-item .faq-answer {
-  padding: 0 8px 28px;
+  padding: 0 28px 26px;
   max-width: 72ch;
   color: var(--fg-muted);
   font-size: clamp(15px, 1.2vw, 17px);

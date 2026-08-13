@@ -1,8 +1,10 @@
 /* training.css — Training page specific styles */
 
-.training-hero {
-  min-height: 86svh;
-}
+/* No min-height override here. This used to pin the training hero to 86svh,
+   from back when the heroes weren't full-viewport. Every other division hero
+   is now 100svh (.page-hero--focus), and since training.css loads last this
+   quietly won — leaving training's hero ~14% short and its content riding up
+   higher than the same content on every sibling page. */
 .training-hero h1 {
   max-width: 22ch;
 }
@@ -52,7 +54,11 @@
 .train-filters {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 var(--pad) 26px;
+  /* 96px top matches .section-head, which is what opens every other section on
+     the site. The courses section leads with this strip instead of a heading,
+     so without it the filters sat flush against the hero with no breathing
+     room at all. */
+  padding: 96px var(--pad) 26px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -307,21 +313,8 @@
   color: transparent;
 }
 
-/* Hero legibility — soft dark wash behind the text, above the 3D scene */
-.training-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 64% 58% at 50% 44%,
-    color-mix(in oklab, var(--bg) 72%, transparent) 0%,
-    color-mix(in oklab, var(--bg) 30%, transparent) 45%,
-    transparent 72%);
-}
-html.theme-light .training-hero::before {
-  background: radial-gradient(ellipse 64% 58% at 50% 44%,
-    color-mix(in oklab, var(--bg) 80%, transparent) 0%,
-    color-mix(in oklab, var(--bg) 38%, transparent) 45%,
-    transparent 72%);
-}
+/* The training-specific hero legibility wash lived here, targeting the same
+   ::before that .page-hero--focus uses for the shared hero scrim — so the two
+   fought over one pseudo-element, each winning different properties. The
+   shared scrim covers every division page including this one, so this is gone
+   rather than reconciled. */
