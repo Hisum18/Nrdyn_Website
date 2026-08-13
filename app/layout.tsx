@@ -45,6 +45,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`theme-dark ${instrumentSerif.variable} ${jetbrainsMono.variable} ${spectral.variable}`}
+      // styles.css sets `scroll-behavior: smooth` so in-page anchors glide.
+      // On a route change the router also scrolls to the top, and that
+      // inherited the same easing: leaving one page near the bottom meant
+      // watching the next one scroll all the way up before you could read it.
+      //
+      // The router only suppresses smooth scrolling for a navigation when it
+      // finds this attribute — it can't tell an author's smooth scroll from
+      // its own, so it looks for an explicit opt-in rather than overriding
+      // the stylesheet blind. Without it the workaround is skipped entirely.
+      // Anchors within a page still animate; only navigations jump.
+      data-scroll-behavior="smooth"
       // The inline script below appends 'js' to this element's classList
       // before React hydrates, so the server/client className will always
       // differ by that one token — expected, not a real mismatch.
