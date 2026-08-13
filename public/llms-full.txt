@@ -6,7 +6,7 @@
 ---
 
 Source: https://nrdyn.com/
-Last modified: 2026-08-07
+Last modified: 2026-08-12
 
 Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product for IRS tax audits. Contact info@nrdyn.com.
 Skip to content
@@ -71,7 +71,22 @@ Why Nrdyn
 
 What changes when AI, infrastructure, training, marketing, and software come from a single accountable team.
 
-How the same five capabilities are arranged with one supplier versus several. Capability Separate suppliers Nrdyn Custom AI + the infrastructure to run it Two or more suppliers, split scope One team Train your team on the same stack you run Third-party curriculum Taught by our engineers Marketing that understands the product Ramp-up on your product In-house context Accountability when something breaks Shared between suppliers Single owner Software built by the same people Licensed off the shelf Aldyn + custom builds
+### Separate suppliers
+- Custom AI + the infrastructure to run it Two or more suppliers, split scope
+- Train your team on the same stack you run Third-party curriculum
+- Marketing that understands the product Ramp-up on your product
+- Accountability when something breaks Shared between suppliers
+- Software built by the same people Licensed off the shelf
+
+### Nrdyn
+Recommended - Custom AI + the infrastructure to run it One team
+- Train your team on the same stack you run Taught by our engineers
+- Marketing that understands the product In-house context
+- Accountability when something breaks Single owner
+- Software built by the same people Aldyn + custom builds
+
+How the same five capabilities are arranged with one supplier versus several.
+
 FAQ
 
 ## Common questions
@@ -92,7 +107,7 @@ Or reach us directly at info@nrdyn.com
 ---
 
 Source: https://nrdyn.com/custom-ai-solutions
-Last modified: 2026-08-07
+Last modified: 2026-08-10
 
 Skip to content
 
@@ -172,7 +187,7 @@ Start a project Train your team
 ---
 
 Source: https://nrdyn.com/training
-Last modified: 2026-08-07
+Last modified: 2026-08-12
 
 Skip to content
 
@@ -187,36 +202,42 @@ Most in-demand
 Train for the NVIDIA Agentic AI Professional certification: building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who run agents in production.
 Level : Intermediate–Advanced Format : Live + self-paced Workload : ~32 hrs Labs : Hands-on
 Ask about this track : NVIDIA Agentic AI Professional Certification
+
 Red Hat
 
 ### RHCSA Certification Training (EX200)
 The best RHCSA prep is hands-on. Our EX200 course drills Linux administration, storage, users, services, and SELinux with exam-style labs.
 Level : Beginner–Intermediate Workload : ~40 hrs Exam : EX200
 Ask about this track : RHCSA Certification Training (EX200)
+
 Red Hat
 
 ### RHCE Training Course (EX294)
 Become a Red Hat Certified Engineer with automation at the core: Ansible, advanced administration, and the EX294 performance exam.
 Level : Intermediate Workload : ~40 hrs Exam : EX294
 Ask about this track : RHCE Training Course (EX294)
+
 Automation
 
 ### Red Hat Ansible Automation Training
 Practical Ansible from playbooks to roles and inventories, with automation patterns for real infrastructure at scale.
 Level : Beginner–Intermediate Workload : ~24 hrs Labs : Hands-on
 Ask about this track : Red Hat Ansible Automation Training
+
 Cisco
 
 ### CCNA Certification Training (200-301)
 Cisco CCNA covering networking fundamentals, IP connectivity, security, and automation. Most learners certify in 8–12 weeks.
 Level : Beginner–Intermediate Workload : ~60 hrs Exam : 200-301
 Ask about this track : CCNA Certification Training (200-301)
+
 AWS
 
 ### AWS Solutions Architect Associate (SAA-C03)
 One of the most in-demand cloud certs. Core AWS services, well-architected design, security, and cost optimization with hands-on labs.
 Level : Intermediate Workload : ~40 hrs Exam : SAA-C03
 Ask about this track : AWS Solutions Architect Associate (SAA-C03)
+
 Google Cloud
 
 ### GCP Certification Training
@@ -230,7 +251,7 @@ Choosing a path
 
 A quick comparison of typical prep time and who each certification is for.
 
-Typical preparation time and audience by certification. Certification Typical prep Best for RHCSA (EX200) 4–6 weeks New Linux administrators RHCE (EX294) 5–7 weeks Admins moving to automation CCNA (200-301) 8–12 weeks Networking beginners NVIDIA Agentic AI 4–6 weeks AI & ML engineers AWS SAA (SAA-C03) 6–8 weeks Cloud architects GCP (ACE / PCA) 6–10 weeks Google Cloud teams
+Typical preparation time and audience by certification. Certification Typical prep Best for Red Hat RHCSA (EX200) 4–6 weeks New Linux administrators RHCE (EX294) 5–7 weeks Admins moving to automation Networking CCNA (200-301) 8–12 weeks Networking beginners AI NVIDIA Agentic AI 4–6 weeks AI & ML engineers Cloud AWS SAA (SAA-C03) 6–8 weeks Cloud architects GCP (ACE / PCA) 6–10 weeks Google Cloud teams
 FAQ
 
 ## Questions from learners
@@ -250,7 +271,7 @@ Enroll now See AI services
 ---
 
 Source: https://nrdyn.com/digital-marketing
-Last modified: 2026-08-07
+Last modified: 2026-08-12
 
 Skip to content
 
@@ -337,13 +358,14 @@ Request a proposal Meet Aldyn
 ---
 
 Source: https://nrdyn.com/aldyn
-Last modified: 2026-08-07
+Last modified: 2026-08-12
 
 Skip to content
 
 # Aldyn: AI software for IRS tax audits.
 Aldyn is AI software that manages your IRS audit end to end: organising the case, cross-checking your tax attorney's work, running connected AI email across your inboxes, and creating deadlines automatically so nothing slips while the stakes are highest.
 Get a demo See features
+
 Case management
 
 ### Your entire IRS audit, in one managed case.
@@ -374,7 +396,22 @@ Why Aldyn
 
 The same case, managed in one place instead of scattered across folders, threads and calendars.
 
-The same five audit tasks, handled manually and in Aldyn. Task Manual / spreadsheets With Aldyn Case organization Folders and email threads One managed case Checking attorney work Reviewed by you, unaided AI cross-check & flags Finding an old message Search by keyword Chat with your inbox Tracking deadlines Entered by hand Auto-created & tracked Knowing case status Re-read the file AI summary on demand
+### Manual / spreadsheets
+- Case organization Folders and email threads
+- Checking attorney work Reviewed by you, unaided
+- Finding an old message Search by keyword
+- Tracking deadlines Entered by hand
+- Knowing case status Re-read the file
+
+### With Aldyn
+Recommended - Case organization One managed case
+- Checking attorney work AI cross-check & flags
+- Finding an old message Chat with your inbox
+- Tracking deadlines Auto-created & tracked
+- Knowing case status AI summary on demand
+
+The same five audit tasks, handled manually and in Aldyn.
+
 FAQ
 
 ## Questions from owners and firms
@@ -394,7 +431,7 @@ Get a demo Back to Nrdyn
 ---
 
 Source: https://nrdyn.com/contact
-Last modified: 2026-08-07
+Last modified: 2026-08-10
 
 Skip to content
 Contact
@@ -414,7 +451,7 @@ Send message Prefer email? Reach us directly at info@nrdyn.com .
 ---
 
 Source: https://nrdyn.com/privacy
-Last modified: 2026-08-07
+Last modified: 2026-08-10
 
 Skip to content
 Legal
