@@ -1164,6 +1164,137 @@ footer {
   text-align: left;
 }
 
+/* ─── Us vs them (two-card comparison) ─── */
+/* The shape 21st.dev's comparison-2 uses, rebuilt on this site's tokens rather
+   than installed: the published component is light-themed, keyed to shadcn's
+   --background/--foreground, and pulls in Radix plus a second icon set.
+   Structure and mechanics are what's worth taking.
+
+   It replaces the three-column .compare-table on Home and Aldyn. Those tables
+   were already "their column vs our column" with a highlighted winner, and at
+   three columns they forced a 640px min-width and a sideways scroll on a
+   phone. Two cards stack instead. The capability that was the row header is
+   repeated as a label inside each row, so a row still says what it's about
+   once the pairing is no longer carried by the grid. */
+.versus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.versus-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  border: 0.5px solid var(--line);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
+}
+/* The winning card carries the accent the highlighted column used to: a warm
+   edge and a bloom behind the header, so it reads as the answer rather than
+   just the right-hand option. */
+.versus-card--us {
+  border-color: color-mix(in oklab, var(--accent) 30%, var(--line));
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%),
+    var(--glass-bg);
+}
+.versus-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 26px 20px;
+  border-bottom: 0.5px solid var(--line);
+}
+.versus-head h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(17px, 1.6vw, 21px);
+  letter-spacing: -0.02em;
+  color: var(--fg-muted);
+}
+.versus-card--us .versus-head h3 { color: var(--fg); }
+.versus-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 0.5px solid color-mix(in oklab, var(--accent) 40%, var(--line));
+}
+.versus-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 26px;
+}
+.versus-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+}
+.versus-row + .versus-row { border-top: 0.5px solid var(--line); }
+/* Square marks rather than circles, matching the reference — against rounded
+   cards and pill badges the hard corner is what makes them read as marks and
+   not another button. */
+.versus-mark {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.versus-mark svg { width: 12px; height: 12px; stroke-width: 2.4; }
+.versus-mark--no {
+  background: color-mix(in oklab, var(--fg) 9%, transparent);
+  color: var(--fg-dim);
+}
+.versus-mark--yes {
+  background: var(--accent);
+  color: var(--bg);
+}
+.versus-text { display: flex; flex-direction: column; gap: 3px; }
+.versus-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg);
+  letter-spacing: -0.005em;
+}
+.versus-card--them .versus-label { color: var(--fg-muted); }
+.versus-value {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--fg-dim);
+  letter-spacing: -0.005em;
+}
+.versus-card--us .versus-value { color: var(--accent); font-weight: 500; }
+/* Pushed to the bottom edge so both cards' footers line up even when one
+   column's copy runs a line longer. */
+.versus-foot {
+  margin-top: auto;
+  padding: 20px 26px;
+  border-top: 0.5px solid var(--line);
+}
+.versus-foot .btn { width: 100%; justify-content: center; }
+.versus-note {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--fg-dim);
+  letter-spacing: -0.005em;
+}
+
+@media (max-width: 860px) {
+  .versus { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ─── FAQ (native <details>, crawlable, no-JS) ─── */
 .faq {
   max-width: 980px;

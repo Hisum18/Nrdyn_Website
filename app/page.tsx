@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Versus, type VersusRow } from "@/components/ui/versus";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { HeroBackground } from "@/components/hero-background";
@@ -140,6 +141,34 @@ const faqGraph = {
     },
   ],
 };
+
+const COMPARE_ROWS: VersusRow[] = [
+  {
+    label: "Custom AI + the infrastructure to run it",
+    them: "Two or more suppliers, split scope",
+    us: "One team",
+  },
+  {
+    label: "Train your team on the same stack you run",
+    them: "Third-party curriculum",
+    us: "Taught by our engineers",
+  },
+  {
+    label: "Marketing that understands the product",
+    them: "Ramp-up on your product",
+    us: "In-house context",
+  },
+  {
+    label: "Accountability when something breaks",
+    them: "Shared between suppliers",
+    us: "Single owner",
+  },
+  {
+    label: "Software built by the same people",
+    them: "Licensed off the shelf",
+    us: "Aldyn + custom builds",
+  },
+];
 
 export default function HomePage() {
   return (
@@ -485,58 +514,15 @@ export default function HomePage() {
             </p>
           </div>
 
-          <table className="compare-table reveal">
-            <caption>
-              How the same five capabilities are arranged with one supplier versus
-              several.
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Capability</th>
-                <th scope="col">Separate suppliers</th>
-                <th scope="col" className="is-nrdyn">
-                  Nrdyn
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Custom AI + the infrastructure to run it</th>
-                <td>Two or more suppliers, split scope</td>
-                <td className="is-nrdyn">
-                  <span className="yes">One team</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Train your team on the same stack you run</th>
-                <td>Third-party curriculum</td>
-                <td className="is-nrdyn">
-                  <span className="yes">Taught by our engineers</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Marketing that understands the product</th>
-                <td>Ramp-up on your product</td>
-                <td className="is-nrdyn">
-                  <span className="yes">In-house context</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Accountability when something breaks</th>
-                <td>Shared between suppliers</td>
-                <td className="is-nrdyn">
-                  <span className="yes">Single owner</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Software built by the same people</th>
-                <td>Licensed off the shelf</td>
-                <td className="is-nrdyn">
-                  <span className="yes">Aldyn + custom builds</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="reveal">
+            <Versus
+              themTitle="Separate suppliers"
+              usTitle="Nrdyn"
+              cta={{ href: "/contact", label: "Email us today" }}
+              note="How the same five capabilities are arranged with one supplier versus several."
+              rows={COMPARE_ROWS}
+            />
+          </div>
         </section>
 
         <section id="faq" className="faq" data-screen-label="05 FAQ">

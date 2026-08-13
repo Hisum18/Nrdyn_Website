@@ -6,6 +6,7 @@ import { PageEffects } from "@/components/page-effects";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For } from "@/lib/theme";
 import { CardGlow } from "@/components/ui/card-glow";
+import { Versus, type VersusRow } from "@/components/ui/versus";
 import { buildMetadata, JsonLd } from "@/lib/seo";
 
 const ACCENT = "#6E8FA8";
@@ -125,6 +126,34 @@ const FAQS = [
   {
     q: "What can Aldyn's AI do with my email?",
     a: "Aldyn connects multiple inboxes and applies AI to auto-tag and summarize messages, let you chat with your inbox to find anything instantly, and automatically extract dates to create deadlines on a tracking dashboard.",
+  },
+];
+
+const COMPARE_ROWS: VersusRow[] = [
+  {
+    label: "Case organization",
+    them: "Folders and email threads",
+    us: "One managed case",
+  },
+  {
+    label: "Checking attorney work",
+    them: "Reviewed by you, unaided",
+    us: "AI cross-check & flags",
+  },
+  {
+    label: "Finding an old message",
+    them: "Search by keyword",
+    us: "Chat with your inbox",
+  },
+  {
+    label: "Tracking deadlines",
+    them: "Entered by hand",
+    us: "Auto-created & tracked",
+  },
+  {
+    label: "Knowing case status",
+    them: "Re-read the file",
+    us: "AI summary on demand",
   },
 ];
 
@@ -310,55 +339,15 @@ export default function AldynPage() {
               folders, threads and calendars.
             </p>
           </div>
-          <table className="compare-table reveal">
-            <caption>The same five audit tasks, handled manually and in Aldyn.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Task</th>
-                <th scope="col">Manual / spreadsheets</th>
-                <th scope="col" className="is-nrdyn">
-                  With Aldyn
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Case organization</th>
-                <td>Folders and email threads</td>
-                <td className="is-nrdyn">
-                  <span className="yes">One managed case</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Checking attorney work</th>
-                <td>Reviewed by you, unaided</td>
-                <td className="is-nrdyn">
-                  <span className="yes">AI cross-check &amp; flags</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Finding an old message</th>
-                <td>Search by keyword</td>
-                <td className="is-nrdyn">
-                  <span className="yes">Chat with your inbox</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Tracking deadlines</th>
-                <td>Entered by hand</td>
-                <td className="is-nrdyn">
-                  <span className="yes">Auto-created &amp; tracked</span>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Knowing case status</th>
-                <td>Re-read the file</td>
-                <td className="is-nrdyn">
-                  <span className="yes">AI summary on demand</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="reveal">
+            <Versus
+              themTitle="Manual / spreadsheets"
+              usTitle="With Aldyn"
+              cta={{ href: "/contact", label: "Get a demo" }}
+              note="The same five audit tasks, handled manually and in Aldyn."
+              rows={COMPARE_ROWS}
+            />
+          </div>
         </section>
 
         <section id="faq" className="faq">
