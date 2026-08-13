@@ -295,6 +295,39 @@ const FAQS = [
   },
 ];
 
+/* Grouped the way 21st.dev's comparison-3 groups its rows, and named with the
+   same four labels as the filter pills above the course grid — the table is
+   the second view of that list, so a reader who has just filtered by "Red Hat"
+   should find the same word here. */
+const CERT_GROUPS = [
+  {
+    name: "Red Hat",
+    certs: [
+      { name: "RHCSA (EX200)", prep: "4–6 weeks", audience: "New Linux administrators" },
+      { name: "RHCE (EX294)", prep: "5–7 weeks", audience: "Admins moving to automation" },
+    ],
+  },
+  {
+    name: "Networking",
+    certs: [
+      { name: "CCNA (200-301)", prep: "8–12 weeks", audience: "Networking beginners" },
+    ],
+  },
+  {
+    name: "AI",
+    certs: [
+      { name: "NVIDIA Agentic AI", prep: "4–6 weeks", audience: "AI & ML engineers" },
+    ],
+  },
+  {
+    name: "Cloud",
+    certs: [
+      { name: "AWS SAA (SAA-C03)", prep: "6–8 weeks", audience: "Cloud architects" },
+      { name: "GCP (ACE / PCA)", prep: "6–10 weeks", audience: "Google Cloud teams" },
+    ],
+  },
+];
+
 export default function TrainingPage() {
   return (
     <div style={accentVars(ACCENT)}>
@@ -377,38 +410,22 @@ export default function TrainingPage() {
                 <th scope="col">Best for</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <th scope="row">RHCSA (EX200)</th>
-                <td>4–6 weeks</td>
-                <td>New Linux administrators</td>
-              </tr>
-              <tr>
-                <th scope="row">RHCE (EX294)</th>
-                <td>5–7 weeks</td>
-                <td>Admins moving to automation</td>
-              </tr>
-              <tr>
-                <th scope="row">CCNA (200-301)</th>
-                <td>8–12 weeks</td>
-                <td>Networking beginners</td>
-              </tr>
-              <tr>
-                <th scope="row">NVIDIA Agentic AI</th>
-                <td>4–6 weeks</td>
-                <td>AI &amp; ML engineers</td>
-              </tr>
-              <tr>
-                <th scope="row">AWS SAA (SAA-C03)</th>
-                <td>6–8 weeks</td>
-                <td>Cloud architects</td>
-              </tr>
-              <tr>
-                <th scope="row">GCP (ACE / PCA)</th>
-                <td>6–10 weeks</td>
-                <td>Google Cloud teams</td>
-              </tr>
-            </tbody>
+            {CERT_GROUPS.map((group) => (
+              <tbody key={group.name}>
+                <tr className="compare-group">
+                  <th scope="colgroup" colSpan={3}>
+                    {group.name}
+                  </th>
+                </tr>
+                {group.certs.map((cert) => (
+                  <tr key={cert.name}>
+                    <th scope="row">{cert.name}</th>
+                    <td>{cert.prep}</td>
+                    <td>{cert.audience}</td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
           </table>
         </section>
 
