@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -84,34 +85,7 @@ export function Nav({
             href="/"
             style={{ textDecoration: "none", color: "inherit" }}
           >
-            <svg
-              className="brand-mark"
-              viewBox="0 0 64 64"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <defs>
-                <linearGradient
-                  id="brandMark"
-                  gradientUnits="userSpaceOnUse"
-                  x1="20"
-                  y1="6"
-                  x2="44"
-                  y2="58"
-                >
-                  <stop offset="0" style={{ stopColor: "var(--accent,#C98A5E)" }} />
-                  <stop offset="1" style={{ stopColor: "var(--accent-2,#8FA8C4)" }} />
-                </linearGradient>
-              </defs>
-              <path
-                d="M32 6 58 21v22L32 58 6 43V21z"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="6"
-                strokeLinejoin="round"
-              />
-              <path d="M32 22 45 29.5v15L32 52l-13-7.5v-15z" fill="url(#brandMark)" />
-            </svg>
+            <BrandMark className="brand-mark" />
             <span>Nrdyn</span>
           </Link>
           <ul className="nav-links">
