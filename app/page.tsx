@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
 import { accentVars, accent2For } from "@/lib/theme";
+import { CardGlow } from "@/components/ui/card-glow";
 import { buildMetadata, JsonLd } from "@/lib/seo";
 
 const ACCENT = "#C98A5E";
@@ -374,6 +375,7 @@ export default function HomePage() {
 
           <div className="div-grid">
             <Link href="/custom-ai-solutions" className="division-card reveal">
+              <CardGlow />
               <h3>Custom AI Solutions &amp; Engineering</h3>
               <p>
                 Custom AI agents and the infrastructure to run them: system and network
@@ -391,6 +393,7 @@ export default function HomePage() {
             </Link>
 
             <Link href="/training" className="division-card reveal">
+              <CardGlow />
               <h3>Training &amp; Certifications</h3>
               <p>
                 Hands-on certification prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA
@@ -409,6 +412,7 @@ export default function HomePage() {
             </Link>
 
             <Link href="/digital-marketing" className="division-card reveal">
+              <CardGlow />
               <h3>Digital Marketing Agency</h3>
               <p>
                 Full-service growth: website design, SEO, paid ads, social, content,
@@ -426,6 +430,7 @@ export default function HomePage() {
             </Link>
 
             <Link href="/aldyn" className="division-card reveal">
+              <CardGlow />
               <h3>Aldyn — IRS Audit Software</h3>
               <p>
                 AI software for IRS tax audits: case management, attorney-work

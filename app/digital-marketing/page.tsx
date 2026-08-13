@@ -5,6 +5,7 @@ import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For, coolThemeVars } from "@/lib/theme";
+import { CardGlow } from "@/components/ui/card-glow";
 import { buildMetadata, JsonLd } from "@/lib/seo";
 
 const ACCENT = "#7FA9D9";
@@ -271,6 +272,7 @@ export default function DigitalMarketingPage() {
           <div className="course-grid">
             {SERVICES.map((s) => (
               <article key={s.id} id={s.id} className="course-card reveal">
+                <CardGlow />
                 <span className="course-badge">{s.badge}</span>
                 <h3>{s.title}</h3>
                 <p className="course-summary">{s.summary}</p>

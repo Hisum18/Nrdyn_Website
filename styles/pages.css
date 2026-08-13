@@ -36,7 +36,10 @@
   box-shadow: var(--glass-edge), var(--glass-lift);
   text-decoration: none;
   color: var(--fg);
-  overflow: hidden;
+  /* No overflow: hidden. GlowingEffect paints its ring in a band just outside
+     the border box, so clipping the card to its own bounds erased the effect
+     entirely. Nothing inside the card bleeds past the padding, so the clip
+     wasn't holding anything in. */
   transition: transform 400ms cubic-bezier(0.2,0.7,0.2,1), border-color 400ms ease, background 400ms ease;
 }
 .division-card:hover {
@@ -44,21 +47,10 @@
   background: var(--glass-bg-hover);
   border-color: color-mix(in oklab, var(--fg) 20%, transparent);
 }
-.division-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 22px;
-  padding: 1px;
-  background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 60%, transparent), transparent 55%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 400ms ease;
-  pointer-events: none;
-}
-.division-card:hover::after { opacity: 1; }
+/* The hover accent border that used to live on ::after is gone: GlowingEffect
+   draws the same idea better, following the pointer around the edge instead of
+   fading a fixed diagonal in and out. Two accent rings on one border read as a
+   mistake. */
 .division-card h3 {
   font-family: var(--font-display);
   font-weight: 600;

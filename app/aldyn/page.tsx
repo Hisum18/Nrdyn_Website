@@ -5,6 +5,7 @@ import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For } from "@/lib/theme";
+import { CardGlow } from "@/components/ui/card-glow";
 import { buildMetadata, JsonLd } from "@/lib/seo";
 
 const ACCENT = "#6E8FA8";
@@ -186,6 +187,7 @@ export default function AldynPage() {
 
         <section id="features" className="feature-list" aria-label="Aldyn features">
           <article className="feature-card reveal">
+            <CardGlow />
             <div className="feature-text">
               <div className="feature-eyebrow">Case management</div>
               <h3>Your entire IRS audit, in one managed case.</h3>
@@ -210,6 +212,7 @@ export default function AldynPage() {
           </article>
 
           <article className="feature-card reveal">
+            <CardGlow />
             <div className="feature-text">
               <div className="feature-eyebrow">Attorney cross-check</div>
               <h3>An independent second read of your case file.</h3>
@@ -241,6 +244,7 @@ export default function AldynPage() {
           </article>
 
           <article className="feature-card reveal">
+            <CardGlow />
             <div className="feature-text">
               <div className="feature-eyebrow">Connected AI email</div>
               <h3>Every inbox summarised, and searchable by chat.</h3>
@@ -265,6 +269,7 @@ export default function AldynPage() {
           </article>
 
           <article className="feature-card reveal">
+            <CardGlow />
             <div className="feature-text">
               <div className="feature-eyebrow">Automatic deadlines</div>
               <h3>Deadlines created from your email, tracked for you.</h3>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CardGlow } from "@/components/ui/card-glow";
 
 export interface Course {
   id: string;
@@ -61,6 +62,7 @@ export function CourseGrid({ courses }: { courses: Course[] }) {
             id={c.id}
             className={`course-card${c.featured ? " is-featured" : ""}`}
           >
+            <CardGlow />
             <span className="course-badge">{c.badge}</span>
             <h3>{c.title}</h3>
             <p className="course-summary">{c.summary}</p>
