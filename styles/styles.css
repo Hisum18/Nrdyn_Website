@@ -267,7 +267,11 @@ body {
      it needs a letter's side bearing rather than a lockup's. */
   gap: 0;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  /* Was -0.02em, the site's usual display tracking. The mark's bar is a
+     heavier vertical than any letter in "rdyn", so at negative tracking the
+     "r" crowded it and the word closed up. Neutral gives the join room to
+     read without the mark drifting off as a separate symbol. */
+  letter-spacing: 0;
   /* Was 19px, when the mark was a separate symbol and could be any size. As a
      letter it has to carry its mesh at roughly the height of a capital, and
      the mesh needs about 30px before its hairlines stop silting together —
@@ -295,7 +299,7 @@ body {
   height: 1.25em;
   width: auto;
   flex: none;
-  margin: -0.3em -0.04em -0.22em 0;
+  margin: -0.3em 0.03em -0.22em 0;
   transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .nav-brand:hover .brand-mark { transform: translateY(-1px); }
