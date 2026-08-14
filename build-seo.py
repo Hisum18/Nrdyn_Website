@@ -56,6 +56,20 @@ def page_text(built_path):
     src = (OUT / built_path).read_text()
     body = src.split("</head>", 1)[1] if "</head>" in src else src
 
+    # Pulled out before the footer is stripped as chrome. Aldyn's legal
+    # disclaimer — not a law firm, not legal or tax advice, no attorney-client
+    # relationship — is rendered in the footer and nowhere else, so stripping
+    # the footer dropped it from the one file we hand to language models. The
+    # page told them Aldyn "cross-checks your tax attorney's work" with none of
+    # the qualifications that make the claim safe. It is not chrome; it is the
+    # most load-bearing sentence on the page.
+    disclaimer = ""
+    found = re.search(
+        r'<p[^>]*class="[^"]*footer-disclaimer[^"]*"[^>]*>(.*?)</p>', body, flags=re.S
+    )
+    if found:
+        disclaimer = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", found.group(1)))).strip()
+
     # Chrome and machinery carry no meaning for a reader.
     body = re.sub(r"<(script|style|noscript|svg|nav|footer)\b.*?</\1>", "", body, flags=re.S)
     # The mobile nav panel duplicates the same links as a sibling of <nav>, not
@@ -84,7 +98,14 @@ def page_text(built_path):
     text = text.replace("→", "").replace("←", "")  # nav arrows
     text = "\n".join(re.sub(r"[ \t]{2,}", " ", line).strip() for line in text.splitlines())
     text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.strip()
+    text = text.strip()
+
+    # Under its own heading so a model reading the page sees it as a labelled
+    # part of the content rather than a trailing sentence it might drop when
+    # summarising.
+    if disclaimer:
+        text += f"\n\n## Legal\n\n{disclaimer}"
+    return text
 
 
 def build_llms_full():

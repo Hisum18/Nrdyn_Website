@@ -430,6 +430,10 @@ What can Aldyn's AI do with my email? Aldyn connects multiple inboxes and applie
 Book a walkthrough and we'll show you how Aldyn organises a case, reads the correspondence, and tracks the dates.
 Get a demo Back to Nrdyn
 
+## Legal
+
+Aldyn is software. Nrdyn is not a law firm, a certified public accountant, or an enrolled agent, and does not represent taxpayers before the Internal Revenue Service. Aldyn's summaries, document reviews, and cross-check findings are automated analyses provided for information only. They are not legal, tax, or accounting advice, they do not replace professional representation, and using Aldyn creates no attorney-client or practitioner-client relationship. Deadlines identified automatically from correspondence should always be verified against the original notice. Consult a qualified tax professional before acting on anything Aldyn reports.
+
 ---
 
 Source: https://nrdyn.com/contact
@@ -466,7 +470,7 @@ nrdyn.com is an informational website. We do not require an account, and we do n
 - Contact form. If you submit our contact form, we receive the details you provide (name, email, company, and message). We use them solely to respond to your inquiry.
 - Email. If you email info@nrdyn.com, we receive your email address and the contents of your message.
 - Hosting logs. The site is hosted on Netlify, which may process standard technical data (such as IP addresses) in server logs to deliver and secure the site. See Netlify's privacy policy .
-- Fonts. Pages load web fonts from Google Fonts, which means your browser requests font files from Google's servers. See Google's privacy policy .
+- Fonts. Web fonts are served from nrdyn.com itself. They are downloaded when the site is built and bundled with it, so your browser never requests them from Google or any other font host, and no request carrying your IP address reaches a third party for them.
 
 ## How we use information
 We use the information you send us only to respond to your inquiry and carry out the engagement you request. We do not sell personal information.
