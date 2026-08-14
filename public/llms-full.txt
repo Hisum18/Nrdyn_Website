@@ -251,7 +251,9 @@ Choosing a path
 
 A quick comparison of typical prep time and who each certification is for.
 
-Typical preparation time and audience by certification. Certification Typical prep Best for Red Hat RHCSA (EX200) 4–6 weeks New Linux administrators RHCE (EX294) 5–7 weeks Admins moving to automation Networking CCNA (200-301) 8–12 weeks Networking beginners AI NVIDIA Agentic AI 4–6 weeks AI & ML engineers Cloud AWS SAA (SAA-C03) 6–8 weeks Cloud architects GCP (ACE / PCA) 6–10 weeks Google Cloud teams
+Certification Typical prep Best for Red Hat RHCSA (EX200) 4–6 weeks New Linux administrators RHCE (EX294) 5–7 weeks Admins moving to automation Networking CCNA (200-301) 8–12 weeks Networking beginners AI NVIDIA Agentic AI 4–6 weeks AI & ML engineers Cloud AWS SAA (SAA-C03) 6–8 weeks Cloud architects GCP (ACE / PCA) 6–10 weeks Google Cloud teams
+Typical preparation time and audience by certification.
+
 FAQ
 
 ## Questions from learners

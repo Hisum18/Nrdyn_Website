@@ -6,6 +6,7 @@ import { PageEffects } from "@/components/page-effects";
 import { CourseGrid, type Course } from "@/components/training/course-grid";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For } from "@/lib/theme";
+import { ProximityTable, ProximityRow } from "@/components/ui/proximity-table";
 import { buildMetadata, JsonLd } from "@/lib/seo";
 
 const ACCENT = "#9AA86A";
@@ -328,6 +329,14 @@ const CERT_GROUPS = [
   },
 ];
 
+/* The proximity highlight tracks one flat list of rows, so each
+   certification needs its position across all four groups, not within its
+   own. Group header rows are deliberately absent: they take no index, so
+   the highlight never lands on a "RED HAT" band. */
+const CERT_ROW_INDEX = new Map(
+  CERT_GROUPS.flatMap((g) => g.certs).map((c, i) => [c.name, i] as const),
+);
+
 export default function TrainingPage() {
   return (
     <div style={accentVars(ACCENT)}>
@@ -401,32 +410,36 @@ export default function TrainingPage() {
               for.
             </p>
           </div>
-          <table className="compare-table reveal">
-            <caption>Typical preparation time and audience by certification.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Certification</th>
-                <th scope="col">Typical prep</th>
-                <th scope="col">Best for</th>
-              </tr>
-            </thead>
-            {CERT_GROUPS.map((group) => (
-              <tbody key={group.name}>
-                <tr className="compare-group">
-                  <th scope="colgroup" colSpan={3}>
-                    {group.name}
-                  </th>
+          <ProximityTable className="compare-table-wrap reveal">
+            <table className="compare-table" aria-describedby="cert-table-note">
+              <thead>
+                <tr>
+                  <th scope="col">Certification</th>
+                  <th scope="col">Typical prep</th>
+                  <th scope="col">Best for</th>
                 </tr>
-                {group.certs.map((cert) => (
-                  <tr key={cert.name}>
-                    <th scope="row">{cert.name}</th>
-                    <td>{cert.prep}</td>
-                    <td>{cert.audience}</td>
+              </thead>
+              {CERT_GROUPS.map((group) => (
+                <tbody key={group.name}>
+                  <tr className="compare-group">
+                    <th scope="colgroup" colSpan={3}>
+                      {group.name}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            ))}
-          </table>
+                  {group.certs.map((cert) => (
+                    <ProximityRow key={cert.name} index={CERT_ROW_INDEX.get(cert.name)}>
+                      <th scope="row">{cert.name}</th>
+                      <td>{cert.prep}</td>
+                      <td>{cert.audience}</td>
+                    </ProximityRow>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </ProximityTable>
+          <p className="compare-note reveal" id="cert-table-note">
+            Typical preparation time and audience by certification.
+          </p>
         </section>
 
         <section id="faq" className="faq">
