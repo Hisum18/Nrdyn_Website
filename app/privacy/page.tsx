@@ -87,12 +87,10 @@ export default function PrivacyPage() {
               .
             </li>
             <li>
-              <strong>Fonts.</strong> Pages load web fonts from Google Fonts, which
-              means your browser requests font files from Google&apos;s servers. See{" "}
-              <a href="https://policies.google.com/privacy" rel="noopener">
-                Google&apos;s privacy policy
-              </a>
-              .
+              <strong>Fonts.</strong> Web fonts are served from nrdyn.com itself. They
+              are downloaded when the site is built and bundled with it, so your
+              browser never requests them from Google or any other font host, and no
+              request carrying your IP address reaches a third party for them.
             </li>
           </ul>
 
