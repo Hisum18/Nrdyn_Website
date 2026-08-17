@@ -403,7 +403,7 @@ export default function HomePage() {
           </div>
 
           <div className="div-grid">
-            <Link href="/custom-ai-solutions" className="division-card reveal">
+            <Link href="/custom-ai-solutions" className="division-card division-card--lead reveal">
               <CardGlow />
               <h3>Custom AI Solutions &amp; Engineering</h3>
               <p>
@@ -421,7 +421,7 @@ export default function HomePage() {
               </span>
             </Link>
 
-            <Link href="/training" className="division-card reveal">
+            <Link href="/training" className="division-card division-card--narrow reveal">
               <CardGlow />
               <h3>Training &amp; Certifications</h3>
               <p>
@@ -440,7 +440,7 @@ export default function HomePage() {
               </span>
             </Link>
 
-            <Link href="/digital-marketing" className="division-card reveal">
+            <Link href="/digital-marketing" className="division-card division-card--half reveal">
               <CardGlow />
               <h3>Digital Marketing Agency</h3>
               <p>
@@ -458,7 +458,7 @@ export default function HomePage() {
               </span>
             </Link>
 
-            <Link href="/aldyn" className="division-card reveal">
+            <Link href="/aldyn" className="division-card division-card--half reveal">
               <CardGlow />
               <h3>Aldyn — IRS Audit Software</h3>
               <p>

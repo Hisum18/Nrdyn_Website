@@ -9,7 +9,12 @@
 }
 .div-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* Six columns so the four cards can take uneven widths. A flat 2x2 gave all
+     four divisions identical weight, which reads as four equal product lines
+     rather than a company with a flagship — the layout said nothing the copy
+     wasn't already saying. Custom AI takes 4 and Aldyn 3, so the engineering
+     practice and the owned software product carry the row they sit in. */
+  grid-template-columns: repeat(6, 1fr);
   /* Wash behind the grid so the scene reads as soft atmosphere in the gutters
      rather than a hard dark bar between the cards. */
   background: radial-gradient(
@@ -42,6 +47,18 @@
      wasn't holding anything in. */
   transition: transform 400ms cubic-bezier(0.2,0.7,0.2,1), border-color 400ms ease, background 400ms ease;
 }
+/* Bento spans. Row one is 4 + 2, row two is 3 + 3, so no two rows break at the
+   same place and the eye has somewhere to travel. */
+.division-card--lead { grid-column: span 4; }
+.division-card--narrow { grid-column: span 2; }
+.division-card--half { grid-column: span 3; }
+/* The lead card has the width to carry a larger heading; without this it just
+   reads as the same card with more empty space on the right. */
+.division-card--lead h3 { font-size: clamp(27px, 3vw, 38px); }
+/* Body scales with the heading, or the larger title sits on top of copy set at
+   the small cards' size and the card reads as mismatched rather than lead. */
+.division-card--lead p { font-size: 16.5px; max-width: 52ch; }
+.division-card--lead { min-height: 360px; }
 .division-card:hover {
   transform: translateY(-3px);
   background: var(--glass-bg-hover);
@@ -456,6 +473,10 @@
 
 @media (max-width: 860px) {
   .div-grid { grid-template-columns: 1fr; }
+  /* The spans assume six columns; at one column they'd overflow the track. */
+  .division-card--lead,
+  .division-card--narrow,
+  .division-card--half { grid-column: auto; }
   .svc-row { grid-template-columns: 1fr; gap: 16px; }
   .course-grid { grid-template-columns: 1fr; }
   .feature-card { grid-template-columns: 1fr; gap: 24px; padding: 32px; }
