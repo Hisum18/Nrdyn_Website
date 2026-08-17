@@ -8,6 +8,7 @@ const SUPPORT: Record<string, string> = {
   "#9aa86a": "#D9C9A3", // olive       -> warm sand    (training)
   "#6e8fa8": "#C9B8A0", // slate blue  -> warm stone   (aldyn)
   "#7fa9d9": "#A9C4DE", // sky blue    -> pale blue    (marketing)
+  "#5fa383": "#D8C2A4", // eucalyptus  -> warm sand    (contact)
 };
 
 /** The fixed counterweight for a page's accent — same pairing accentVars uses. */

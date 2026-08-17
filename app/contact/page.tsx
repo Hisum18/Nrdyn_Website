@@ -1,10 +1,16 @@
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
-import { accentVars } from "@/lib/theme";
+import { accentVars, accent2For } from "@/lib/theme";
 import { buildMetadata, JsonLd } from "@/lib/seo";
 
-const ACCENT = "#C98A5E";
+// Eucalyptus, for the steadiness you want on the page where someone hands over
+// their details. Not the dark green that reads as "safe" on a white page: the
+// ground here is already near-black, so the accent is the light thing on top of
+// it and a genuinely dark green lands at 2.5:1 — unreadable. This keeps the
+// forest character (desaturated, no mint) at 6.64:1 against the ground.
+const ACCENT = "#5FA383";
 
 export const metadata = buildMetadata({
   title: "Contact Nrdyn — Custom AI, Training, Marketing & Aldyn",
@@ -52,6 +58,12 @@ export default function ContactPage() {
       <Nav />
 
       <main id="main">
+        {/* The division pages moved to the shader background and this one was
+            left on the flat ground, which is what made it read as a page from
+            an older version of the site. .hero-aurora is fixed and full-page,
+            so it sits behind everything without pushing the form down. */}
+        <HeroBackground accent={ACCENT} accent2={accent2For(ACCENT)} />
+
         <header className="page-hero">
           <div className="eyebrow">Contact</div>
           <h1>

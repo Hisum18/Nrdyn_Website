@@ -268,7 +268,12 @@
 .page-hero {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 40px var(--pad) 80px;
+  /* The nav is fixed and 75px tall, so the old 40px put the eyebrow at
+     40-60px — entirely behind it. "Contact" and "Legal" were invisible on
+     every utility page, and the h1 started 3px under the nav's edge.
+     .page-hero--focus already cleared it for the division pages; this is the
+     same correction, smaller, since a utility hero shouldn't take the fold. */
+  padding: clamp(112px, 14vh, 148px) var(--pad) 80px;
   position: relative;
   z-index: 2;
 }
@@ -390,7 +395,22 @@
   position: relative;
   z-index: 2;
 }
-.contact-form { display: grid; gap: 18px; margin-top: 40px; }
+/* Glass panel, like the FAQ list and the service rows. The shader now runs
+   behind this page, and the 13px grey field labels sat straight on it — where
+   a bright drift passed behind them they lost almost all contrast. Giving the
+   form its own ground fixes that for every label at once, rather than
+   hardening each one against a background that keeps moving. */
+.contact-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 40px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 22px;
+  border: 0.5px solid var(--line);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
+}
 .contact-form label {
   display: block;
   font-size: 13px;
@@ -700,7 +720,18 @@
    So the scrim comes back, reshaped: anchored under the copy on the left,
    ending fully transparent rather than at page ground, so it darkens the text
    column without drawing an edge across the open half. */
-body:has(.hero-aurora) .page-hero--focus::before {
+/* The utility hero has no base ::before of its own — .page-hero--focus's is
+   declared above and carries the positioning the rule below assumes. Contact
+   now runs the shader too, so it needs that groundwork before inheriting the
+   same scrim. */
+body:has(.hero-aurora) .page-hero::before {
+  position: absolute;
+  inset: -10% -6% -20%;
+  z-index: -1;
+  pointer-events: none;
+}
+body:has(.hero-aurora) .page-hero--focus::before,
+body:has(.hero-aurora) .page-hero::before {
   content: "";
   /* Full-bleed rather than inset to the hero's own box. Bounded to the hero,
      the gradient was still dark when it hit the element's left edge, drawing a
