@@ -137,6 +137,86 @@
 .svc-body ul li { position: relative; padding-left: 18px; }
 .svc-body ul li::before { content: "◆"; position: absolute; left: 0; top: 3px; font-size: 8px; color: var(--accent); }
 
+/* ─── Service index (Marketing) ─── */
+/* Replaces the ten-card grid. Rows on hairlines rather than boxes: the number
+   column gives the list a spine and makes the breadth countable, and dropping
+   the panel per item takes the section from five screens to roughly two. */
+.svc-index-wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad) 140px;
+}
+/* One glass panel for the whole list, divided by hairlines — the same
+   construction as .faq-list. Bare rows read well on a flat ground but this
+   page runs the shader behind them, and bright drift passing under unpanelled
+   text takes it to almost no contrast. Ten separate panels was the problem
+   being solved; one panel holding ten rows is not that. */
+.svc-index {
+  margin-top: 56px;
+  list-style: none;
+  border-radius: 22px;
+  border: 0.5px solid var(--line);
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
+}
+.svc-index-row {
+  display: grid;
+  /* Number and badge are fixed so the titles align down the page; the body
+     takes the rest. One column on narrow screens, below. */
+  grid-template-columns: 3.5rem 6.5rem 1fr;
+  gap: clamp(16px, 2.5vw, 40px);
+  align-items: baseline;
+  padding: 26px clamp(20px, 2.5vw, 32px);
+  transition: background 300ms ease;
+}
+.svc-index-row + .svc-index-row { border-top: 0.5px solid var(--line); }
+.svc-index-row:hover {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--accent) 7%, transparent) 0%,
+    transparent 72%
+  );
+}
+.svc-index-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.svc-index-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.svc-index-body h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(19px, 1.9vw, 25px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.svc-index-body p {
+  color: var(--fg-muted);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+@media (max-width: 720px) {
+  .svc-index-row {
+    /* Number and badge share one line above the title rather than each taking
+       a column, which at this width left the body about 12 characters wide. */
+    grid-template-columns: 3.5rem 1fr;
+    row-gap: 6px;
+  }
+  .svc-index-badge { grid-column: 2; }
+  .svc-index-body { grid-column: 2; }
+}
+
 /* ─── Course cards (Training) ─── */
 .course-grid {
   max-width: var(--max);

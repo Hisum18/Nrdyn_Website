@@ -5,7 +5,6 @@ import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For, coolThemeVars } from "@/lib/theme";
-import { CardGlow } from "@/components/ui/card-glow";
 import { buildMetadata, JsonLd } from "@/lib/seo";
 
 const ACCENT = "#7FA9D9";
@@ -274,15 +273,27 @@ export default function DigitalMarketingPage() {
           <h2 id="services-heading" className="sr-only">
             Marketing services
           </h2>
-          <div className="course-grid">
-            {SERVICES.map((s) => (
-              <article key={s.id} id={s.id} className="course-card reveal">
-                <CardGlow />
-                <span className="course-badge">{s.badge}</span>
-                <h3>{s.title}</h3>
-                <p className="course-summary">{s.summary}</p>
-              </article>
-            ))}
+          {/* An index, not a card grid. Ten services in identical boxes, two
+              across and five rows deep, was the same shape repeated until it
+              stopped carrying information — nothing on the page said which of
+              these mattered or how they related. As numbered rows on hairlines
+              the whole offering reads in one pass, in roughly half the height,
+              and the count itself becomes the point: ten channels, one agency. */}
+          <div className="svc-index-wrap">
+            <ol className="svc-index reveal">
+              {SERVICES.map((s, i) => (
+                <li key={s.id} id={s.id} className="svc-index-row">
+                  <span className="svc-index-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="svc-index-badge">{s.badge}</span>
+                  <div className="svc-index-body">
+                    <h3>{s.title}</h3>
+                    <p>{s.summary}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
