@@ -268,7 +268,12 @@ export default function DigitalMarketingPage() {
           </div>
         </section>
 
-        <section id="services" aria-label="Marketing services">
+        {/* See the note on Training's course grid: aria-label alone left the
+            outline jumping h1 -> h3 across all ten service cards. */}
+        <section id="services" aria-labelledby="services-heading">
+          <h2 id="services-heading" className="sr-only">
+            Marketing services
+          </h2>
           <div className="course-grid">
             {SERVICES.map((s) => (
               <article key={s.id} id={s.id} className="course-card reveal">

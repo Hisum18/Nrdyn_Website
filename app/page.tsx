@@ -136,7 +136,7 @@ const faqGraph = {
       name: "Does Nrdyn offer training and digital marketing?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Nrdyn's academy delivers hands-on training and certification prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI, AWS Solutions Architect, and GCP. Its digital marketing division offers web design, SEO, PPC, social, content, email, branding, and lead generation.",
+        text: "Yes. Nrdyn's academy delivers hands-on training and certification prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI (NCP-AAI), AWS Solutions Architect, and GCP. Its digital marketing division offers web design, SEO, PPC, social, content, email, branding, and lead generation.",
       },
     },
   ],
@@ -205,7 +205,7 @@ export default function HomePage() {
           </p>
           <h3 style={{ margin: "24px 0 8px" }}>Training &amp; Certifications</h3>
           <p>
-            Hands-on prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI, AWS
+            Hands-on prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI (NCP-AAI), AWS
             Solutions Architect, and GCP.
           </p>
           <h3 style={{ margin: "24px 0 8px" }}>Digital Marketing Agency</h3>
@@ -426,7 +426,7 @@ export default function HomePage() {
               <h3>Training &amp; Certifications</h3>
               <p>
                 Hands-on certification prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA
-                Agentic AI, AWS Solutions Architect, and GCP, taught by working
+                Agentic AI (NCP-AAI), AWS Solutions Architect, and GCP, taught by working
                 engineers.
               </p>
               <div className="division-tags">
@@ -479,16 +479,9 @@ export default function HomePage() {
         </section>
 
         <section className="manifesto" data-screen-label="03 Approach">
-          <div
-            className="section-head reveal"
-            style={{ gridTemplateColumns: "1fr", paddingBottom: 0 }}
-          >
-            <div>
-              <div className="eyebrow" style={{ justifyContent: "center" }}>
-                Why one company
-              </div>
-            </div>
-          </div>
+          {/* No label above the quote. "Why one company" only announced what the
+              next two sentences say better, and the pull-quote lands harder
+              without something small and grey in front of it. */}
           <p className="manifesto-quote reveal">
             The seams between vendors are where <em>projects fail.</em>
           </p>

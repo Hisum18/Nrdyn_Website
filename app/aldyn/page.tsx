@@ -214,7 +214,12 @@ export default function AldynPage() {
           scrollCueLabel="Scroll to features"
         />
 
-        <section id="features" className="feature-list" aria-label="Aldyn features">
+        {/* See the note on Training's course grid: aria-label alone left the
+            outline jumping h1 -> h3 across the four feature cards. */}
+        <section id="features" className="feature-list" aria-labelledby="features-heading">
+          <h2 id="features-heading" className="sr-only">
+            Aldyn features
+          </h2>
           <article className="feature-card reveal">
             <CardGlow />
             <div className="feature-text">

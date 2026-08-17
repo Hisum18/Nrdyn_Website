@@ -14,12 +14,12 @@ const ACCENT = "#9AA86A";
 export const metadata = buildMetadata({
   title: "Nrdyn — RHCSA, CCNA, AWS & NVIDIA AI Certification Training",
   description:
-    "Nrdyn's academy offers hands-on certification training: RHCSA, RHCE, Red Hat Ansible, CCNA, NVIDIA Agentic AI Professional, AWS Solutions Architect Associate, and GCP. Taught by working engineers.",
+    "Hands-on certification training from Nrdyn's academy: RHCSA, RHCE, Ansible, CCNA, NVIDIA NCP-AAI, AWS Solutions Architect, and GCP. Taught by working engineers.",
   keywords:
-    "RHCSA certification training, RHCE training course, Red Hat Ansible training, CCNA certification training, NVIDIA Agentic AI Professional certification, AWS Solutions Architect Associate course, GCP certification training, AI and DevOps training",
+    "RHCSA certification training, RHCE training course, Red Hat Ansible training, CCNA certification training, NVIDIA-Certified Professional: Agentic AI (NCP-AAI) certification, AWS Solutions Architect Associate course, GCP certification training, AI and DevOps training",
   path: "/training",
   ogDescription:
-    "Hands-on certification training for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI, AWS Solutions Architect, and GCP.",
+    "Hands-on certification training for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI (NCP-AAI), AWS Solutions Architect, and GCP.",
   twitterDescription: "Hands-on certification training taught by working engineers.",
   ogImage: "/og-training.png",
   ogImageAlt: "Nrdyn Training & Certifications",
@@ -35,7 +35,7 @@ const orgGraph = {
       url: "https://nrdyn.com/training",
       name: "Nrdyn — RHCSA, CCNA, AWS & NVIDIA AI Certification Training",
       description:
-        "Nrdyn's academy delivers hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (Agentic AI Professional), AWS (Solutions Architect Associate SAA-C03), and Google Cloud, taught by working engineers.",
+        "Nrdyn's academy delivers hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud, taught by working engineers.",
       isPartOf: { "@id": "https://nrdyn.com/#website" },
       about: { "@id": "https://nrdyn.com/training#service" },
       publisher: { "@id": "https://nrdyn.com/#organization" },
@@ -49,7 +49,7 @@ const orgGraph = {
       serviceType: "IT certification training",
       url: "https://nrdyn.com/training",
       description:
-        "Nrdyn's academy delivers hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (Agentic AI Professional), AWS (Solutions Architect Associate SAA-C03), and Google Cloud, taught by working engineers.",
+        "Nrdyn's academy delivers hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud, taught by working engineers.",
       provider: { "@id": "https://nrdyn.com/#organization" },
       areaServed: { "@type": "Place", name: "Worldwide" },
     },
@@ -107,9 +107,9 @@ const coursesGraph = {
     {
       "@type": "Course",
       position: 5,
-      name: "NVIDIA Agentic AI Professional Certification Training",
+      name: "NVIDIA-Certified Professional: Agentic AI (NCP-AAI) Training",
       description:
-        "Training for the NVIDIA Agentic AI Professional certification: building, deploying, and operating agentic AI systems on NVIDIA's stack.",
+        "Training for the NVIDIA-Certified Professional: Agentic AI (NCP-AAI) certification: building, deploying, and operating agentic AI systems on NVIDIA's stack.",
       url: "https://nrdyn.com/training#nvidia-agentic-ai",
       offers: { "@type": "Offer", category: "Paid" },
       provider: { "@id": "https://nrdyn.com/#organization" },
@@ -167,7 +167,7 @@ const faqGraph = {
       name: "Where can I get NVIDIA Agentic AI certification training?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Nrdyn offers NVIDIA Agentic AI Professional certification training: a hands-on program on building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who deploy agents in production.",
+        text: "Nrdyn offers NVIDIA-Certified Professional: Agentic AI (NCP-AAI) training: a hands-on program on building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who deploy agents in production.",
       },
     },
     {
@@ -186,9 +186,9 @@ const COURSES: Course[] = [
     id: "nvidia-agentic-ai",
     category: "ai",
     badge: "Most in-demand",
-    title: "NVIDIA Agentic AI Professional Certification",
+    title: "NVIDIA-Certified Professional: Agentic AI (NCP-AAI)",
     summary:
-      "Train for the NVIDIA Agentic AI Professional certification: building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who run agents in production.",
+      "Train for the NVIDIA-Certified Professional: Agentic AI (NCP-AAI) certification: building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who run agents in production.",
     meta: [
       { label: "Level", value: "Intermediate–Advanced" },
       { label: "Format", value: "Live + self-paced" },
@@ -288,7 +288,7 @@ const FAQS = [
   },
   {
     q: "Where can I get NVIDIA Agentic AI certification training?",
-    a: "Nrdyn offers NVIDIA Agentic AI Professional certification training: a hands-on program on building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who deploy agents in production.",
+    a: "Nrdyn offers NVIDIA-Certified Professional: Agentic AI (NCP-AAI) training: a hands-on program on building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who deploy agents in production.",
   },
   {
     q: "Is the AWS Solutions Architect course worth it?",
@@ -317,7 +317,7 @@ const CERT_GROUPS = [
   {
     name: "AI",
     certs: [
-      { name: "NVIDIA Agentic AI", prep: "4–6 weeks", audience: "AI & ML engineers" },
+      { name: "Agentic AI (NCP-AAI)", prep: "4–6 weeks", audience: "AI & ML engineers" },
     ],
   },
   {
@@ -362,7 +362,7 @@ export default function TrainingPage() {
           </h2>
           <p>
             Hands-on certification training: RHCSA, RHCE, Red Hat Ansible, CCNA,
-            NVIDIA Agentic AI Professional, AWS Solutions Architect Associate, and
+            NVIDIA-Certified Professional: Agentic AI (NCP-AAI), AWS Solutions Architect Associate, and
             GCP. Email info@nrdyn.com to enroll.
           </p>
         </div>
@@ -386,7 +386,7 @@ export default function TrainingPage() {
               Get certified in <span className="accent">AI, cloud &amp; DevOps.</span>
             </>
           }
-          description="Nrdyn's academy offers hands-on certification training for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI, AWS Solutions Architect, and GCP. Taught by working engineers, built around exam-style labs, and aimed at skills you can use the next day."
+          description="Nrdyn's academy offers hands-on certification training for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI (NCP-AAI), AWS Solutions Architect, and GCP. Taught by working engineers, built around exam-style labs, and aimed at skills you can use the next day."
           primaryText="Browse certifications"
           primaryHref="#courses"
           secondaryText="Enroll your team"
@@ -395,7 +395,15 @@ export default function TrainingPage() {
           scrollCueLabel="Scroll to certifications"
         />
 
-        <section id="courses" aria-label="Certification courses">
+        {/* The grid carried only an aria-label, so the document outline jumped
+            from the h1 straight to the cards' h3s with nothing in between.
+            A real h2 restores the level for screen readers and for anything
+            parsing the page structure; it stays visually hidden because the
+            section already reads clearly on screen without a title. */}
+        <section id="courses" aria-labelledby="courses-heading">
+          <h2 id="courses-heading" className="sr-only">
+            Certification courses
+          </h2>
           <CourseGrid courses={COURSES} />
         </section>
 

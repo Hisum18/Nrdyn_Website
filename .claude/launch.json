@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nrdyn-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["serve.py", "8121"],
+      "port": 8121
+    }
+  ]
+}
