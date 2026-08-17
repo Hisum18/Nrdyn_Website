@@ -3,7 +3,8 @@ import type { CSSProperties } from "react";
 // Each division's accent has a fixed counterweight: warm accents pair with a
 // cool support and vice versa, so no page ends up gradient-ing warm into warm.
 const SUPPORT: Record<string, string> = {
-  "#c98a5e": "#8FA8C4", // terracotta  -> slate blue   (brand, custom AI)
+  "#c98a5e": "#8FA8C4", // terracotta  -> slate blue   (brand, and the utility pages)
+  "#c4646b": "#E8B79A", // clay rose   -> soft apricot (custom AI)
   "#9aa86a": "#D9C9A3", // olive       -> warm sand    (training)
   "#6e8fa8": "#C9B8A0", // slate blue  -> warm stone   (aldyn)
   "#7fa9d9": "#A9C4DE", // sky blue    -> pale blue    (marketing)

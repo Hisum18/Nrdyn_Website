@@ -7,7 +7,11 @@ import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For } from "@/lib/theme";
 import { buildMetadata, JsonLd } from "@/lib/seo";
 
-const ACCENT = "#C98A5E";
+// Clay rose, not the brand terracotta. Custom AI shared Home's exact accent,
+// which left the flagship division looking like a paler repeat of the homepage
+// rather than a place of its own. This was Marketing's colour until 92ef570
+// moved that page to a cool palette; Marketing keeps its sky blue.
+const ACCENT = "#C4646B";
 
 export const metadata = buildMetadata({
   title: "Nrdyn — Custom AI Agent Development & AI Infrastructure",
