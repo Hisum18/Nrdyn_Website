@@ -64,19 +64,24 @@ export default function ContactPage() {
             so it sits behind everything without pushing the form down. */}
         <HeroBackground accent={ACCENT} accent2={accent2For(ACCENT)} />
 
+        {/* Same staggered entrance the division heroes use. This page kept the
+            shader background but not the animation, so arriving here from any
+            other tab dropped the motion the rest of the site had just shown
+            you. The form is the fourth beat rather than being left out: it is
+            the point of the page and sits above the fold with the hero. */}
         <header className="page-hero">
-          <div className="eyebrow">Contact</div>
-          <h1>
+          <div className="eyebrow hero-intro hero-intro-1">Contact</div>
+          <h1 className="hero-intro hero-intro-2">
             Tell us what you&apos;re <span className="accent">building.</span>
           </h1>
-          <p className="lede">
+          <p className="lede hero-intro hero-intro-3">
             A custom AI build, certification training for your team, a marketing
             engagement, or an Aldyn demo. Send a note and the division that handles
             it will answer.
           </p>
         </header>
 
-        <div className="contact-wrap">
+        <div className="contact-wrap hero-intro hero-intro-4">
           <form
             action="/thanks"
             className="contact-form"

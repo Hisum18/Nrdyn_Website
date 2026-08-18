@@ -292,53 +292,52 @@ See the services behind them -
 -
 
 ## Marketing services
-
-Web
+- Web
 
 ### Website design services
 Custom websites built to convert, load fast, and rank. The foundation every other channel points at.
 
-Organic
+- Organic
 
 ### SEO services
 Technical, on-page, and content SEO that grows organic traffic and compounds over time.
 
-Paid
+- Paid
 
 ### PPC & ad campaign management
 Paid search and paid social across Google and Meta, managed against return on ad spend.
 
-Social
+- Social
 
 ### Social media marketing
 Organic social strategy, content, and community management that builds an audience.
 
-Content
+- Content
 
 ### Content marketing & copywriting
 Content strategy and copy that earns traffic, answers buyer questions, and builds trust.
 
-Email
+- Email
 
 ### Email marketing services
 Lifecycle email, newsletters, and automation that turn subscribers into revenue.
 
-Brand
+- Brand
 
 ### Branding & visual identity
 Brand strategy and identity systems that make you recognizable and memorable.
 
-CRO
+- CRO
 
 ### Landing pages & conversion optimization
 Landing page design and CRO testing that turn existing traffic into more customers.
 
-Data
+- Data
 
 ### Marketing analytics & reporting
 Tracking, dashboards, and clear reporting so every marketing dollar is accountable.
 
-Pipeline
+- Pipeline
 
 ### Lead generation services
 Multi-channel lead generation that fills your pipeline with qualified prospects.
@@ -441,9 +440,10 @@ Aldyn is software. Nrdyn is not a law firm, a certified public accountant, or an
 ---
 
 Source: https://nrdyn.com/contact
-Last modified: 2026-08-10
+Last modified: 2026-08-17
 
 Skip to content
+
 Contact
 
 # Tell us what you're building.
