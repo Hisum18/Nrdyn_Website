@@ -34,10 +34,15 @@ BEFORE RUNNING: capture the backgrounds
     2. document.body.style.visibility = 'hidden'
        document.querySelector('.hero-aurora').style.visibility = 'visible'
     3. screenshot the top 1456x764 of the viewport (that is 1200:630)
-    4. save it to BG_DIR as <slug>.png
+    4. save it to BG_DIR as <slug>.jpg (or .png — either is picked up)
 
   Any capture at roughly 1.9:1 works; it is scaled to fit with
   preserveAspectRatio="slice".
+
+  Prefer JPEG. These are blurred gradients that then get desaturated and
+  buried under a scrim, so nothing survives that could show a JPEG artifact,
+  and lossless PNG captures of them ran 440KB each against 50KB — 2.1MB of
+  repo for five source images is a bad trade for a difference no one can see.
 
 USAGE
   python3 tools/make-og.py            # writes straight into public/
@@ -92,7 +97,17 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def find_bg(slug):
+    """Backgrounds may be .jpg or .png; JPEG is preferred (see the docstring)."""
+    for ext in (".jpg", ".jpeg", ".png"):
+        p = BG_DIR / f"{slug}{ext}"
+        if p.exists():
+            return p
+    return None
+
+
 def compose(bg_path, line1, line2, lock_vb, lock_inner):
+    mime = "image/png" if bg_path.suffix == ".png" else "image/jpeg"
     b64 = base64.b64encode(bg_path.read_bytes()).decode()
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
 <defs>
@@ -105,7 +120,7 @@ def compose(bg_path, line1, line2, lock_vb, lock_inner):
 </defs>
 <rect width="1200" height="1200" fill="#000"/>
 <g transform="translate(0,{BAND})">
-  <image href="data:image/png;base64,{b64}" x="0" y="0" width="{W}" height="{H}"
+  <image href="data:{mime};base64,{b64}" x="0" y="0" width="{W}" height="{H}"
          preserveAspectRatio="xMidYMid slice" filter="url(#gray)"/>
   <rect width="{W}" height="{H}" fill="url(#scrim)"/>
   <svg x="86" y="{(H - LOCK_H) // 2}" width="{LOCK_W}" height="{LOCK_H}" viewBox="{lock_vb}">{lock_inner}</svg>
@@ -121,7 +136,7 @@ def main():
     out_dir = pathlib.Path(tempfile.mkdtemp(prefix="og-")) if dry else PUBLIC
     lock_vb, lock_inner = lockup()
 
-    missing = [s for s in HEADLINES if not (BG_DIR / f"{s}.png").exists()]
+    missing = [s for s in HEADLINES if find_bg(s) is None]
     if missing:
         sys.exit(f"missing backgrounds in {BG_DIR}: {', '.join(missing)}\n"
                  f"see the capture steps in this file's docstring")
@@ -130,7 +145,7 @@ def main():
         tmp = pathlib.Path(tmp)
         for slug, (name, l1, l2) in HEADLINES.items():
             svg = tmp / f"{slug}.svg"
-            svg.write_text(compose(BG_DIR / f"{slug}.png", l1, l2, lock_vb, lock_inner))
+            svg.write_text(compose(find_bg(slug), l1, l2, lock_vb, lock_inner))
             subprocess.run(["qlmanage", "-t", "-s", "1200", "-o", str(tmp), str(svg)],
                            capture_output=True, check=False)
             square = tmp / f"{slug}.svg.png"
