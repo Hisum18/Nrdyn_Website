@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Compose the Open Graph cards in public/og-*.png.
+
+These used to be opaque binaries with no way to remake them, which is how they
+ended up carrying a retired logo and a certification name the rest of the site
+had already corrected. This script is the missing half.
+
+WHAT EACH CARD IS
+  Each page's own WebGL hero background, desaturated, under a left-to-right
+  scrim, with the Nrdyn lockup and that page's real <h1> over the top. The
+  headlines are copied from the pages, not written here — if a hero headline
+  changes, change it in HEADLINES below to match.
+
+WHY IT IS BUILT THIS WAY
+  There is no image library on this machine (no Pillow, no ImageMagick, no
+  rsvg) and installing one for five files is a poor trade. So the card is
+  composed as SVG and rendered with two tools macOS already has:
+
+    qlmanage  renders the SVG, but only ever emits a *square* thumbnail
+    sips      crops, but only from the centre
+
+  Working with both constraints rather than against them: the artwork is drawn
+  into the centred 630-tall band of a 1200x1200 canvas, qlmanage renders that
+  square 1:1, and sips crops the band straight back out. No scaling, so every
+  coordinate below lands exactly where it is written. Trying to render a
+  1200x630 SVG directly does not work — qlmanage scales it to fill a square and
+  clips the sides.
+
+BEFORE RUNNING: capture the backgrounds
+  The backgrounds are live WebGL, so they have to be photographed, not
+  exported. With `npm run dev` up, for each page in PAGES:
+
+    1. open the page
+    2. document.body.style.visibility = 'hidden'
+       document.querySelector('.hero-aurora').style.visibility = 'visible'
+    3. screenshot the top 1456x764 of the viewport (that is 1200:630)
+    4. save it to BG_DIR as <slug>.png
+
+  Any capture at roughly 1.9:1 works; it is scaled to fit with
+  preserveAspectRatio="slice".
+
+USAGE
+  python3 tools/make-og.py            # writes straight into public/
+  python3 tools/make-og.py --dry      # writes to a temp dir instead
+"""
+import base64
+import pathlib
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+
+ROOT   = pathlib.Path(__file__).resolve().parent.parent
+PUBLIC = ROOT / "public"
+BG_DIR = ROOT / "tools" / "og-backgrounds"
+
+W, H = 1200, 630
+BAND = (1200 - H) // 2          # 285 — top of the centred band on the square canvas
+LOCK_H = 300                    # lockup height; its own box is 614x707
+LOCK_W = round(614 / 707 * LOCK_H)
+TEXT_X = 86 + LOCK_W + 56       # text column, clear of the lockup
+
+# slug -> (output filename, headline line 1, headline line 2)
+# Lines are each page's <h1>, broken where the page breaks it.
+HEADLINES = {
+    "home":       ("og-image.png",      "One company,",               "four divisions."),
+    "custom-ai":  ("og-custom-ai.png",  "Custom AI agents,",          "engineered end-to-end."),
+    "training":   ("og-training.png",   "Get certified in",           "AI, cloud & DevOps."),
+    "marketing":  ("og-marketing.png",  "A digital marketing agency", "that drives growth."),
+    "aldyn":      ("og-aldyn.png",      "Aldyn: AI software",         "for IRS tax audits."),
+}
+
+
+def lockup():
+    """The lockup, inlined and recoloured pure white.
+
+    Cream (--fg) is right on the site's near-black ground but loses contrast
+    against mid-grey, which is most of a desaturated shader. Its mask id is
+    renamed so it cannot collide with anything else in the composed document.
+    """
+    src = (PUBLIC / "lockup.svg").read_text()
+    vb = re.search(r'viewBox="([^"]+)"', src).group(1)
+    inner = (re.sub(r"^<svg[^>]*>|</svg>$", "", src).strip()
+             .replace('id="nrdyn-lockup"', 'id="lk"')
+             .replace("url(#nrdyn-lockup)", "url(#lk)")
+             .replace("#F4F1EC", "#FFFFFF"))
+    return vb, inner
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def compose(bg_path, line1, line2, lock_vb, lock_inner):
+    b64 = base64.b64encode(bg_path.read_bytes()).decode()
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<defs>
+  <filter id="gray"><feColorMatrix type="saturate" values="0"/></filter>
+  <linearGradient id="scrim" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity="0.86"/>
+    <stop offset="0.55" stop-color="#000" stop-opacity="0.62"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.42"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="1200" fill="#000"/>
+<g transform="translate(0,{BAND})">
+  <image href="data:image/png;base64,{b64}" x="0" y="0" width="{W}" height="{H}"
+         preserveAspectRatio="xMidYMid slice" filter="url(#gray)"/>
+  <rect width="{W}" height="{H}" fill="url(#scrim)"/>
+  <svg x="86" y="{(H - LOCK_H) // 2}" width="{LOCK_W}" height="{LOCK_H}" viewBox="{lock_vb}">{lock_inner}</svg>
+  <text x="{TEXT_X}" y="292" font-family="Helvetica Neue" font-size="44" font-weight="600" fill="#FFFFFF" letter-spacing="-1">{esc(line1)}</text>
+  <text x="{TEXT_X}" y="344" font-family="Helvetica Neue" font-size="44" font-weight="600" fill="#FFFFFF" letter-spacing="-1" opacity="0.66">{esc(line2)}</text>
+  <text x="{TEXT_X + 2}" y="404" font-family="Menlo" font-size="19" fill="#FFFFFF" opacity="0.5" letter-spacing="3">NRDYN.COM</text>
+</g>
+</svg>'''
+
+
+def main():
+    dry = "--dry" in sys.argv
+    out_dir = pathlib.Path(tempfile.mkdtemp(prefix="og-")) if dry else PUBLIC
+    lock_vb, lock_inner = lockup()
+
+    missing = [s for s in HEADLINES if not (BG_DIR / f"{s}.png").exists()]
+    if missing:
+        sys.exit(f"missing backgrounds in {BG_DIR}: {', '.join(missing)}\n"
+                 f"see the capture steps in this file's docstring")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+        for slug, (name, l1, l2) in HEADLINES.items():
+            svg = tmp / f"{slug}.svg"
+            svg.write_text(compose(BG_DIR / f"{slug}.png", l1, l2, lock_vb, lock_inner))
+            subprocess.run(["qlmanage", "-t", "-s", "1200", "-o", str(tmp), str(svg)],
+                           capture_output=True, check=False)
+            square = tmp / f"{slug}.svg.png"
+            if not square.exists():
+                sys.exit(f"qlmanage produced nothing for {slug}")
+            subprocess.run(["sips", "-c", str(H), str(W), str(square),
+                            "--out", str(out_dir / name)], capture_output=True, check=False)
+            data = (out_dir / name).read_bytes()
+            w, h = struct.unpack(">II", data[16:24])
+            flag = "" if (w, h) == (W, H) else "  ** WRONG SIZE **"
+            print(f"  {name:22s} {w}x{h}  {len(data) // 1024:>4d} KB{flag}")
+
+    print(f"\nwrote to {out_dir}")
+
+
+if __name__ == "__main__":
+    main()
