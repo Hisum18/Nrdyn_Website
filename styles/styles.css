@@ -111,6 +111,12 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
+  /* Belt and braces with the color-scheme meta in layout.tsx. The meta sets a
+     document-level default; this sets the CSS property itself, which is what
+     getComputedStyle reports and what the UA actually consults for scrollbars
+     and form controls. With only the meta, the computed value stayed
+     `normal`. */
+  color-scheme: dark;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);

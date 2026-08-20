@@ -38,6 +38,20 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#0B0A0A" },
     { media: "(prefers-color-scheme: light)", color: "#F4F1EC" },
   ],
+  /* The site has exactly one theme and it is dark, but it never said so —
+     color-scheme computed to `normal`, which leaves the browser drawing its
+     own furniture for light: white scrollbars against a near-black page, and
+     light form controls on /contact.
+
+     It also has a side effect worth knowing. Extensions that force dark mode
+     read this to decide whether a page needs converting. Without it, Dark
+     Reader treats an already-dark site as light, rewrites every colour, and
+     injects data-darkreader-* attributes and --darkreader-* variables into
+     the DOM before React hydrates — which surfaces as a hydration mismatch
+     naming whichever component React happened to reach first. That warning is
+     the extension's edit being detected, not a fault in the markup, and it
+     only ever appears for people running such an extension. */
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
