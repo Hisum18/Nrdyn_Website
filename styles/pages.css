@@ -5,7 +5,7 @@
 .divisions {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 var(--pad) 140px;
+  padding: 0 var(--pad) 88px;
 }
 .div-grid {
   display: grid;
@@ -365,7 +365,7 @@ a.stack-layer:hover {
 .svc-index-wrap {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 var(--pad) 140px;
+  padding: 0 var(--pad) 88px;
 }
 /* One glass panel for the whole list, divided by hairlines — the same
    construction as .faq-list. Bare rows read well on a flat ground but this
@@ -442,7 +442,7 @@ a.stack-layer:hover {
 .course-grid {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 var(--pad) 140px;
+  padding: 0 var(--pad) 88px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
@@ -512,7 +512,7 @@ a.stack-layer:hover {
 .feature-list {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 var(--pad) 140px;
+  padding: 0 var(--pad) 88px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1085,7 +1085,13 @@ a.stack-layer:hover {
    rather than pinning it to the top padding. svh (not vh) so mobile browser
    chrome collapsing/expanding after load doesn't leave a gap at the fold. */
 .page-hero--focus {
-  min-height: 100svh;
+  /* Was 100svh, chosen so a new tab landed on the intro alone rather than a
+     sliver of the next section. Deliberately reversed: hiding what follows
+     means every visitor has to scroll blind to find out whether the page has
+     substance, and the scroll cue below exists only because of that. At 78 the
+     top of the next section shows, which both answers the question and takes a
+     fifth of a screen off all five pages. */
+  min-height: 78svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
