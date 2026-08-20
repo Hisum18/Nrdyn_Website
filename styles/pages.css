@@ -180,6 +180,184 @@
 .svc-body ul li { position: relative; padding-left: 18px; }
 .svc-body ul li::before { content: "◆"; position: absolute; left: 0; top: 3px; font-size: 8px; color: var(--accent); }
 
+/* ─── Stack diagram (Custom AI) ─── */
+/* Layers as elements, not an SVG — see the note in stack-diagram.tsx. Colour
+   comes from --accent, so it themes with the page like everything else. */
+.stack-fig {
+  margin: 56px 0 0;
+}
+.stack {
+  display: grid;
+  /* The spine is a fixed measure so the layer column takes the slack; letting
+     both flex made the spine's two lines rewrap at every viewport. */
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 17vw, 210px);
+  gap: 14px;
+  align-items: stretch;
+}
+.stack-layer {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  align-items: baseline;
+  padding: 18px clamp(16px, 2vw, 26px);
+  border-radius: 14px;
+  border: 0.5px solid var(--line);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  text-decoration: none;
+  color: var(--fg);
+  transition: background 300ms ease, border-color 300ms ease, transform 300ms
+    cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a.stack-layer:hover {
+  transform: translateX(3px);
+  background: var(--glass-bg-hover);
+  border-color: color-mix(in oklab, var(--accent) 42%, transparent);
+}
+.stack-name {
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.015em;
+}
+.stack-detail {
+  color: var(--fg-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* The service that delivers the layer — the link back to the row below. */
+.stack-service {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+/* The customer's own systems: dashed and unfilled, so the boundary of the
+   engagement is visible without a legend explaining it. */
+.stack-layer--yours {
+  border-style: dashed;
+  background: none;
+  backdrop-filter: none;
+  margin-bottom: 8px;
+}
+.stack-layer--yours .stack-name { color: var(--fg-muted); }
+
+/* The five layers Nrdyn owns, bracketed as one block. */
+.stack-owned {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 0 0;
+  border-top: 0.5px solid color-mix(in oklab, var(--accent) 34%, transparent);
+  min-width: 0;
+}
+.stack-owned-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-50%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 0.5px solid color-mix(in oklab, var(--accent) 34%, transparent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Observability instruments every layer, so it stands beside the whole stack
+   rather than sitting in it. */
+.stack-spine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+  padding: 20px 20px 20px 26px;
+  border-radius: 14px;
+  border: 0.5px solid color-mix(in oklab, var(--accent) 34%, transparent);
+  /* Accent tint over the same glass the layers use, not instead of it. Tint
+     alone let the page's shader read straight through, and on this page the
+     shader runs bright — the panel washed out to near-nothing while the layer
+     rows beside it stayed legible. */
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--accent) 20%, transparent),
+      color-mix(in oklab, var(--accent) 7%, transparent)
+    ),
+    var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  text-decoration: none;
+  color: var(--fg);
+  transition: border-color 300ms ease, background 300ms ease;
+}
+/* A solid rail down the edge nearest the stack. Without it the panel read as
+   a card parked to the right; with it, it reads as something running the full
+   height of what it measures. */
+.stack-spine::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 3px;
+  /* Mixed toward --fg, not left as raw accent: on this page the accent and the
+     shader behind it are near neighbours, so an accent-on-accent rail had
+     nothing to separate it from the ground and simply disappeared. */
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in oklab, var(--fg) 62%, var(--accent)) 12%,
+    color-mix(in oklab, var(--fg) 62%, var(--accent)) 88%,
+    transparent
+  );
+}
+.stack-spine:hover {
+  border-color: color-mix(in oklab, var(--accent) 62%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent) 22%, transparent),
+    color-mix(in oklab, var(--accent) 7%, transparent)
+  );
+}
+.stack-spine-name {
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+.stack-spine-detail {
+  color: var(--fg-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.stack-caption {
+  margin-top: 16px;
+  color: var(--fg-dim);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  /* The spine moves under the stack rather than shrinking beside it. */
+  .stack { grid-template-columns: 1fr; }
+  .stack-spine { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+}
+@media (max-width: 640px) {
+  /* Three columns cannot hold at phone width. Stacked, the service tag reads
+     as a label under its layer instead of being crushed against the edge. */
+  .stack-layer {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .stack-service { white-space: normal; }
+}
+
 /* ─── Service index (Marketing) ─── */
 /* Replaces the ten-card grid. Rows on hairlines rather than boxes: the number
    column gives the list a spine and makes the breadth countable, and dropping

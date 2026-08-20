@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer";
 import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
 import { HeroBanner } from "@/components/ui/hero-banner";
+import { StackDiagram } from "@/components/ui/stack-diagram";
 import { accentVars, accent2For } from "@/lib/theme";
 import { buildMetadata, JsonLd } from "@/lib/seo";
 
@@ -287,6 +288,10 @@ export default function CustomAiSolutionsPage() {
               here as one continuous engineering practice.
             </p>
           </div>
+
+          {/* The map, then the detail: the diagram states the shape the six
+              rows below elaborate on. */}
+          <StackDiagram />
 
           <div className="svc-list">
             {SERVICES.map((svc) => (
