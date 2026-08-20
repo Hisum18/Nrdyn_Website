@@ -26,10 +26,33 @@ export function HeroBackground({
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setSpeed(query.matches ? 0 : 0.3);
+
+    // Also stop while the tab is in the background.
+    //
+    // This element is position: fixed and covers the viewport, so it never
+    // scrolls out of view and never had a reason to stop — two full-screen
+    // WebGL canvases animate for as long as the tab is open. Every glass
+    // surface on the page (nav, cards, .versus-card, .faq-list) sets
+    // backdrop-filter, and a backdrop-filter layer over an animating backdrop
+    // must be re-rasterized every frame. Left open for hours that is a lot of
+    // sustained compositor work for something nobody is looking at, and the
+    // reported symptom — .versus-card and .faq-list going blank until a
+    // refresh, both backdrop-filter layers, nothing else on the page — is what
+    // it looks like when the compositor starts dropping those layers.
+    //
+    // Browsers already throttle rAF in hidden tabs, so this is belt-and-braces
+    // rather than the whole fix; it makes the pause explicit instead of
+    // depending on how aggressively a given browser throttles.
+    const apply = () =>
+      setSpeed(query.matches || document.hidden ? 0 : 0.3);
+
     apply();
     query.addEventListener("change", apply);
-    return () => query.removeEventListener("change", apply);
+    document.addEventListener("visibilitychange", apply);
+    return () => {
+      query.removeEventListener("change", apply);
+      document.removeEventListener("visibilitychange", apply);
+    };
   }, []);
 
   return (
