@@ -385,6 +385,175 @@
 }
 .feature-vis svg { width: 70%; height: 70%; }
 
+/* Variant for the four real product screenshots. They are 16:10 region crops
+   of the app's own captures, so the box matches that ratio rather than the 4:3
+   the line-art version used — the card's height is set by the taller text
+   column anyway (align-items: center), so this does not move the layout.
+
+   No padding and no accent wash: the crops already carry the app's own dark
+   chrome, and tinting them would misrepresent the product. The inset ring
+   stands in for the removed border so the screenshot reads as a framed pane
+   rather than something bleeding into the glass card. */
+.feature-vis--shot {
+  aspect-ratio: 16 / 10;
+  background: color-mix(in oklab, var(--bg) 60%, transparent);
+  box-shadow: inset 0 0 0 0.5px var(--line);
+}
+.feature-vis--shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Split hero: copy beside phones (Aldyn) ─── */
+/* The note above on .page-hero--focus::before explains why this hero runs one
+   column: the open right half was left to the shader, with a radial settling it
+   into the page so the field read as depth rather than noise. Filling that half
+   with the product is the better answer, and it costs no extra page height —
+   the hero already claims 100svh, and the phones fit inside it.
+
+   :has() is not used here; the wrapper adds .page-hero.page-hero--split explicitly, so
+   the rule cannot accidentally match a future hero that happens to contain a
+   .hero-media descendant. */
+.page-hero.page-hero--split {
+  /* --max, so the hero's content aligns with the feature cards below it. It
+     was capped narrower than the rest of the page, which cost the phones room
+     they had no reason to give up. */
+  max-width: var(--max);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+.page-hero.page-hero--split .hero-copy-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+/* The copy column is now roughly half the page, so the measures set for a
+   full-width hero would wrap the headline to five lines. */
+.page-hero.page-hero--split h1 {
+  font-size: clamp(38px, 4.4vw, 56px);
+  max-width: 15ch;
+}
+.page-hero.page-hero--split .lede {
+  max-width: 44ch;
+}
+.hero-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+.hero-phones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+/* The frames' bezels are near-black and the page ground is near-black, so the
+   silhouettes had no edge to read against — the outermost phone simply
+   dissolved into the page. A black drop-shadow could not fix that; there was
+   nothing left to darken. This halo puts a lighter field behind the cluster so
+   the dark hardware has something to be dark *against*. It is the accent, so
+   it reads as the page's own light rather than a glow bolted on. */
+.hero-phones::before {
+  content: "";
+  position: absolute;
+  inset: -20% -14% -16%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    58% 52% at 50% 44%,
+    color-mix(in oklab, var(--fg) 26%, transparent) 0%,
+    color-mix(in oklab, var(--accent) 52%, transparent) 30%,
+    color-mix(in oklab, var(--accent) 20%, transparent) 52%,
+    transparent 74%
+  );
+  filter: blur(30px);
+}
+/* Alpha-cut frames: drop-shadow traces each silhouette's rounded corners,
+   where box-shadow would draw a rectangle around the whole element. Stacked
+   filters chain — each applies to the previous result — so a light shadow at a
+   1px offset reads as a rim light along the edge it is thrown from, which is
+   the specular catch real hardware has and a flat cut-out does not. */
+.hero-phones img {
+  width: clamp(126px, 13.9vw, 210px);
+  height: auto;
+  display: block;
+  flex: 0 0 auto;
+  position: relative;
+}
+/* Overlapped rather than spaced: three separate phones read as an inventory,
+   one cluster reads as a product. The outer two are turned out slightly and
+   dimmed — atmospheric perspective, so they sit behind rather than beside. */
+.hero-phones img:first-child,
+.hero-phones img:last-child {
+  z-index: 1;
+  filter:
+    drop-shadow(0 -1px 0 rgb(255 255 255 / 0.34))
+    drop-shadow(0 0 1.5px rgb(255 255 255 / 0.2))
+    drop-shadow(0 26px 44px rgb(0 0 0 / 0.6))
+    brightness(0.84);
+}
+/* The fan lives entirely inside `transform`, and so does the entrance below.
+   The obvious split — resting state in the standalone `rotate`/`translate`
+   properties, motion in `transform`, the way the scroll cue splits its bob —
+   does not survive this build: Lightning CSS drops `rotate` and `translate`
+   from inside @keyframes and keeps only the properties it recognises there,
+   so the fan-out silently never ran. Verified in out/**.css, not assumed.
+
+   Because the animation fills `both`, its `to` frame owns transform outright;
+   the declaration here is what reduced-motion falls back to, so the two have
+   to state the same resting position. */
+/* Overlap tracks the phone width (roughly a sixth of it) so the cluster keeps
+   its proportions as the clamp scales. A percentage would not: percentage
+   margins resolve against the containing block, not the element, so the
+   overlap drifted out of step with the phones as the column changed. */
+.hero-phones img:first-child {
+  margin-right: calc(clamp(21px, 2.32vw, 35px) * -1);
+  transform: translateY(18px) rotate(-5deg);
+  animation: hero-phone-left 760ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+}
+.hero-phones img:last-child {
+  margin-left: calc(clamp(21px, 2.32vw, 35px) * -1);
+  transform: translateY(18px) rotate(5deg);
+  animation: hero-phone-right 760ms cubic-bezier(0.16, 1, 0.3, 1) 430ms both;
+}
+/* The subject: larger, forward, brighter rim, and a tight all-round shadow so
+   it separates from the two it overlaps instead of merging into them. */
+.hero-phones img:nth-child(2) {
+  z-index: 2;
+  width: clamp(142px, 15.7vw, 238px);
+  animation: hero-phone-mid 700ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
+  filter:
+    drop-shadow(0 -1px 0 rgb(255 255 255 / 0.36))
+    drop-shadow(0 0 1px rgb(255 255 255 / 0.18))
+    drop-shadow(0 0 24px rgb(0 0 0 / 0.7))
+    drop-shadow(0 30px 54px rgb(0 0 0 / 0.66));
+}
+
+/* Below this the copy needs the full width, and three phones beside it would
+   leave the headline at a handful of characters per line. The hero drops back
+   to one column and the phones go with it — the feature cards below already
+   carry the product imagery at a size worth reading. */
+@media (max-width: 900px) {
+  .page-hero.page-hero--split {
+    display: flex;
+    flex-direction: column;
+    max-width: 1080px;
+  }
+  .page-hero.page-hero--split h1 {
+    font-size: clamp(38px, 5.4vw, 64px);
+    max-width: 19ch;
+  }
+  .page-hero.page-hero--split .lede { max-width: 58ch; }
+  .hero-media { display: none; }
+}
+
 /* ─── Page hero (inner) ─── */
 /* The smaller hero used by the utility pages (contact, privacy, thanks, 404).
    Division pages use .page-hero--focus instead, which takes the full fold. */
@@ -899,8 +1068,34 @@ body:has(.hero-aurora) .page-hero::before {
 .hero-intro-2 { animation-delay: 90ms; }
 .hero-intro-3 { animation-delay: 190ms; }
 .hero-intro-4 { animation-delay: 290ms; }
+
+/* The Aldyn hero's phones continue that stagger rather than appearing fully
+   formed beside copy that animated in. They start stacked behind the centre
+   and fan out into place: the centre leads at 300ms (just after the CTAs), the
+   outer two follow and settle into the rotation the rules above declare.
+   `to` deliberately repeats those resting values — with `both` fill the
+   animation owns the property, so the two must agree or the phones would jump
+   at the final frame. */
+@keyframes hero-phone-mid {
+  from { opacity: 0; transform: translateY(28px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* The outer two start stacked behind the centre, unrotated, and swing out. */
+@keyframes hero-phone-left {
+  from { opacity: 0; transform: translate(34px, 4px) rotate(0deg) scale(0.94); }
+  to   { opacity: 1; transform: translateY(18px) rotate(-5deg) scale(1); }
+}
+@keyframes hero-phone-right {
+  from { opacity: 0; transform: translate(-34px, 4px) rotate(0deg) scale(0.94); }
+  to   { opacity: 1; transform: translateY(18px) rotate(5deg) scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-intro { animation: none; }
+  /* Dropping the animation hands transform back to each element's own
+     declaration, which states the same resting fan — so the cluster still
+     lands arranged rather than collapsing into a stack. */
+  .hero-phones img { animation: none; }
 }
 
 /* ─── Hero scroll cue ─── */

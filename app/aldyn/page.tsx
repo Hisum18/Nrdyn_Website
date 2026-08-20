@@ -199,7 +199,27 @@ export default function AldynPage() {
       <main id="main">
         <HeroBackground accent={ACCENT} accent2={accent2For(ACCENT)} />
 
+        {/* Aldyn's own mark, not Nrdyn's. The nav carries the parent brand on
+            every page; this is the one page with a product of its own, and the
+            badge chip was sitting empty. No text beside it — the headline
+            already opens with the product name. */}
         <HeroBanner
+          badgeIcon={
+            /* eslint-disable-next-line @next/next/no-img-element --
+               next/image optimizes nothing here: next.config sets
+               images.unoptimized for the static export, so it would add a
+               component wrapper around a 44px decorative PNG and buy nothing.
+               Dimensions are set explicitly, which is the only thing
+               next/image would have contributed. */
+            <img
+              src="/aldyn-mark.png"
+              alt=""
+              width={44}
+              height={44}
+              className="aldyn-mark"
+              aria-hidden="true"
+            />
+          }
           title={
             <>
               Aldyn: <span className="accent">AI software</span> for IRS tax audits.
@@ -212,6 +232,27 @@ export default function AldynPage() {
           secondaryHref="#features"
           scrollCueHref="#features"
           scrollCueLabel="Scroll to features"
+          media={
+            /* Alpha-cut phone frames, so drop-shadow follows each silhouette's
+               rounded corners rather than boxing it. Decorative: the hero
+               already states what the product is in the h1 and lede, and the
+               UI inside is far below reading size at this scale — so the
+               wrapper carries aria-hidden and these get empty alt rather than
+               three descriptions a screen reader would have to sit through.
+
+               eager, not lazy: they are above the fold, and lazy would let the
+               hero paint with a hole in it. */
+            <div className="hero-phones">
+              {[
+                ["overview", "aldyn-phone-overview.png"],
+                ["deadlines", "aldyn-phone-deadlines.png"],
+                ["mail", "aldyn-phone-mail.png"],
+              ].map(([key, file]) => (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img key={key} src={`/${file}`} alt="" width={295} height={620} />
+              ))}
+            </div>
+          }
         />
 
         {/* See the note on Training's course grid: aria-label alone left the
@@ -233,15 +274,26 @@ export default function AldynPage() {
                 know the next move.
               </p>
             </div>
-            <div className="feature-vis" role="img" aria-label="Illustration of a centralized audit case dashboard">
-              <svg viewBox="0 0 200 150" fill="none" aria-hidden="true">
-                <rect x="24" y="24" width="152" height="102" rx="8" stroke="var(--accent)" strokeWidth={1.5} opacity={0.5} />
-                <rect x="38" y="40" width="60" height="8" rx="4" fill="var(--accent)" />
-                <rect x="38" y="58" width="124" height="6" rx="3" fill="var(--accent)" opacity={0.4} />
-                <rect x="38" y="72" width="124" height="6" rx="3" fill="var(--accent)" opacity={0.3} />
-                <rect x="38" y="86" width="90" height="6" rx="3" fill="var(--accent)" opacity={0.3} />
-                <circle cx="150" cy="44" r="10" fill="var(--accent)" opacity={0.85} />
-              </svg>
+            {/* Real product UI, replacing the abstract line art that used to sit
+                here. These are region crops of the app's own dark-mode capture
+                set, not scaled-down full windows: the slot is ~458 CSS px, so a
+                whole 2880px screenshot would render body text near 5px and read
+                as texture rather than software. Each crop is kept under ~1000px
+                wide so it lands close to 1:1 on a 2x display.
+
+                Plain <img> for the same reason as the badge mark above — the
+                export is unoptimized, so next/image would only have contributed
+                the explicit dimensions, which are set here anyway. */}
+            <div className="feature-vis feature-vis--shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/aldyn-shot-cases.png"
+                alt="Aldyn's case list, with each IRS notice tracked as its own case: CP504 Final Notice of Intent to Levy, CP2000 Underreported Income, and Form 4564 IDR."
+                width={979}
+                height={612}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </article>
 
@@ -261,19 +313,16 @@ export default function AldynPage() {
                 file, so you can ask better questions of your representation.
               </p>
             </div>
-            <div className="feature-vis" role="img" aria-label="Illustration of an AI cross-check shield flagging an issue">
-              <svg viewBox="0 0 200 150" fill="none" aria-hidden="true">
-                <path
-                  d="M100 22 L150 40 V78 C150 104 128 118 100 126 C72 118 50 104 50 78 V40 Z"
-                  stroke="var(--accent)"
-                  strokeWidth={1.5}
-                  opacity={0.6}
-                />
-                <path d="M82 74 L96 88 L122 58" stroke="var(--accent)" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="135" cy="48" r="9" fill="#E0B84A" />
-                <rect x="133.5" y="43" width="3" height="7" rx="1.5" fill="#0B0A0A" />
-                <circle cx="135" cy="53" r="1.6" fill="#0B0A0A" />
-              </svg>
+            <div className="feature-vis feature-vis--shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/aldyn-shot-defense.png"
+                alt="Aldyn's Defense check panel, which runs a case's scope and tax-law analysis against a mail thread and reports what it flagged."
+                width={1534}
+                height={959}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </article>
 
@@ -290,15 +339,16 @@ export default function AldynPage() {
                 audit correspondence.
               </p>
             </div>
-            <div className="feature-vis" role="img" aria-label="Illustration of multiple inboxes unified with AI summaries">
-              <svg viewBox="0 0 200 150" fill="none" aria-hidden="true">
-                <rect x="30" y="36" width="80" height="16" rx="4" fill="var(--accent)" opacity={0.3} />
-                <rect x="30" y="58" width="80" height="16" rx="4" fill="var(--accent)" opacity={0.45} />
-                <rect x="30" y="80" width="80" height="16" rx="4" fill="var(--accent)" opacity={0.6} />
-                <path d="M114 67 H150" stroke="var(--accent)" strokeWidth={1.5} />
-                <rect x="150" y="50" width="34" height="34" rx="10" fill="var(--accent)" opacity={0.9} />
-                <path d="M159 67 l5 5 l9 -11" stroke="#0B0A0A" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <div className="feature-vis feature-vis--shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/aldyn-shot-inbox.png"
+                alt="Aldyn's mail view, with Inbox and Sent filters and threads auto-tagged by taxpayer entity, related IRS case, and filing status."
+                width={1238}
+                height={774}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </article>
 
@@ -318,17 +368,16 @@ export default function AldynPage() {
                 Always confirm extracted dates against the original notice.
               </p>
             </div>
-            <div className="feature-vis" role="img" aria-label="Illustration of a deadline tracking calendar dashboard">
-              <svg viewBox="0 0 200 150" fill="none" aria-hidden="true">
-                <rect x="44" y="30" width="112" height="92" rx="8" stroke="var(--accent)" strokeWidth={1.5} opacity={0.5} />
-                <path d="M44 50 H156" stroke="var(--accent)" strokeWidth={1.5} opacity={0.5} />
-                <rect x="56" y="62" width="16" height="14" rx="3" fill="var(--accent)" opacity={0.3} />
-                <rect x="80" y="62" width="16" height="14" rx="3" fill="var(--accent)" opacity={0.3} />
-                <rect x="104" y="62" width="16" height="14" rx="3" fill="var(--accent)" opacity={0.9} />
-                <rect x="128" y="62" width="16" height="14" rx="3" fill="var(--accent)" opacity={0.3} />
-                <rect x="56" y="84" width="16" height="14" rx="3" fill="var(--accent)" opacity={0.3} />
-                <rect x="80" y="84" width="16" height="14" rx="3" fill="var(--accent)" opacity={0.3} />
-              </svg>
+            <div className="feature-vis feature-vis--shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/aldyn-shot-deadlines.png"
+                alt="Aldyn's deadline list, each item carrying its entity, attorney, final date, and a priority badge such as critical or urgent."
+                width={950}
+                height={594}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </article>
         </section>

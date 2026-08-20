@@ -85,6 +85,26 @@ export function HeroBanner({
           {secondaryText}
         </Link>
       </div>
+    </>
+  );
+
+  return (
+    <header
+      className={`page-hero page-hero--focus${media ? " page-hero--split" : ""}${extraClassName ? ` ${extraClassName}` : ""}`}
+    >
+      {/* Without media the copy is emitted as direct children, exactly as
+          before, so the flex-column layout the other heroes rely on is
+          unchanged. With media it gains a wrapper to become a grid cell. */}
+      {media ? (
+        <>
+          <div className="hero-copy-col">{copy}</div>
+          <div className="hero-media" aria-hidden="true">
+            {media}
+          </div>
+        </>
+      ) : (
+        copy
+      )}
 
       <a href={scrollCueHref} className="hero-scroll-cue" aria-label={scrollCueLabel}>
         <span />
