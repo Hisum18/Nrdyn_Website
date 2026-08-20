@@ -919,3 +919,101 @@ body:has(.hero-aurora) .page-hero::before {
 @media (max-width: 640px) {
   .hero-scroll-cue { display: none; }
 }
+
+/* ─── Phone ───────────────────────────────────────────────────────────────
+   Everything above this stops at 800–900px, which is a tablet. Below that the
+   site was only ever the tablet layout squeezed, which is what made it read as
+   unfinished on a phone: nothing overflowed, but touch targets fell under the
+   minimum, the mono labels dropped to squinting size, and the home hero
+   centred itself while every division hero stayed left.
+
+   Touch targets key off (hover: none) OR a narrow viewport. The fingertip is
+   the real constraint, so a small tablet needs them as much as a phone does —
+   but (hover: none) alone is invisible on a development machine, which has a
+   mouse, so the rules could only ever be shipped unverified. Adding the width
+   clause makes them observable in a narrow window without weakening the touch
+   case. A 560px-wide desktop window is rare enough that slightly generous hit
+   areas there cost nothing. */
+
+@media (hover: none), (max-width: 560px) {
+  /* 44x44 is the floor both Apple and Google publish. Measured before this:
+     footer links 19px tall, filter pills 37px, card CTAs 42px. The padding is
+     added rather than the height forced, so the hit area grows without the
+     text moving or the pill silhouette changing. */
+  .train-filter-pill {
+    min-height: 44px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+  .footer-col a,
+  .footer-col ul li > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* The gap was carrying the spacing; with each link now 44px tall it would
+     double up. */
+  .footer-col ul { gap: 0; }
+
+  .division-go,
+  .course-cta,
+  .svc-cta,
+  .contact-alt a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* The four division links in the home hero's glass panel, and the control
+     that opens the whole mobile nav — both landed at 40–42px, just under. */
+  .glass-list a { min-height: 44px; }
+  .nav-toggle { width: 44px; height: 44px; }
+  /* The mailto in the home CTA sits in .cta-mail, not the footer, so the rule
+     above missed it. It is the only direct contact link above the footer. */
+  .cta-mail a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+@media (max-width: 560px) {
+  /* The home hero centred below 900px, a holdover from when it was the only
+     page with a hero. Every division hero is left-aligned, so on a phone the
+     home page read as a different template. */
+  .hero-copy {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* The mono eyebrows and meta labels sit at 10–11px, which is right on a
+     large display and unreadable held at arm's length. Raised only here, and
+     the tracking is eased a little because tracked-out mono gets harder to
+     read as it gets smaller, not easier. */
+  .eyebrow,
+  .division-tags span,
+  .course-badge,
+  .course-meta,
+  .feature-eyebrow,
+  .footer-col h3,
+  .train-filter-label,
+  .compare-group th {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  /* Aldyn's legal disclaimer is the densest block on the site and the one with
+     the most consequence attached to being read. Larger, and lifted off
+     --fg-dim, which is tuned for incidental text rather than something a
+     reader is meant to get through. */
+  .footer-disclaimer {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--fg-muted);
+  }
+
+  /* Stacked rather than pushed to opposite ends — at this width the two halves
+     collide and the copyright line wraps under the tagline. */
+  .footer-base {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
