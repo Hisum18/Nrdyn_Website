@@ -109,11 +109,37 @@
 .division-go .arrow { transition: transform 200ms ease; }
 .division-card:hover .division-go .arrow { transform: translateX(4px); }
 
+/* ─── Aldyn product mark ─── */
+/* Raster, not vector — the source is a PNG render with no SVG master, so it
+   can't take currentColor and can't be tinted. Sized down to 256px in public/
+   from a 500px original; at these display sizes that still covers 3x. */
+.aldyn-mark {
+  width: 44px;
+  height: 44px;
+  display: block;
+  /* 44px is the floor. The crystal is a faceted render with fine internal
+     edges; at 26px it collapsed into a coloured smudge and at 34px it was
+     still unreadable. Measured against the real asset, not guessed.
+
+     The crystal is also a saturated violet-to-magenta gradient against a warm
+     neutral page. Knocking the saturation back a little settles it into the
+     palette without draining the colour that makes it recognisable. */
+  filter: saturate(0.82);
+}
+.division-mark {
+  width: 44px;
+  height: 44px;
+  display: block;
+  margin-bottom: 4px;
+  filter: saturate(0.82);
+}
+
+
 /* ─── Service rows (Custom AI, Marketing) ─── */
 .svc-section {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 var(--pad) 140px;
+  padding: 0 var(--pad) 88px;
 }
 .svc-list { display: flex; flex-direction: column; gap: 16px; margin-top: 56px; }
 .svc-row {

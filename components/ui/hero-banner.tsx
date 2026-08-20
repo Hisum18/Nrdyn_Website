@@ -13,6 +13,10 @@ import { ArrowRight } from "lucide-react";
  * component doesn't duplicate its own nav.
  */
 interface HeroBannerProps {
+  /** A product mark for the badge chip. Aldyn is a product inside a company,
+      so its own logo belongs here rather than in the nav, which carries
+      Nrdyn's. Renders alone if no badgeText is given. */
+  badgeIcon?: ReactNode;
   badgeLabel?: string;
   badgeText?: ReactNode;
   title: ReactNode;
@@ -23,11 +27,17 @@ interface HeroBannerProps {
   secondaryHref: string;
   scrollCueHref: string;
   scrollCueLabel: string;
+  /** Artwork for the open half of the hero. Passing this switches the header
+      from one centered column to two, so the copy keeps its measure instead of
+      stretching to meet it. Omitted everywhere else, which leaves those heroes
+      byte-for-byte as they were. */
+  media?: ReactNode;
   /** e.g. "training-hero" for training.css's min-height + legibility wash. */
   extraClassName?: string;
 }
 
 export function HeroBanner({
+  badgeIcon,
   badgeLabel,
   badgeText,
   title,
@@ -38,20 +48,22 @@ export function HeroBanner({
   secondaryHref,
   scrollCueHref,
   scrollCueLabel,
+  media,
   extraClassName,
 }: HeroBannerProps) {
-  return (
-    <header
-      className={`page-hero page-hero--focus${extraClassName ? ` ${extraClassName}` : ""}`}
-    >
-      {badgeText && (
+  const copy = (
+    <>
+      {(badgeText || badgeIcon) && (
         <div className="hero-intro hero-intro-1 mb-6 inline-flex items-center gap-3 self-start rounded-full bg-white/10 px-2.5 py-2 ring-1 ring-white/15 backdrop-blur">
+          {badgeIcon}
           {badgeLabel && (
             <span className="inline-flex items-center rounded-full bg-white/90 px-2 py-0.5 text-xs font-medium text-neutral-900">
               {badgeLabel}
             </span>
           )}
-          <span className="text-sm font-medium text-white/90">{badgeText}</span>
+          {badgeText && (
+            <span className="text-sm font-medium text-white/90">{badgeText}</span>
+          )}
         </div>
       )}
 

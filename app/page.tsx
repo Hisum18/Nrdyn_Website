@@ -460,6 +460,23 @@ export default function HomePage() {
 
             <Link href="/aldyn" className="division-card division-card--half reveal">
               <CardGlow />
+              {/* Only Aldyn carries a mark. Three of the four divisions are
+                  services; this one is a product with an identity of its own,
+                  and the odd card out is the point. */}
+              {/* eslint-disable-next-line @next/next/no-img-element --
+                  next/image optimizes nothing here: next.config sets
+                  images.unoptimized for the static export, so it would add a
+                  component wrapper around a 44px decorative PNG and buy
+                  nothing. Dimensions are set explicitly, which is the only
+                  thing next/image would have contributed. */}
+              <img
+                src="/aldyn-mark.png"
+                alt=""
+                width={44}
+                height={44}
+                className="division-mark"
+                aria-hidden="true"
+              />
               <h3>Aldyn — IRS Audit Software</h3>
               <p>
                 AI software for IRS tax audits: case management, attorney-work
