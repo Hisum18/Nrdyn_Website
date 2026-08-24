@@ -20,3 +20,10 @@
 /out/
 next-env.d.ts
 *.tsbuildinfo
+
+# Claude Code
+# The shared launch config is tracked; settings.local.json is not — it holds
+# per-machine tool permission grants, which are personal to whoever ran the
+# session and mean nothing on another checkout. A global ignore rule already
+# covers it here, but that rule doesn't travel with the repo.
+.claude/settings.local.json
