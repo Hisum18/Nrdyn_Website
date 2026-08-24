@@ -177,54 +177,6 @@ export default function HomePage() {
       <JsonLd data={faqGraph} />
       <PageEffects />
 
-      <noscript>
-        <div
-          style={{
-            maxWidth: 880,
-            margin: "0 auto",
-            padding: "80px 32px",
-            fontFamily: "system-ui,-apple-system,sans-serif",
-            color: "#F4F1EC",
-            background: "#0B0A0A",
-            lineHeight: 1.6,
-          }}
-        >
-          <h2 style={{ fontSize: 44, letterSpacing: "-0.03em", marginBottom: 16, fontWeight: 600 }}>
-            Nrdyn — one company, four divisions
-          </h2>
-          <p>
-            <strong>
-              Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud
-              training, digital marketing, and the Aldyn software product.
-            </strong>
-          </p>
-          <h3 style={{ margin: "32px 0 8px" }}>Custom AI Solutions &amp; Engineering</h3>
-          <p>
-            Custom AI agents, AI infrastructure, system &amp; network engineering,
-            observability, and cloud consulting.
-          </p>
-          <h3 style={{ margin: "24px 0 8px" }}>Training &amp; Certifications</h3>
-          <p>
-            Hands-on prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI (NCP-AAI), AWS
-            Solutions Architect, and GCP.
-          </p>
-          <h3 style={{ margin: "24px 0 8px" }}>Digital Marketing Agency</h3>
-          <p>Website design, SEO, PPC, social media, content, email, branding, and lead generation.</p>
-          <h3 style={{ margin: "24px 0 8px" }}>Aldyn</h3>
-          <p>
-            AI software for IRS tax audits: case management, attorney-work
-            cross-check, connected AI email, and automatic deadline tracking.
-          </p>
-          <p style={{ marginTop: 24 }}>
-            Contact{" "}
-            <a href="mailto:info@nrdyn.com" style={{ color: "#C98A5E" }}>
-              info@nrdyn.com
-            </a>
-            .
-          </p>
-        </div>
-      </noscript>
-
       <p className="sr-only">
         Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training
         and certifications, digital marketing, and the Aldyn software product for IRS

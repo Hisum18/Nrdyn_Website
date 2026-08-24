@@ -228,29 +228,6 @@ export default function CustomAiSolutionsPage() {
       <JsonLd data={faqGraph} />
       <PageEffects />
 
-      <noscript>
-        <div
-          style={{
-            maxWidth: 880,
-            margin: "0 auto",
-            padding: "80px 32px",
-            fontFamily: "system-ui,sans-serif",
-            color: "#F4F1EC",
-            background: "#0B0A0A",
-            lineHeight: 1.6,
-          }}
-        >
-          <h2 style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.03em" }}>
-            Custom AI Solutions &amp; Engineering — Nrdyn
-          </h2>
-          <p>
-            Nrdyn builds custom AI agents and the infrastructure to run them: AI
-            infrastructure, system engineering, network engineering, observability and
-            telemetry, and cloud consulting. Email info@nrdyn.com.
-          </p>
-        </div>
-      </noscript>
-
       <a href="#main" className="skip-link">
         Skip to content
       </a>

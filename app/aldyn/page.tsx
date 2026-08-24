@@ -165,29 +165,6 @@ export default function AldynPage() {
       <JsonLd data={faqGraph} />
       <PageEffects />
 
-      <noscript>
-        <div
-          style={{
-            maxWidth: 880,
-            margin: "0 auto",
-            padding: "80px 32px",
-            fontFamily: "system-ui,sans-serif",
-            color: "#F4F1EC",
-            background: "#0B0A0A",
-            lineHeight: 1.6,
-          }}
-        >
-          <h2 style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.03em" }}>
-            Aldyn — AI IRS audit software by Nrdyn
-          </h2>
-          <p>
-            Aldyn manages IRS audit cases, cross-checks your tax attorney&apos;s work,
-            runs connected AI email, and tracks deadlines automatically. Email
-            info@nrdyn.com for a demo.
-          </p>
-        </div>
-      </noscript>
-
       <a href="#main" className="skip-link">
         Skip to content
       </a>

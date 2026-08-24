@@ -152,29 +152,6 @@ export default function DigitalMarketingPage() {
       <JsonLd data={faqGraph} />
       <PageEffects />
 
-      <noscript>
-        <div
-          style={{
-            maxWidth: 880,
-            margin: "0 auto",
-            padding: "80px 32px",
-            fontFamily: "system-ui,sans-serif",
-            color: "#F4F1EC",
-            background: "#0B0A0A",
-            lineHeight: 1.6,
-          }}
-        >
-          <h2 style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.03em" }}>
-            Digital Marketing Agency — Nrdyn
-          </h2>
-          <p>
-            Website design, SEO, PPC, social media, content, email marketing,
-            branding, conversion optimization, analytics, and lead generation. Email
-            info@nrdyn.com.
-          </p>
-        </div>
-      </noscript>
-
       <a href="#main" className="skip-link">
         Skip to content
       </a>
