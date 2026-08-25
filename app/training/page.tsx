@@ -3,7 +3,8 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
-import { CourseGrid, type Course } from "@/components/training/course-grid";
+import { CourseGrid } from "@/components/training/course-grid";
+import { COURSES } from "@/lib/courses";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For } from "@/lib/theme";
 import { ProximityTable, ProximityRow } from "@/components/ui/proximity-table";
@@ -23,10 +24,14 @@ import {
 
 const ACCENT = "#9AA86A";
 
+/* Retargeted at the category. This used to read "Nrdyn — RHCSA, CCNA, AWS &
+   NVIDIA AI Certification Training", which put the hub in direct competition
+   with the seven pages it links to for the exact queries those pages are the
+   better answer to. The hub's job is now the choice between them. */
 const SEO = {
-  title: "Nrdyn — RHCSA, CCNA, AWS & NVIDIA AI Certification Training",
+  title: "IT Certification Training in AI, Cloud, Linux & Networking — Nrdyn",
   description:
-    "Hands-on certification training from Nrdyn: RHCSA, RHCE, Ansible, CCNA, NVIDIA NCP-AAI, AWS Solutions Architect, and GCP. Taught by working engineers.",
+    "Seven hands-on IT certification tracks from Nrdyn, taught by working engineers. Compare prep time and pick the right one for where you are.",
   path: "/training",
 };
 
@@ -35,7 +40,7 @@ export const metadata = buildMetadata({
   keywords:
     "RHCSA certification training, RHCE training course, Red Hat Ansible training, CCNA certification training, NVIDIA-Certified Professional: Agentic AI (NCP-AAI) certification, AWS Solutions Architect Associate course, GCP certification training, AI and DevOps training",
   ogDescription:
-    "Hands-on certification training for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI (NCP-AAI), AWS Solutions Architect, and GCP.",
+    "Seven hands-on certification tracks across AI, cloud, Linux, and networking — compare them and pick the right one.",
   twitterDescription: "Hands-on certification training taught by working engineers.",
   ogImage: "/og-training.png",
   ogImageAlt: "Nrdyn Training & Certifications",
@@ -48,185 +53,64 @@ export const metadata = buildMetadata({
    carousel, which needs only name plus the description/provider/url already
    here. The day real prices exist, adding offers here lights up all seven at
    once. */
-const COURSE_NODES = [
-  {
-    name: "RHCSA Certification Training (EX200)",
-    description:
-      "Hands-on Red Hat Certified System Administrator training covering Linux administration, storage, users, services, and SELinux, with exam-style labs.",
-    slug: "rhcsa",
-    workload: "PT40H",
-  },
-  {
-    name: "RHCE Training Course (EX294)",
-    description:
-      "Red Hat Certified Engineer training focused on automation with Ansible, advanced system administration, and the EX294 performance exam.",
-    slug: "rhce",
-    workload: "PT40H",
-  },
-  {
-    name: "Red Hat Ansible Automation Training",
-    description:
-      "Practical Ansible training: playbooks, roles, inventories, and automation patterns for real infrastructure at scale.",
-    slug: "ansible",
-    workload: "PT24H",
-  },
-  {
-    name: "CCNA Certification Training (200-301)",
-    description:
-      "Cisco Certified Network Associate training covering networking fundamentals, IP connectivity, security, and automation for the 200-301 exam.",
-    slug: "ccna",
-    workload: "PT60H",
-  },
-  {
-    name: "NVIDIA-Certified Professional: Agentic AI (NCP-AAI) Training",
-    description:
-      "Training for the NVIDIA-Certified Professional: Agentic AI (NCP-AAI) certification: building, deploying, and operating agentic AI systems on NVIDIA's stack.",
-    slug: "nvidia-agentic-ai",
-    workload: "PT32H",
-  },
-  {
-    name: "AWS Solutions Architect Associate Course (SAA-C03)",
-    description:
-      "AWS Certified Solutions Architect Associate training covering core AWS services, well-architected design, security, and cost optimization.",
-    slug: "aws-saa",
-    workload: "PT40H",
-  },
-  {
-    name: "GCP Certification Training",
-    description:
-      "Google Cloud certification training spanning Associate Cloud Engineer and Professional Cloud Architect tracks with hands-on labs.",
-    slug: "gcp",
-    workload: "PT40H",
-  },
-].map((c) => ({
+const COURSE_NODES = COURSES.map((c) => ({
   "@type": "Course",
-  name: c.name,
-  description: c.description,
-  url: `${SITE}/training#${c.slug}`,
+  name: c.detail?.schema.name ?? c.title,
+  description: c.detail?.schema.description ?? c.summary,
+  /* A course with its own page is named by that URL. Without one it falls back
+     to the anchor, which is what all seven used to do — and which asked Google
+     to treat seven fragments of a single URL as seven distinct courses. */
+  url: c.detail ? `${SITE}/training/${c.id}` : `${SITE}/training#${c.id}`,
   provider: { "@id": ORG_ID },
-  hasCourseInstance: {
-    "@type": "CourseInstance",
-    courseMode: ["online", "onsite"],
-    courseWorkload: c.workload,
-  },
+  ...(c.detail
+    ? {
+        hasCourseInstance: {
+          "@type": "CourseInstance",
+          courseMode: ["online", "onsite"],
+          courseWorkload: c.detail.schema.workload,
+        },
+      }
+    : {}),
+}));
+
+/* `detail` is dropped here deliberately — see the note in course-grid.tsx.
+   Client-component props are serialised into this page's HTML, so handing over
+   the full Course objects would republish every child page's copy on the hub. */
+const COURSE_CARDS = COURSES.map(({ detail, ...c }) => ({
+  ...c,
+  href: detail ? `/training/${c.id}` : undefined,
 }));
 
 const SERVICE_DESCRIPTION =
   "Nrdyn's academy delivers hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud, taught by working engineers.";
 
 
-const COURSES: Course[] = [
-  {
-    id: "nvidia-agentic-ai",
-    category: "ai",
-    badge: "Most in-demand",
-    title: "NVIDIA-Certified Professional: Agentic AI (NCP-AAI)",
-    summary:
-      "Train for the NVIDIA-Certified Professional: Agentic AI (NCP-AAI) certification: building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who run agents in production.",
-    meta: [
-      { label: "Level", value: "Intermediate–Advanced" },
-      { label: "Format", value: "Live + self-paced" },
-      { label: "Workload", value: "~32 hrs" },
-      { label: "Labs", value: "Hands-on" },
-    ],
-    featured: true,
-  },
-  {
-    id: "rhcsa",
-    category: "redhat",
-    badge: "Red Hat",
-    title: "RHCSA Certification Training (EX200)",
-    summary:
-      "The best RHCSA prep is hands-on. Our EX200 course drills Linux administration, storage, users, services, and SELinux with exam-style labs.",
-    meta: [
-      { label: "Level", value: "Beginner–Intermediate" },
-      { label: "Workload", value: "~40 hrs" },
-      { label: "Exam", value: "EX200" },
-    ],
-  },
-  {
-    id: "rhce",
-    category: "redhat",
-    badge: "Red Hat",
-    title: "RHCE Training Course (EX294)",
-    summary:
-      "Become a Red Hat Certified Engineer with automation at the core: Ansible, advanced administration, and the EX294 performance exam.",
-    meta: [
-      { label: "Level", value: "Intermediate" },
-      { label: "Workload", value: "~40 hrs" },
-      { label: "Exam", value: "EX294" },
-    ],
-  },
-  {
-    id: "ansible",
-    category: "redhat",
-    badge: "Automation",
-    title: "Red Hat Ansible Automation Training",
-    summary:
-      "Practical Ansible from playbooks to roles and inventories, with automation patterns for real infrastructure at scale.",
-    meta: [
-      { label: "Level", value: "Beginner–Intermediate" },
-      { label: "Workload", value: "~24 hrs" },
-      { label: "Labs", value: "Hands-on" },
-    ],
-  },
-  {
-    id: "ccna",
-    category: "network",
-    badge: "Cisco",
-    title: "CCNA Certification Training (200-301)",
-    summary:
-      "Cisco CCNA covering networking fundamentals, IP connectivity, security, and automation. Most learners certify in 8–12 weeks.",
-    meta: [
-      { label: "Level", value: "Beginner–Intermediate" },
-      { label: "Workload", value: "~60 hrs" },
-      { label: "Exam", value: "200-301" },
-    ],
-  },
-  {
-    id: "aws-saa",
-    category: "cloud",
-    badge: "AWS",
-    title: "AWS Solutions Architect Associate (SAA-C03)",
-    summary:
-      "One of the most in-demand cloud certs. Core AWS services, well-architected design, security, and cost optimization with hands-on labs.",
-    meta: [
-      { label: "Level", value: "Intermediate" },
-      { label: "Workload", value: "~40 hrs" },
-      { label: "Exam", value: "SAA-C03" },
-    ],
-  },
-  {
-    id: "gcp",
-    category: "cloud",
-    badge: "Google Cloud",
-    title: "GCP Certification Training",
-    summary:
-      "Google Cloud prep spanning Associate Cloud Engineer and Professional Cloud Architect tracks, with hands-on labs on real GCP projects.",
-    meta: [
-      { label: "Level", value: "Beginner–Advanced" },
-      { label: "Workload", value: "~40 hrs" },
-      { label: "Tracks", value: "ACE + PCA" },
-    ],
-  },
-];
-
+/* Every question here used to be cert-specific — "What is the best RHCSA
+   training course?", "How long does it take to get CCNA certified?" — which
+   put the child pages' own target queries on the hub, competing with them.
+   Each of those moved onto the page it belongs to (lib/courses.ts, where the
+   visible copy and the JSON-LD both read from one array). What is left is what
+   only the hub can answer: the choice between the seven. */
 const FAQS = [
   {
-    q: "What is the best RHCSA training course?",
-    a: "The best RHCSA training is hands-on and exam-aligned. Nrdyn's RHCSA course (EX200) is taught by working Linux engineers using exam-style labs covering administration, storage, users, services, and SELinux, so you practice the exact tasks the performance exam tests.",
+    q: "Which IT certification should I start with?",
+    a: "It depends on where you already are. If you administer Linux, start with RHCSA. If you are new to infrastructure altogether, CCNA gives you the networking foundation everything else assumes. If you work with cloud already, go straight to AWS Solutions Architect Associate or the Google Cloud track. If you build with models and want the operational half, the NVIDIA Agentic AI track is the one. Tell us your starting point and we will say honestly which fits.",
   },
   {
-    q: "How long does it take to get CCNA certified?",
-    a: "Most candidates take 8 to 12 weeks to prepare for the CCNA 200-301 exam with consistent study. Nrdyn's CCNA course delivers roughly 60 hours of instruction plus labs, and learners with networking experience often move faster.",
+    q: "How long does certification training take?",
+    a: "The seven tracks run from roughly 24 hours of instruction and labs for Ansible up to about 60 for CCNA, and typical preparation runs four to twelve weeks alongside a job. The comparison table above gives the prep time and intended audience for each certification side by side.",
   },
   {
-    q: "Where can I get NVIDIA Agentic AI certification training?",
-    a: "Nrdyn offers NVIDIA-Certified Professional: Agentic AI (NCP-AAI) training: a hands-on program on building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who deploy agents in production.",
+    q: "Are the courses online or in person?",
+    a: "Both. Every track is delivered live online or onsite, with self-paced lab time between sessions. Onsite and private-cohort delivery can be run against your own environment, which is usually where the labs earn the most.",
   },
   {
-    q: "Is the AWS Solutions Architect course worth it?",
-    a: "Yes. The AWS Solutions Architect Associate is one of the most in-demand cloud certifications, and it maps directly to real architecture work. Nrdyn's SAA-C03 course pairs exam prep with hands-on AWS labs so the credential reflects skills you can apply immediately.",
+    q: "Can you train a whole team at once?",
+    a: "Yes. Private cohorts are the common case — a team takes one track together, or splits across two so the networking and cloud sides progress in parallel. Tell us the team size and the goal and we will recommend a track, or a combination, and hold the seats.",
+  },
+  {
+    q: "Do I need to buy hardware or a cloud account to follow the labs?",
+    a: "No. Every track runs its labs on provisioned environments — virtual network topologies for CCNA, live systems for the Red Hat tracks, cloud projects for AWS and GCP, and GPU environments for the NVIDIA track. Working in your own environment is an option, not a requirement.",
   },
 ];
 
@@ -341,7 +225,7 @@ export default function TrainingPage() {
           <h2 id="courses-heading" className="sr-only">
             Certification courses
           </h2>
-          <CourseGrid courses={COURSES} />
+          <CourseGrid courses={COURSE_CARDS} />
         </section>
 
         <section className="compare">

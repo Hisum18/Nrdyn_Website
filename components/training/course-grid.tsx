@@ -1,19 +1,29 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { CardGlow } from "@/components/ui/card-glow";
+import type { Course } from "@/lib/courses";
 
-export interface Course {
-  id: string;
-  category: "redhat" | "cloud" | "network" | "ai";
-  badge: string;
-  title: string;
-  summary: string;
-  meta: { label: string; value: string }[];
-  featured?: boolean;
+/* The Course interface used to be declared here, in a client component, which
+   meant the hub page, the child pages and every schema node had no way to
+   share the data without dragging this file's React along with it. It lives in
+   lib/courses.ts now; this component only renders it.
+ *
+ * It renders this narrower shape rather than Course itself, and that matters
+ * more than it looks. Props to a client component are serialised into the RSC
+ * flight payload inside the page's own HTML — so passing Course straight
+ * through embedded all seven `detail` blocks, every objective and every child
+ * FAQ, into the hub. That is 50KB of the children's own copy sitting on the
+ * page they were split away from, which is precisely the cannibalisation the
+ * split exists to undo. The hub flattens `detail` to an href before handing
+ * the array over. */
+export interface CourseCard extends Omit<Course, "detail"> {
+  /** Set only where a written detail page exists. */
+  href?: string;
 }
 
-const FILTERS: { label: string; value: "all" | Course["category"] }[] = [
+const FILTERS: { label: string; value: "all" | CourseCard["category"] }[] = [
   { label: "All", value: "all" },
   { label: "Red Hat", value: "redhat" },
   { label: "Cloud", value: "cloud" },
@@ -21,8 +31,8 @@ const FILTERS: { label: string; value: "all" | Course["category"] }[] = [
   { label: "AI", value: "ai" },
 ];
 
-export function CourseGrid({ courses }: { courses: Course[] }) {
-  const [filter, setFilter] = useState<"all" | Course["category"]>("all");
+export function CourseGrid({ courses }: { courses: CourseCard[] }) {
+  const [filter, setFilter] = useState<"all" | CourseCard["category"]>("all");
   const shown = filter === "all" ? courses : courses.filter((c) => c.category === filter);
 
   return (
@@ -64,7 +74,11 @@ export function CourseGrid({ courses }: { courses: Course[] }) {
           >
             <CardGlow />
             <span className="course-badge">{c.badge}</span>
-            <h3>{c.title}</h3>
+            {/* The heading becomes the link to the course's own page once that
+                page exists. Where it doesn't, the card stays exactly as it was
+                — anchor-only, with the contact CTA — so a half-written cluster
+                is never something a visitor can walk into. */}
+            <h3>{c.href ? <Link href={c.href}>{c.title}</Link> : c.title}</h3>
             <p className="course-summary">{c.summary}</p>
             <div className="course-meta">
               {c.meta.map((m) => (
@@ -73,10 +87,22 @@ export function CourseGrid({ courses }: { courses: Course[] }) {
                 </span>
               ))}
             </div>
-            <a className="course-cta" href="/contact">
-              Ask about this track<span className="sr-only">: {c.title}</span>{" "}
-              <span className="arrow" aria-hidden="true">→</span>
-            </a>
+            {c.href ? (
+              <div className="course-ctas">
+                <Link className="course-cta" href={c.href}>
+                  View the course<span className="sr-only">: {c.title}</span>{" "}
+                  <span className="arrow" aria-hidden="true">→</span>
+                </Link>
+                <Link className="course-cta course-cta--muted" href="/contact">
+                  Ask a question<span className="sr-only"> about {c.title}</span>
+                </Link>
+              </div>
+            ) : (
+              <a className="course-cta" href="/contact">
+                Ask about this track<span className="sr-only">: {c.title}</span>{" "}
+                <span className="arrow" aria-hidden="true">→</span>
+              </a>
+            )}
           </article>
         ))}
       </div>

@@ -176,6 +176,9 @@
   letter-spacing: -0.005em;
 }
 .svc-body { color: var(--fg-muted); font-size: 14px; line-height: 1.6; }
+/* The exam row is the only .svc-body with two paragraphs, and without this
+   the length line and the booking note ran together as one block. */
+.svc-body p + p { margin-top: 10px; }
 .svc-body ul { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .svc-body ul li { position: relative; padding-left: 18px; }
 .svc-body ul li::before { content: "◆"; position: absolute; left: 0; top: 3px; font-size: 8px; color: var(--accent); }
@@ -1165,6 +1168,61 @@ a.stack-layer:hover {
 }
 .course-cta .arrow { transition: transform 200ms ease; }
 .course-card:hover .course-cta .arrow { transform: translateX(4px); }
+
+/* ─── Certification detail pages ─── */
+
+/* Two calls to action once a course has its own page: the page itself, and the
+   contact form for anyone who already knows they want it. Wraps rather than
+   crowding on a narrow card. */
+.course-ctas {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 22px;
+}
+.course-ctas .course-cta { margin-top: 0; }
+.course-cta--muted { color: var(--fg-muted); font-weight: 400; }
+.course-cta--muted:hover { color: var(--fg); }
+
+/* The card title becomes a link where a detail page exists. It should look
+   exactly as it did before — the whole card is already a hover target, and an
+   underlined heading inside one reads as a second, competing affordance. */
+.course-card h3 a,
+.svc-index-body h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.course-card h3 a:hover,
+.svc-index-body h3 a:hover { color: var(--accent); }
+
+/* The sibling list on a detail page reuses .svc-index, minus the ordinal —
+   these six are alternatives, not steps, so numbering them would assert an
+   order that isn't there. Two columns instead of three. */
+.svc-index--pairs .svc-index-row { grid-template-columns: 6.5rem 1fr; }
+
+/* The at-a-glance strip under a detail-page hero. Same typographic treatment
+   as .course-meta on the hub card it mirrors, because it is showing the same
+   values from the same array. */
+.cert-facts {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.cert-facts b { color: var(--fg); font-weight: 500; }
+
+/* Objective rows carry a heading and a paragraph and nothing else, so the
+   1.1fr/1fr split .svc-row uses for head-plus-bulleted-body leaves the title
+   column looking empty. Give the prose the larger share. */
+.svc-row--brief { grid-template-columns: 1fr 1.5fr; }
 
 /* ─── Hero aurora ─── */
 /* The reference component's animated background, for real — a fixed pair of
