@@ -14,6 +14,7 @@ Run it on every deploy, or wire it into a pre-commit hook.
 """
 import html
 import re
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -157,7 +158,44 @@ def build_sitemap():
     return len(PAGES)
 
 
+def build_dates():
+    """Write lib/page-dates.json so pages can stamp a real dateModified.
+
+    The five content pages used to hardcode dateModified, and it drifted 12-15
+    days behind the source. last_modified() already derives the true date for
+    the sitemap, but this script runs after `next build` and so cannot feed the
+    pages it would be correcting. Running this mode as a prebuild step closes
+    that gap with the same git call rather than a second implementation.
+
+    Deliberately not execSync'd from a server component: Netlify shallow-clones
+    by default, and a file untouched within the clone depth would silently
+    report today. Generating once, here, makes that failure visible in one
+    place — and the committed JSON keeps `next dev` working in a git-less
+    checkout.
+    """
+    dates = {route_path(url): last_modified(src) for _, src, url, _ in PAGES}
+    for path in sorted(COURSE_SOURCES):
+        dates[path] = last_modified(COURSE_SOURCES[path])
+    target = ROOT / "lib" / "page-dates.json"
+    target.write_text(json.dumps(dates, indent=2, sort_keys=True) + "\n")
+    return len(dates)
+
+
+def route_path(url):
+    """https://nrdyn.com/training -> /training ; https://nrdyn.com/ -> /"""
+    tail = url.replace("https://nrdyn.com", "", 1)
+    return tail or "/"
+
+
+# Course detail pages are generated from lib/courses.ts, so they share its date.
+COURSE_SOURCES = {}
+
+
 if __name__ == "__main__":
+    if "--dates" in sys.argv:
+        n = build_dates()
+        print(f"page-dates.json {n} routes")
+        sys.exit(0)
     if not OUT.is_dir():
         sys.exit("out/ not found — run `npm run build` first.")
     size = build_llms_full()
