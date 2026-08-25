@@ -828,6 +828,14 @@ a.stack-layer:hover {
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .footer-col a { color: var(--fg-muted); text-decoration: none; font-size: 14px; transition: color 160ms ease; }
 .footer-col a:hover { color: var(--fg); }
+/* <address> is italic by default in every browser and would read as an aside
+   next to the links it sits with. Matched to .footer-col a's resting state so
+   the column stays one list. */
+.footer-place address {
+  color: var(--fg-muted);
+  font-size: 14px;
+  font-style: normal;
+}
 .footer-base {
   max-width: var(--max);
   margin: 56px auto 0;

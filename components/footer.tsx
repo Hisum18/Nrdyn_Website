@@ -86,6 +86,27 @@ export function Footer({
             <li>
               <a href="mailto:info@nrdyn.com">info@nrdyn.com</a>
             </li>
+            <li>
+              {/* rel="me" is what makes this a verifiable identity claim rather
+                  than an outbound link, and it is the same edge the
+                  Organization's sameAs asserts in JSON-LD. Two independent
+                  profiles is the difference between a search engine guessing at
+                  which "Nrdyn" this is and knowing. */}
+              <a
+                href="https://www.instagram.com/nrdynofficial/"
+                rel="me noopener"
+                target="_blank"
+              >
+                Instagram
+              </a>
+            </li>
+            {/* The Organization schema claims Annandale, VA. A location asserted
+                only in markup the visitor never sees is a weak signal and reads
+                as one; this is the page agreeing with its own structured data.
+                City and region only — no street address, deliberately. */}
+            <li className="footer-place">
+              <address>Annandale, Virginia</address>
+            </li>
           </ul>
         </div>
       </div>
