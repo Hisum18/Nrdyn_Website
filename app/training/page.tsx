@@ -7,17 +7,33 @@ import { CourseGrid, type Course } from "@/components/training/course-grid";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For } from "@/lib/theme";
 import { ProximityTable, ProximityRow } from "@/components/ui/proximity-table";
-import { buildMetadata, JsonLd } from "@/lib/seo";
+import {
+  buildMetadata,
+  JsonLd,
+  graph,
+  organizationNode,
+  webSiteNode,
+  webPageNode,
+  breadcrumbNode,
+  itemListNode,
+  faqNode,
+  ORG_ID,
+  SITE,
+} from "@/lib/seo";
 
 const ACCENT = "#9AA86A";
 
-export const metadata = buildMetadata({
+const SEO = {
   title: "Nrdyn — RHCSA, CCNA, AWS & NVIDIA AI Certification Training",
   description:
-    "Hands-on certification training from Nrdyn's academy: RHCSA, RHCE, Ansible, CCNA, NVIDIA NCP-AAI, AWS Solutions Architect, and GCP. Taught by working engineers.",
+    "Hands-on certification training from Nrdyn: RHCSA, RHCE, Ansible, CCNA, NVIDIA NCP-AAI, AWS Solutions Architect, and GCP. Taught by working engineers.",
+  path: "/training",
+};
+
+export const metadata = buildMetadata({
+  ...SEO,
   keywords:
     "RHCSA certification training, RHCE training course, Red Hat Ansible training, CCNA certification training, NVIDIA-Certified Professional: Agentic AI (NCP-AAI) certification, AWS Solutions Architect Associate course, GCP certification training, AI and DevOps training",
-  path: "/training",
   ogDescription:
     "Hands-on certification training for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI (NCP-AAI), AWS Solutions Architect, and GCP.",
   twitterDescription: "Hands-on certification training taught by working engineers.",
@@ -25,161 +41,79 @@ export const metadata = buildMetadata({
   ogImageAlt: "Nrdyn Training & Certifications",
 });
 
-const orgGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Organization", "@id": "https://nrdyn.com/#organization", name: "Nrdyn", url: "https://nrdyn.com/" },
-    {
-      "@type": "WebPage",
-      "@id": "https://nrdyn.com/training#webpage",
-      url: "https://nrdyn.com/training",
-      name: "Nrdyn — RHCSA, CCNA, AWS & NVIDIA AI Certification Training",
-      description:
-        "Nrdyn's academy delivers hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud, taught by working engineers.",
-      isPartOf: { "@id": "https://nrdyn.com/#website" },
-      about: { "@id": "https://nrdyn.com/training#service" },
-      publisher: { "@id": "https://nrdyn.com/#organization" },
-      dateModified: "2026-08-05",
-      inLanguage: "en-US",
-    },
-    {
-      "@type": "Service",
-      "@id": "https://nrdyn.com/training#service",
-      name: "Training & Certifications",
-      serviceType: "IT certification training",
-      url: "https://nrdyn.com/training",
-      description:
-        "Nrdyn's academy delivers hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud, taught by working engineers.",
-      provider: { "@id": "https://nrdyn.com/#organization" },
-      areaServed: { "@type": "Place", name: "Worldwide" },
-    },
-  ],
-};
+/* Course nodes carry no `offers`. Google's Course Info enhancement requires
+   price and priceCurrency; there is no public pricing, and a priceless Offer
+   earns a "Missing field price" error rather than the enhancement — worse than
+   its absence. Without offers these stay fully eligible for the Course
+   carousel, which needs only name plus the description/provider/url already
+   here. The day real prices exist, adding offers here lights up all seven at
+   once. */
+const COURSE_NODES = [
+  {
+    name: "RHCSA Certification Training (EX200)",
+    description:
+      "Hands-on Red Hat Certified System Administrator training covering Linux administration, storage, users, services, and SELinux, with exam-style labs.",
+    slug: "rhcsa",
+    workload: "PT40H",
+  },
+  {
+    name: "RHCE Training Course (EX294)",
+    description:
+      "Red Hat Certified Engineer training focused on automation with Ansible, advanced system administration, and the EX294 performance exam.",
+    slug: "rhce",
+    workload: "PT40H",
+  },
+  {
+    name: "Red Hat Ansible Automation Training",
+    description:
+      "Practical Ansible training: playbooks, roles, inventories, and automation patterns for real infrastructure at scale.",
+    slug: "ansible",
+    workload: "PT24H",
+  },
+  {
+    name: "CCNA Certification Training (200-301)",
+    description:
+      "Cisco Certified Network Associate training covering networking fundamentals, IP connectivity, security, and automation for the 200-301 exam.",
+    slug: "ccna",
+    workload: "PT60H",
+  },
+  {
+    name: "NVIDIA-Certified Professional: Agentic AI (NCP-AAI) Training",
+    description:
+      "Training for the NVIDIA-Certified Professional: Agentic AI (NCP-AAI) certification: building, deploying, and operating agentic AI systems on NVIDIA's stack.",
+    slug: "nvidia-agentic-ai",
+    workload: "PT32H",
+  },
+  {
+    name: "AWS Solutions Architect Associate Course (SAA-C03)",
+    description:
+      "AWS Certified Solutions Architect Associate training covering core AWS services, well-architected design, security, and cost optimization.",
+    slug: "aws-saa",
+    workload: "PT40H",
+  },
+  {
+    name: "GCP Certification Training",
+    description:
+      "Google Cloud certification training spanning Associate Cloud Engineer and Professional Cloud Architect tracks with hands-on labs.",
+    slug: "gcp",
+    workload: "PT40H",
+  },
+].map((c) => ({
+  "@type": "Course",
+  name: c.name,
+  description: c.description,
+  url: `${SITE}/training#${c.slug}`,
+  provider: { "@id": ORG_ID },
+  hasCourseInstance: {
+    "@type": "CourseInstance",
+    courseMode: ["online", "onsite"],
+    courseWorkload: c.workload,
+  },
+}));
 
-const coursesGraph = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  itemListElement: [
-    {
-      "@type": "Course",
-      position: 1,
-      name: "RHCSA Certification Training (EX200)",
-      description:
-        "Hands-on Red Hat Certified System Administrator training covering Linux administration, storage, users, services, and SELinux, with exam-style labs.",
-      url: "https://nrdyn.com/training#rhcsa",
-      offers: { "@type": "Offer", category: "Paid" },
-      provider: { "@id": "https://nrdyn.com/#organization" },
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: ["online", "onsite"], courseWorkload: "PT40H" },
-    },
-    {
-      "@type": "Course",
-      position: 2,
-      name: "RHCE Training Course (EX294)",
-      description:
-        "Red Hat Certified Engineer training focused on automation with Ansible, advanced system administration, and the EX294 performance exam.",
-      url: "https://nrdyn.com/training#rhce",
-      offers: { "@type": "Offer", category: "Paid" },
-      provider: { "@id": "https://nrdyn.com/#organization" },
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: ["online", "onsite"], courseWorkload: "PT40H" },
-    },
-    {
-      "@type": "Course",
-      position: 3,
-      name: "Red Hat Ansible Automation Training",
-      description:
-        "Practical Ansible training: playbooks, roles, inventories, and automation patterns for real infrastructure at scale.",
-      url: "https://nrdyn.com/training#ansible",
-      offers: { "@type": "Offer", category: "Paid" },
-      provider: { "@id": "https://nrdyn.com/#organization" },
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: ["online", "onsite"], courseWorkload: "PT24H" },
-    },
-    {
-      "@type": "Course",
-      position: 4,
-      name: "CCNA Certification Training (200-301)",
-      description:
-        "Cisco Certified Network Associate training covering networking fundamentals, IP connectivity, security, and automation for the 200-301 exam.",
-      url: "https://nrdyn.com/training#ccna",
-      offers: { "@type": "Offer", category: "Paid" },
-      provider: { "@id": "https://nrdyn.com/#organization" },
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: ["online", "onsite"], courseWorkload: "PT60H" },
-    },
-    {
-      "@type": "Course",
-      position: 5,
-      name: "NVIDIA-Certified Professional: Agentic AI (NCP-AAI) Training",
-      description:
-        "Training for the NVIDIA-Certified Professional: Agentic AI (NCP-AAI) certification: building, deploying, and operating agentic AI systems on NVIDIA's stack.",
-      url: "https://nrdyn.com/training#nvidia-agentic-ai",
-      offers: { "@type": "Offer", category: "Paid" },
-      provider: { "@id": "https://nrdyn.com/#organization" },
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: ["online", "onsite"], courseWorkload: "PT32H" },
-    },
-    {
-      "@type": "Course",
-      position: 6,
-      name: "AWS Solutions Architect Associate Course (SAA-C03)",
-      description:
-        "AWS Certified Solutions Architect Associate training covering core AWS services, well-architected design, security, and cost optimization.",
-      url: "https://nrdyn.com/training#aws-saa",
-      offers: { "@type": "Offer", category: "Paid" },
-      provider: { "@id": "https://nrdyn.com/#organization" },
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: ["online", "onsite"], courseWorkload: "PT40H" },
-    },
-    {
-      "@type": "Course",
-      position: 7,
-      name: "GCP Certification Training",
-      description:
-        "Google Cloud certification training spanning Associate Cloud Engineer and Professional Cloud Architect tracks with hands-on labs.",
-      url: "https://nrdyn.com/training#gcp",
-      offers: { "@type": "Offer", category: "Paid" },
-      provider: { "@id": "https://nrdyn.com/#organization" },
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: ["online", "onsite"], courseWorkload: "PT40H" },
-    },
-  ],
-};
+const SERVICE_DESCRIPTION =
+  "Nrdyn's academy delivers hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud, taught by working engineers.";
 
-const faqGraph = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://nrdyn.com/training#faq",
-  isPartOf: { "@id": "https://nrdyn.com/training#webpage" },
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is the best RHCSA training course?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The best RHCSA training is hands-on and exam-aligned. Nrdyn's RHCSA course (EX200) is taught by working Linux engineers using exam-style labs covering administration, storage, users, services, and SELinux, so you practice the exact tasks the performance exam tests.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does it take to get CCNA certified?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Most candidates take 8 to 12 weeks to prepare for the CCNA 200-301 exam with consistent study. Nrdyn's CCNA course delivers roughly 60 hours of instruction plus labs, and learners with networking experience often move faster.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where can I get NVIDIA Agentic AI certification training?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Nrdyn offers NVIDIA-Certified Professional: Agentic AI (NCP-AAI) training: a hands-on program on building, deploying, and operating agentic AI systems on NVIDIA's stack, taught by engineers who deploy agents in production.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is the AWS Solutions Architect course worth it?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. The AWS Solutions Architect Associate is one of the most in-demand cloud certifications, and it maps directly to real architecture work. Nrdyn's SAA-C03 course pairs exam prep with hands-on AWS labs so the credential reflects skills you can apply immediately.",
-      },
-    },
-  ],
-};
 
 const COURSES: Course[] = [
   {
@@ -296,6 +230,34 @@ const FAQS = [
   },
 ];
 
+const jsonLd = graph(
+  organizationNode(),
+  webSiteNode(),
+  webPageNode({
+    ...SEO,
+    name: SEO.title,
+    description: SERVICE_DESCRIPTION,
+    aboutId: `${SITE}/training#service`,
+    hasBreadcrumb: true,
+  }),
+  breadcrumbNode(SEO.path, [{ name: "Training & Certifications", path: "/training" }]),
+  {
+    "@type": "Service",
+    "@id": `${SITE}/training#service`,
+    name: "Training & Certifications",
+    serviceType: "IT certification training",
+    url: `${SITE}/training`,
+    description: SERVICE_DESCRIPTION,
+    provider: { "@id": ORG_ID },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Washington, D.C. metropolitan area" },
+      { "@type": "Country", name: "United States" },
+    ],
+  },
+  itemListNode(SEO.path, "Certification courses", COURSE_NODES),
+  faqNode(SEO.path, FAQS),
+);
+
 /* Grouped the way 21st.dev's comparison-3 groups its rows, and named with the
    same four labels as the filter pills above the course grid — the table is
    the second view of that list, so a reader who has just filtered by "Red Hat"
@@ -340,9 +302,7 @@ const CERT_ROW_INDEX = new Map(
 export default function TrainingPage() {
   return (
     <div style={accentVars(ACCENT)}>
-      <JsonLd data={orgGraph} />
-      <JsonLd data={coursesGraph} />
-      <JsonLd data={faqGraph} />
+      <JsonLd data={jsonLd} />
       <PageEffects />
 
       <a href="#main" className="skip-link">

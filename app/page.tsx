@@ -7,140 +7,68 @@ import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
 import { accentVars, accent2For } from "@/lib/theme";
 import { CardGlow } from "@/components/ui/card-glow";
-import { buildMetadata, JsonLd } from "@/lib/seo";
+import {
+  buildMetadata,
+  JsonLd,
+  graph,
+  organizationNode,
+  webSiteNode,
+  webPageNode,
+  faqNode,
+  SITE,
+} from "@/lib/seo";
 
 const ACCENT = "#C98A5E";
 
-export const metadata = buildMetadata({
+const SEO = {
   title: "Nrdyn — Custom AI, Training, Marketing & Aldyn Software",
   description:
-    "Nrdyn is one company with four divisions: custom AI solutions, AI/DevOps/cloud training and certifications, a digital marketing agency, and the Aldyn IRS-audit software.",
+    "One company, four divisions: custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and Aldyn IRS-audit software.",
+  path: "/",
+};
+
+/* The single source for this page's FAQ — the <details> list below and the
+   FAQPage markup both render from it. They used to be written out separately
+   and had drifted: three questions in the markup against four on screen, with
+   "Who is Aldyn for?" missing entirely and two answers whose wording no longer
+   matched. Every other page already mapped one array, and none of them drifted. */
+const FAQS = [
+  {
+    q: "What does Nrdyn do?",
+    a: "Nrdyn is one company with four divisions: custom AI solutions and engineering, AI/DevOps/cloud training and certifications, a digital marketing agency, and the Aldyn software product for IRS tax audits. It serves businesses that want AI, infrastructure, marketing, and software from a single accountable partner.",
+  },
+  {
+    q: "What AI services does Nrdyn offer?",
+    a: "Nrdyn builds custom AI agents and agentic AI systems, AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting. Agents run on infrastructure Nrdyn secures and monitors end to end.",
+  },
+  {
+    q: "Does Nrdyn offer training and digital marketing?",
+    a: "Yes. Nrdyn's academy delivers hands-on training and certification prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI, AWS Solutions Architect, and GCP. Its digital marketing division offers website design, SEO, PPC, social media, content, email, branding, and lead generation.",
+  },
+  {
+    q: "Who is Aldyn for?",
+    a: "Aldyn is Nrdyn's software product for business owners facing IRS audits, and for the tax attorneys and firms who represent them. It manages audit cases, cross-checks attorney work, runs connected AI email, and auto-creates deadlines from incoming messages.",
+  },
+];
+
+const jsonLd = graph(
+  organizationNode(),
+  webSiteNode(),
+  webPageNode({
+    ...SEO,
+    name: SEO.title,
+    primaryImageId: `${SITE}/#logo`,
+  }),
+  faqNode(SEO.path, FAQS),
+);
+
+export const metadata = buildMetadata({
+  ...SEO,
   keywords:
     "Nrdyn, custom AI solutions for business, enterprise AI consulting company, AI infrastructure company, agentic AI development company, AI training, digital marketing agency, Aldyn",
-  path: "/",
   ogDescription:
     "One company, four divisions: custom AI solutions, training & certifications, digital marketing, and the Aldyn IRS-audit software product.",
 });
-
-const organizationGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://nrdyn.com/#organization",
-      name: "Nrdyn",
-      alternateName: ["NRDYN"],
-      url: "https://nrdyn.com/",
-      logo: {
-        "@type": "ImageObject",
-        "@id": "https://nrdyn.com/#logo",
-        url: "https://nrdyn.com/logo.png",
-        width: 512,
-        height: 512,
-        caption: "Nrdyn",
-      },
-      image: { "@id": "https://nrdyn.com/#logo" },
-      description:
-        "Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product.",
-      foundingDate: "2024",
-      email: "info@nrdyn.com",
-      areaServed: { "@type": "Place", name: "Worldwide" },
-      sameAs: ["https://github.com/aldyn-nrdyn"],
-      contactPoint: {
-        "@type": "ContactPoint",
-        email: "info@nrdyn.com",
-        contactType: "sales",
-        availableLanguage: ["English"],
-      },
-      knowsAbout: [
-        "Custom AI Agents",
-        "Agentic AI Development",
-        "AI Infrastructure",
-        "System Engineering",
-        "Network Engineering",
-        "AI Observability",
-        "Cloud Consulting",
-        "DevOps Training",
-        "Red Hat Certification",
-        "Cisco CCNA",
-        "AWS Certification",
-        "Digital Marketing",
-        "SEO",
-        "IRS Audit Software",
-      ],
-      department: [
-        { "@id": "https://nrdyn.com/custom-ai-solutions#service" },
-        { "@id": "https://nrdyn.com/training#service" },
-        { "@id": "https://nrdyn.com/digital-marketing#service" },
-      ],
-      owns: { "@id": "https://nrdyn.com/aldyn#software" },
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://nrdyn.com/#website",
-      name: "Nrdyn",
-      alternateName: "NRDYN",
-      url: "https://nrdyn.com/",
-      publisher: { "@id": "https://nrdyn.com/#organization" },
-      inLanguage: "en-US",
-      potentialAction: {
-        "@type": "SearchAction",
-        target: {
-          "@type": "EntryPoint",
-          urlTemplate: "https://nrdyn.com/?q={search_term_string}",
-        },
-        "query-input": "required name=search_term_string",
-      },
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://nrdyn.com/#webpage",
-      url: "https://nrdyn.com/",
-      name: "Nrdyn — Custom AI, Training, Marketing & Aldyn Software",
-      description:
-        "Nrdyn is one company with four divisions: custom AI solutions, AI/DevOps/cloud training and certifications, a digital marketing agency, and the Aldyn IRS-audit software.",
-      isPartOf: { "@id": "https://nrdyn.com/#website" },
-      about: { "@id": "https://nrdyn.com/#organization" },
-      primaryImageOfPage: { "@id": "https://nrdyn.com/#logo" },
-      dateModified: "2026-08-05",
-      inLanguage: "en-US",
-    },
-  ],
-};
-
-const faqGraph = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://nrdyn.com/#faq",
-  isPartOf: { "@id": "https://nrdyn.com/#webpage" },
-  about: { "@id": "https://nrdyn.com/#organization" },
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What does Nrdyn do?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Nrdyn is one company with four divisions: custom AI solutions and engineering, AI/DevOps/cloud training and certifications, a digital marketing agency, and the Aldyn software product for IRS tax audits. It serves businesses that want AI, infrastructure, marketing, and software from a single accountable partner.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What AI services does Nrdyn offer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Nrdyn builds custom AI agents and agentic AI systems, AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting. Agents are deployed on infrastructure Nrdyn secures and monitors end-to-end.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Does Nrdyn offer training and digital marketing?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Nrdyn's academy delivers hands-on training and certification prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI (NCP-AAI), AWS Solutions Architect, and GCP. Its digital marketing division offers web design, SEO, PPC, social, content, email, branding, and lead generation.",
-      },
-    },
-  ],
-};
 
 const COMPARE_ROWS: VersusRow[] = [
   {
@@ -173,8 +101,7 @@ const COMPARE_ROWS: VersusRow[] = [
 export default function HomePage() {
   return (
     <div style={accentVars(ACCENT)}>
-      <JsonLd data={organizationGraph} />
-      <JsonLd data={faqGraph} />
+      <JsonLd data={jsonLd} />
       <PageEffects />
 
       <p className="sr-only">
@@ -496,62 +423,16 @@ export default function HomePage() {
           </div>
 
           <div className="faq-list reveal">
-            <details className="faq-item" open>
-              <summary>
-                What does Nrdyn do? <span className="faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  Nrdyn is one company with four divisions: custom AI solutions and
-                  engineering, AI/DevOps/cloud training and certifications, a digital
-                  marketing agency, and the Aldyn software product for IRS tax audits.
-                  It serves businesses that want AI, infrastructure, marketing, and
-                  software from a single accountable partner.
-                </p>
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>
-                What AI services does Nrdyn offer?{" "}
-                <span className="faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  Nrdyn builds custom AI agents and agentic AI systems, AI
-                  infrastructure, system and network engineering, observability and
-                  telemetry, and cloud consulting. Agents run on infrastructure Nrdyn
-                  secures and monitors end to end.
-                </p>
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>
-                Does Nrdyn offer training and digital marketing?{" "}
-                <span className="faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  Yes. Nrdyn&apos;s academy delivers hands-on training and
-                  certification prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI,
-                  AWS Solutions Architect, and GCP. Its digital marketing division
-                  offers website design, SEO, PPC, social media, content, email,
-                  branding, and lead generation.
-                </p>
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>
-                Who is Aldyn for? <span className="faq-plus" aria-hidden="true">+</span>
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  Aldyn is Nrdyn&apos;s software product for business owners facing IRS
-                  audits, and for the tax attorneys and firms who represent them. It
-                  manages audit cases, cross-checks attorney work, runs connected AI
-                  email, and auto-creates deadlines from incoming messages.
-                </p>
-              </div>
-            </details>
+            {FAQS.map((item, i) => (
+              <details key={item.q} className="faq-item" open={i === 0}>
+                <summary>
+                  {item.q} <span className="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div className="faq-answer">
+                  <p>{item.a}</p>
+                </div>
+              </details>
+            ))}
           </div>
         </section>
 

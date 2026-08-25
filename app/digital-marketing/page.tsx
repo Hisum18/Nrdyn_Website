@@ -5,17 +5,33 @@ import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For, coolThemeVars } from "@/lib/theme";
-import { buildMetadata, JsonLd } from "@/lib/seo";
+import {
+  buildMetadata,
+  JsonLd,
+  graph,
+  organizationNode,
+  webSiteNode,
+  webPageNode,
+  breadcrumbNode,
+  itemListNode,
+  faqNode,
+  ORG_ID,
+  SITE,
+} from "@/lib/seo";
 
 const ACCENT = "#7FA9D9";
 
-export const metadata = buildMetadata({
+const SEO = {
   title: "Nrdyn — Digital Marketing Agency: SEO, PPC & Web Design",
   description:
-    "Nrdyn's digital marketing agency offers website design, SEO, PPC and paid ads, social media, content, email marketing, branding, conversion optimization, analytics, and lead generation.",
+    "Nrdyn's digital marketing agency: website design, SEO, PPC, social, content, email, branding, CRO, and analytics — measured on pipeline.",
+  path: "/digital-marketing",
+};
+
+export const metadata = buildMetadata({
+  ...SEO,
   keywords:
     "digital marketing agency, website design services, social media marketing services, ad campaign management, PPC management, SEO services, content marketing services, email marketing services, branding services, lead generation services",
-  path: "/digital-marketing",
   ogDescription:
     "Full-service growth: website design, SEO, PPC, social, content, email, branding, CRO, analytics, and lead generation.",
   twitterDescription: "Full-service growth from a team that understands the product.",
@@ -23,94 +39,22 @@ export const metadata = buildMetadata({
   ogImageAlt: "Nrdyn Digital Marketing Agency",
 });
 
-const orgGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Organization", "@id": "https://nrdyn.com/#organization", name: "Nrdyn", url: "https://nrdyn.com/" },
-    {
-      "@type": "WebPage",
-      "@id": "https://nrdyn.com/digital-marketing#webpage",
-      url: "https://nrdyn.com/digital-marketing",
-      name: "Nrdyn — Digital Marketing Agency: SEO, PPC & Web Design",
-      description:
-        "Nrdyn's digital marketing division offers website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion optimization, analytics, and lead generation.",
-      isPartOf: { "@id": "https://nrdyn.com/#website" },
-      about: { "@id": "https://nrdyn.com/digital-marketing#service" },
-      publisher: { "@id": "https://nrdyn.com/#organization" },
-      dateModified: "2026-08-05",
-      inLanguage: "en-US",
-    },
-    {
-      "@type": "Service",
-      "@id": "https://nrdyn.com/digital-marketing#service",
-      name: "Digital Marketing Agency",
-      serviceType: "Digital marketing agency services",
-      url: "https://nrdyn.com/digital-marketing",
-      description:
-        "Nrdyn's digital marketing division offers website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion optimization, analytics, and lead generation.",
-      provider: { "@id": "https://nrdyn.com/#organization" },
-      areaServed: { "@type": "Place", name: "Worldwide" },
-    },
-  ],
-};
+const SERVICE_DESCRIPTION =
+  "Nrdyn's digital marketing division offers website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion optimization, analytics, and lead generation.";
 
-const servicesGraph = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  itemListElement: [
-    { "@type": "Service", name: "Website Design Services", provider: { "@id": "https://nrdyn.com/#organization" }, description: "Custom website design and development built to convert, load fast, and rank." },
-    { "@type": "Service", name: "SEO Services", provider: { "@id": "https://nrdyn.com/#organization" }, description: "Technical, on-page, and content SEO to grow organic traffic and rankings." },
-    { "@type": "Service", name: "PPC Management", provider: { "@id": "https://nrdyn.com/#organization" }, description: "Paid search and paid social campaign management across Google and Meta." },
-    { "@type": "Service", name: "Social Media Marketing Services", provider: { "@id": "https://nrdyn.com/#organization" }, description: "Organic social strategy, content, and community management." },
-    { "@type": "Service", name: "Content Marketing Services", provider: { "@id": "https://nrdyn.com/#organization" }, description: "Content strategy and copywriting that earns traffic and trust." },
-    { "@type": "Service", name: "Email Marketing Services", provider: { "@id": "https://nrdyn.com/#organization" }, description: "Lifecycle email, newsletters, and automation that drive revenue." },
-    { "@type": "Service", name: "Branding Services", provider: { "@id": "https://nrdyn.com/#organization" }, description: "Brand strategy and visual identity that make you recognizable." },
-    { "@type": "Service", name: "Conversion Rate Optimization", provider: { "@id": "https://nrdyn.com/#organization" }, description: "Landing page design and CRO testing to turn traffic into customers." },
-    { "@type": "Service", name: "Marketing Analytics & Reporting", provider: { "@id": "https://nrdyn.com/#organization" }, description: "Tracking, dashboards, and reporting so every dollar is accountable." },
-    { "@type": "Service", name: "Lead Generation Services", provider: { "@id": "https://nrdyn.com/#organization" }, description: "Multi-channel lead generation that fills your pipeline with qualified prospects." },
-  ],
-};
+const SERVICE_NODES = [
+    { "@type": "Service", name: "Website Design Services", provider: { "@id": ORG_ID }, description: "Custom website design and development built to convert, load fast, and rank." },
+    { "@type": "Service", name: "SEO Services", provider: { "@id": ORG_ID }, description: "Technical, on-page, and content SEO to grow organic traffic and rankings." },
+    { "@type": "Service", name: "PPC Management", provider: { "@id": ORG_ID }, description: "Paid search and paid social campaign management across Google and Meta." },
+    { "@type": "Service", name: "Social Media Marketing Services", provider: { "@id": ORG_ID }, description: "Organic social strategy, content, and community management." },
+    { "@type": "Service", name: "Content Marketing Services", provider: { "@id": ORG_ID }, description: "Content strategy and copywriting that earns traffic and trust." },
+    { "@type": "Service", name: "Email Marketing Services", provider: { "@id": ORG_ID }, description: "Lifecycle email, newsletters, and automation that drive revenue." },
+    { "@type": "Service", name: "Branding Services", provider: { "@id": ORG_ID }, description: "Brand strategy and visual identity that make you recognizable." },
+    { "@type": "Service", name: "Conversion Rate Optimization", provider: { "@id": ORG_ID }, description: "Landing page design and CRO testing to turn traffic into customers." },
+    { "@type": "Service", name: "Marketing Analytics & Reporting", provider: { "@id": ORG_ID }, description: "Tracking, dashboards, and reporting so every dollar is accountable." },
+    { "@type": "Service", name: "Lead Generation Services", provider: { "@id": ORG_ID }, description: "Multi-channel lead generation that fills your pipeline with qualified prospects." },
+  ];
 
-const faqGraph = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://nrdyn.com/digital-marketing#faq",
-  isPartOf: { "@id": "https://nrdyn.com/digital-marketing#webpage" },
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What services does Nrdyn's digital marketing agency offer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Nrdyn offers website design, SEO, PPC and paid ad management, social media marketing, content marketing and copywriting, email marketing, branding and visual identity, landing page and conversion rate optimization, marketing analytics and reporting, and lead generation.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is the difference between SEO and PPC?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "SEO earns unpaid organic rankings over time and compounds; PPC buys immediate visibility through paid ads you pay per click. Most businesses use both: Nrdyn runs PPC for fast results while SEO builds durable, lower-cost traffic.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I get more leads online?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Online lead generation combines a fast, conversion-focused website, SEO and content to attract demand, paid ads to accelerate it, and email plus CRO to convert. Nrdyn builds these as one connected system.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How much does a digital marketing agency cost?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Digital marketing pricing depends on scope and channels. Nrdyn scopes engagements to your goals: project-based for website design and branding, monthly retainers for SEO, PPC, and ongoing growth. Email info@nrdyn.com for a quote.",
-      },
-    },
-  ],
-};
 
 const SERVICES = [
   { id: "web-design", badge: "Web", title: "Website design services", summary: "Custom websites built to convert, load fast, and rank. The foundation every other channel points at." },
@@ -144,12 +88,38 @@ const FAQS = [
   },
 ];
 
+const jsonLd = graph(
+  organizationNode(),
+  webSiteNode(),
+  webPageNode({
+    ...SEO,
+    name: SEO.title,
+    description: SERVICE_DESCRIPTION,
+    aboutId: `${SITE}/digital-marketing#service`,
+    hasBreadcrumb: true,
+  }),
+  breadcrumbNode(SEO.path, [{ name: "Digital Marketing", path: "/digital-marketing" }]),
+  {
+    "@type": "Service",
+    "@id": `${SITE}/digital-marketing#service`,
+    name: "Digital Marketing Agency",
+    serviceType: "Digital marketing agency services",
+    url: `${SITE}/digital-marketing`,
+    description: SERVICE_DESCRIPTION,
+    provider: { "@id": ORG_ID },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Washington, D.C. metropolitan area" },
+      { "@type": "Country", name: "United States" },
+    ],
+  },
+  itemListNode(SEO.path, "Marketing services", SERVICE_NODES),
+  faqNode(SEO.path, FAQS),
+);
+
 export default function DigitalMarketingPage() {
   return (
     <div style={{ ...coolThemeVars(), ...accentVars(ACCENT) }}>
-      <JsonLd data={orgGraph} />
-      <JsonLd data={servicesGraph} />
-      <JsonLd data={faqGraph} />
+      <JsonLd data={jsonLd} />
       <PageEffects />
 
       <a href="#main" className="skip-link">

@@ -6,7 +6,19 @@ import { PageEffects } from "@/components/page-effects";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { StackDiagram } from "@/components/ui/stack-diagram";
 import { accentVars, accent2For } from "@/lib/theme";
-import { buildMetadata, JsonLd } from "@/lib/seo";
+import {
+  buildMetadata,
+  JsonLd,
+  graph,
+  organizationNode,
+  webSiteNode,
+  webPageNode,
+  breadcrumbNode,
+  itemListNode,
+  faqNode,
+  ORG_ID,
+  SITE,
+} from "@/lib/seo";
 
 // Clay rose, not the brand terracotta. Custom AI shared Home's exact accent,
 // which left the flagship division looking like a paler repeat of the homepage
@@ -14,13 +26,17 @@ import { buildMetadata, JsonLd } from "@/lib/seo";
 // moved that page to a cool palette; Marketing keeps its sky blue.
 const ACCENT = "#C4646B";
 
-export const metadata = buildMetadata({
+const SEO = {
   title: "Nrdyn — Custom AI Agent Development & AI Infrastructure",
   description:
-    "Nrdyn builds custom AI agents, AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting — AI automation for business, engineered end-to-end.",
+    "Nrdyn builds custom AI agents and the infrastructure to run them: AI infrastructure, system and network engineering, observability, and cloud consulting.",
+  path: "/custom-ai-solutions",
+};
+
+export const metadata = buildMetadata({
+  ...SEO,
   keywords:
     "custom AI agent development, AI automation for business, AI infrastructure services, system engineering services, network engineering services, AI observability and telemetry, cloud consulting services, agentic AI development",
-  path: "/custom-ai-solutions",
   ogDescription:
     "Custom AI agents, AI infrastructure, system & network engineering, observability, and cloud — engineered end-to-end by Nrdyn.",
   twitterDescription: "Custom AI agents and the infrastructure to run them — engineered end-to-end.",
@@ -28,129 +44,51 @@ export const metadata = buildMetadata({
   ogImageAlt: "Nrdyn Custom AI Solutions & Engineering",
 });
 
-const orgGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Organization", "@id": "https://nrdyn.com/#organization", name: "Nrdyn", url: "https://nrdyn.com/" },
-    {
-      "@type": "WebPage",
-      "@id": "https://nrdyn.com/custom-ai-solutions#webpage",
-      url: "https://nrdyn.com/custom-ai-solutions",
-      name: "Nrdyn — Custom AI Agent Development & AI Infrastructure",
-      description:
-        "Nrdyn's Custom AI Solutions division builds custom AI agents and the infrastructure to run them: AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting.",
-      isPartOf: { "@id": "https://nrdyn.com/#website" },
-      about: { "@id": "https://nrdyn.com/custom-ai-solutions#service" },
-      publisher: { "@id": "https://nrdyn.com/#organization" },
-      dateModified: "2026-08-05",
-      inLanguage: "en-US",
-    },
-    {
-      "@type": "Service",
-      "@id": "https://nrdyn.com/custom-ai-solutions#service",
-      name: "Custom AI Solutions & Engineering",
-      serviceType: "Custom AI agent development and AI infrastructure",
-      url: "https://nrdyn.com/custom-ai-solutions",
-      description:
-        "Nrdyn's Custom AI Solutions division builds custom AI agents and the infrastructure to run them: AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting.",
-      provider: { "@id": "https://nrdyn.com/#organization" },
-      areaServed: { "@type": "Place", name: "Worldwide" },
-    },
-  ],
-};
+const SERVICE_DESCRIPTION =
+  "Nrdyn's Custom AI Solutions division builds custom AI agents and the infrastructure to run them: AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting.";
 
-const servicesGraph = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  itemListElement: [
+const SERVICE_NODES = [
     {
       "@type": "Service",
-      position: 1,
       name: "Custom AI Agent Development",
-      provider: { "@id": "https://nrdyn.com/#organization" },
+      provider: { "@id": ORG_ID },
       description:
         "Design, build, and deployment of custom AI agents that integrate into business workflows to handle inquiries, analyze data, and execute tasks 24/7.",
     },
     {
       "@type": "Service",
-      position: 2,
       name: "AI Infrastructure",
-      provider: { "@id": "https://nrdyn.com/#organization" },
+      provider: { "@id": ORG_ID },
       description:
         "Provisioning and hardening of the compute, storage, and networking AI agents need to run reliably in production.",
     },
     {
       "@type": "Service",
-      position: 3,
       name: "System Engineering",
-      provider: { "@id": "https://nrdyn.com/#organization" },
+      provider: { "@id": ORG_ID },
       description: "Server provisioning, administration, hardening, and zero-trust security for production AI systems.",
     },
     {
       "@type": "Service",
-      position: 4,
       name: "Network Engineering",
-      provider: { "@id": "https://nrdyn.com/#organization" },
+      provider: { "@id": ORG_ID },
       description:
         "High-availability network design with routers, switches, and load balancers configured for fast, reliable throughput.",
     },
     {
       "@type": "Service",
-      position: 5,
       name: "AI Observability and Telemetry",
-      provider: { "@id": "https://nrdyn.com/#organization" },
+      provider: { "@id": ORG_ID },
       description: "Application performance monitoring, logging, tracing, and telemetry across the AI and infrastructure stack.",
     },
     {
       "@type": "Service",
-      position: 6,
       name: "Cloud Consulting",
-      provider: { "@id": "https://nrdyn.com/#organization" },
+      provider: { "@id": ORG_ID },
       description: "Cloud architecture, migration, and cost optimization across AWS, GCP, and hybrid environments.",
     },
-  ],
-};
+  ];
 
-const faqGraph = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://nrdyn.com/custom-ai-solutions#faq",
-  isPartOf: { "@id": "https://nrdyn.com/custom-ai-solutions#webpage" },
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is custom AI agent development?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Custom AI agent development is the design, build, and deployment of AI agents tailored to a specific business. Nrdyn's agents integrate directly into your workflows to handle inquiries, analyze data, and execute tasks 24/7, running on infrastructure Nrdyn secures end-to-end.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What does AI infrastructure include?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "AI infrastructure includes the compute, storage, networking, and security layers that let AI run reliably in production. Nrdyn provisions and hardens servers, configures high-availability networks, and adds observability so agents stay fast and available.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you offer cloud consulting?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Nrdyn provides cloud architecture, migration, and cost optimization across AWS, GCP, and hybrid environments, designed around the AI workloads you intend to run.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is AI observability and telemetry?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "AI observability and telemetry is continuous monitoring of metrics, logs, and traces across your AI and infrastructure stack. Nrdyn instruments your systems so bottlenecks and failures are detected and resolved before users or agents are impacted.",
-      },
-    },
-  ],
-};
 
 const SERVICES = [
   {
@@ -220,12 +158,38 @@ const FAQS = [
   },
 ];
 
+const jsonLd = graph(
+  organizationNode(),
+  webSiteNode(),
+  webPageNode({
+    ...SEO,
+    name: SEO.title,
+    description: SERVICE_DESCRIPTION,
+    aboutId: `${SITE}/custom-ai-solutions#service`,
+    hasBreadcrumb: true,
+  }),
+  breadcrumbNode(SEO.path, [{ name: "Custom AI Solutions", path: "/custom-ai-solutions" }]),
+  {
+    "@type": "Service",
+    "@id": `${SITE}/custom-ai-solutions#service`,
+    name: "Custom AI Solutions & Engineering",
+    serviceType: "Custom AI agent development and AI infrastructure",
+    url: `${SITE}/custom-ai-solutions`,
+    description: SERVICE_DESCRIPTION,
+    provider: { "@id": ORG_ID },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Washington, D.C. metropolitan area" },
+      { "@type": "Country", name: "United States" },
+    ],
+  },
+  itemListNode(SEO.path, "Custom AI services", SERVICE_NODES),
+  faqNode(SEO.path, FAQS),
+);
+
 export default function CustomAiSolutionsPage() {
   return (
     <div style={accentVars(ACCENT)}>
-      <JsonLd data={orgGraph} />
-      <JsonLd data={servicesGraph} />
-      <JsonLd data={faqGraph} />
+      <JsonLd data={jsonLd} />
       <PageEffects />
 
       <a href="#main" className="skip-link">

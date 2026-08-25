@@ -7,17 +7,32 @@ import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For } from "@/lib/theme";
 import { CardGlow } from "@/components/ui/card-glow";
 import { Versus, type VersusRow } from "@/components/ui/versus";
-import { buildMetadata, JsonLd } from "@/lib/seo";
+import {
+  buildMetadata,
+  JsonLd,
+  graph,
+  organizationNode,
+  webSiteNode,
+  webPageNode,
+  breadcrumbNode,
+  faqNode,
+  ORG_ID,
+  SITE,
+} from "@/lib/seo";
 
 const ACCENT = "#6E8FA8";
 
-export const metadata = buildMetadata({
+const SEO = {
   title: "Aldyn by Nrdyn — AI IRS Tax Audit & Case Software",
   description:
-    "Aldyn is AI software for IRS tax audits: case management, a cross-check that reviews your tax attorney's work, connected AI email across inboxes, and automatic deadline tracking.",
+    "Aldyn is AI software for IRS tax audits: case management, a cross-check of your tax attorney's work, AI email, and automatic deadline tracking.",
+  path: "/aldyn",
+};
+
+export const metadata = buildMetadata({
+  ...SEO,
   keywords:
     "IRS tax audit software, IRS audit case management software, tax audit defense software, AI tax audit assistant, software to review my tax attorney's work, AI email management for tax cases, tax deadline tracking software",
-  path: "/aldyn",
   ogDescription:
     "AI software for IRS audits: case management, attorney-work cross-check, connected AI email, and automatic deadline tracking.",
   twitterDescription: "AI software for IRS audits: case management, attorney cross-check, AI email, and deadline tracking.",
@@ -25,40 +40,25 @@ export const metadata = buildMetadata({
   ogImageAlt: "Aldyn — AI IRS audit software by Nrdyn",
 });
 
-const orgGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Organization", "@id": "https://nrdyn.com/#organization", name: "Nrdyn", url: "https://nrdyn.com/" },
-    {
-      "@type": "WebPage",
-      "@id": "https://nrdyn.com/aldyn#webpage",
-      url: "https://nrdyn.com/aldyn",
-      name: "Aldyn by Nrdyn — AI IRS Tax Audit & Case Software",
-      description:
-        "Aldyn is AI software for IRS tax audits: AI case management, a cross-check that reviews a tax attorney's work, connected AI email across multiple inboxes, and deadlines auto-created from email on a tracking dashboard.",
-      isPartOf: { "@id": "https://nrdyn.com/#website" },
-      about: { "@id": "https://nrdyn.com/aldyn#software" },
-      publisher: { "@id": "https://nrdyn.com/#organization" },
-      dateModified: "2026-08-05",
-      inLanguage: "en-US",
-    },
-  ],
-};
+const SOFTWARE_DESCRIPTION =
+  "Aldyn is AI software for IRS tax audits. It manages audit cases, cross-checks your tax attorney's work, runs connected AI email across inboxes, and automatically creates and tracks deadlines from incoming messages.";
 
-const softwareGraph = {
-  "@context": "https://schema.org",
+/* No `offers`. It carried category and availability but never a price, which
+   yields a "Missing field price" error rather than a software rich result —
+   and there is no public Aldyn pricing to state. */
+const softwareNode = {
   "@type": "SoftwareApplication",
-  "@id": "https://nrdyn.com/aldyn#software",
+  "@id": `${SITE}/aldyn#software`,
   name: "Aldyn",
   alternateName: "Aldyn by Nrdyn",
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Tax Audit Case Management Software",
   operatingSystem: "Web",
-  url: "https://nrdyn.com/aldyn",
-  publisher: { "@type": "Organization", name: "Nrdyn", url: "https://nrdyn.com/" },
-  description:
-    "Aldyn is AI software for IRS tax audits. It manages audit cases, cross-checks your tax attorney's work, runs connected AI email across inboxes, and automatically creates and tracks deadlines from incoming messages.",
-  offers: { "@type": "Offer", category: "Paid", availability: "https://schema.org/InStock", description: "Contact Nrdyn for Aldyn pricing and a demo." },
+  url: `${SITE}/aldyn`,
+  // An @id reference, not an inline Organization. Inlining it created a second,
+  // anonymous Nrdyn node on this page alongside the real one.
+  publisher: { "@id": ORG_ID },
+  description: SOFTWARE_DESCRIPTION,
   featureList: [
     "AI IRS-audit case management",
     "Cross-check of your tax attorney's work",
@@ -69,46 +69,6 @@ const softwareGraph = {
   ],
 };
 
-const faqGraph = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://nrdyn.com/aldyn#faq",
-  isPartOf: { "@id": "https://nrdyn.com/aldyn#webpage" },
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is Aldyn?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Aldyn is AI software for IRS tax audits, built by Nrdyn. It manages audit cases, cross-checks your tax attorney's work, runs connected AI email across your inboxes, and automatically creates and tracks deadlines — for business owners facing audits and the firms that represent them.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How does Aldyn help with an IRS audit?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Aldyn centralizes your IRS audit as a managed case: it organizes documents and correspondence, summarizes what's happening, surfaces required actions, and creates deadlines automatically from incoming emails so nothing is missed during the audit.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What does Aldyn's cross-check actually do?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Aldyn cross-checks the documents and correspondence on your case and reports gaps and inconsistencies it finds, so you can raise them with your representation. It is an independent second read of the file, not a legal opinion and not a substitute for professional advice.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What can Aldyn's AI do with my email?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Aldyn connects multiple inboxes and applies AI to auto-tag and summarize messages, let you chat with your inbox to find anything instantly, and automatically extract dates to create deadlines on a tracking dashboard.",
-      },
-    },
-  ],
-};
 
 const FAQS = [
   {
@@ -128,6 +88,21 @@ const FAQS = [
     a: "Aldyn connects multiple inboxes and applies AI to auto-tag and summarize messages, let you chat with your inbox to find anything instantly, and automatically extract dates to create deadlines on a tracking dashboard.",
   },
 ];
+
+const jsonLd = graph(
+  organizationNode(),
+  webSiteNode(),
+  webPageNode({
+    ...SEO,
+    name: SEO.title,
+    description: "Aldyn is AI software for IRS tax audits: AI case management, a cross-check that reviews a tax attorney's work, connected AI email across multiple inboxes, and deadlines auto-created from email on a tracking dashboard.",
+    aboutId: `${SITE}/aldyn#software`,
+    hasBreadcrumb: true,
+  }),
+  breadcrumbNode(SEO.path, [{ name: "Aldyn", path: "/aldyn" }]),
+  softwareNode,
+  faqNode(SEO.path, FAQS),
+);
 
 const COMPARE_ROWS: VersusRow[] = [
   {
@@ -160,9 +135,7 @@ const COMPARE_ROWS: VersusRow[] = [
 export default function AldynPage() {
   return (
     <div style={accentVars(ACCENT)}>
-      <JsonLd data={orgGraph} />
-      <JsonLd data={softwareGraph} />
-      <JsonLd data={faqGraph} />
+      <JsonLd data={jsonLd} />
       <PageEffects />
 
       <a href="#main" className="skip-link">

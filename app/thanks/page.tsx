@@ -3,7 +3,7 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { PageEffects } from "@/components/page-effects";
 import { accentVars } from "@/lib/theme";
-import { buildMetadata, JsonLd } from "@/lib/seo";
+import { buildMetadata } from "@/lib/seo";
 
 const ACCENT = "#C98A5E";
 
@@ -15,30 +15,13 @@ export const metadata = buildMetadata({
   twitterTitle: "Thank you",
   twitterDescription: "Your message has been sent to Nrdyn. We will respond shortly.",
   robots: "noindex, follow",
+  // noindex, so nothing here is ever read: no self-canonical, no JSON-LD.
+  noCanonical: true,
 });
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Organization", "@id": "https://nrdyn.com/#organization", name: "Nrdyn", url: "https://nrdyn.com/", logo: "https://nrdyn.com/logo.png", email: "info@nrdyn.com" },
-    { "@type": "WebSite", "@id": "https://nrdyn.com/#website", url: "https://nrdyn.com/", name: "Nrdyn", publisher: { "@id": "https://nrdyn.com/#organization" } },
-    {
-      "@type": "WebPage",
-      "@id": "https://nrdyn.com/thanks#webpage",
-      url: "https://nrdyn.com/thanks",
-      name: "Thank you",
-      description: "Your message has been sent to Nrdyn. We will respond shortly.",
-      isPartOf: { "@id": "https://nrdyn.com/#website" },
-      about: { "@id": "https://nrdyn.com/#organization" },
-      inLanguage: "en",
-    },
-  ],
-};
 
 export default function ThanksPage() {
   return (
     <div style={accentVars(ACCENT)}>
-      <JsonLd data={jsonLd} />
       <PageEffects />
 
       <a href="#main" className="skip-link">

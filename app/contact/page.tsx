@@ -3,7 +3,15 @@ import { Footer } from "@/components/footer";
 import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
 import { accentVars, accent2For } from "@/lib/theme";
-import { buildMetadata, JsonLd } from "@/lib/seo";
+import {
+  buildMetadata,
+  breadcrumbNode,
+  graph,
+  JsonLd,
+  organizationNode,
+  webPageNode,
+  webSiteNode,
+} from "@/lib/seo";
 
 // Eucalyptus, for the steadiness you want on the page where someone hands over
 // their details. Not the dark green that reads as "safe" on a white page: the
@@ -12,11 +20,15 @@ import { buildMetadata, JsonLd } from "@/lib/seo";
 // forest character (desaturated, no mint) at 6.64:1 against the ground.
 const ACCENT = "#5FA383";
 
-export const metadata = buildMetadata({
+const SEO = {
   title: "Contact Nrdyn — Custom AI, Training, Marketing & Aldyn",
   description:
     "Contact Nrdyn about a custom AI build, certification training for your team, a marketing engagement, or an Aldyn demo.",
   path: "/contact",
+};
+
+export const metadata = buildMetadata({
+  ...SEO,
   ogDescription:
     "Contact Nrdyn about a custom AI build, certification training, a marketing engagement, or an Aldyn demo.",
   twitterTitle: "Contact Nrdyn",
@@ -25,23 +37,18 @@ export const metadata = buildMetadata({
   robots: "index, follow, max-snippet:-1, max-image-preview:large",
 });
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Organization", "@id": "https://nrdyn.com/#organization", name: "Nrdyn", url: "https://nrdyn.com/", logo: "https://nrdyn.com/logo.png", email: "info@nrdyn.com" },
-    { "@type": "WebSite", "@id": "https://nrdyn.com/#website", url: "https://nrdyn.com/", name: "Nrdyn", publisher: { "@id": "https://nrdyn.com/#organization" } },
-    {
-      "@type": "ContactPage",
-      "@id": "https://nrdyn.com/contact#webpage",
-      url: "https://nrdyn.com/contact",
-      name: "Contact Nrdyn",
-      description: "Contact Nrdyn about a custom AI build, certification training, a marketing engagement, or an Aldyn demo.",
-      isPartOf: { "@id": "https://nrdyn.com/#website" },
-      about: { "@id": "https://nrdyn.com/#organization" },
-      inLanguage: "en",
-    },
-  ],
-};
+const jsonLd = graph(
+  organizationNode(),
+  webSiteNode(),
+  webPageNode({
+    path: SEO.path,
+    name: "Contact Nrdyn",
+    description: SEO.description,
+    type: "ContactPage",
+    hasBreadcrumb: true,
+  }),
+  breadcrumbNode(SEO.path, [{ name: "Contact", path: "/contact" }]),
+);
 
 export default function ContactPage() {
   return (

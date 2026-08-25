@@ -2,38 +2,44 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { PageEffects } from "@/components/page-effects";
 import { accentVars } from "@/lib/theme";
-import { buildMetadata, JsonLd } from "@/lib/seo";
+import {
+  buildMetadata,
+  breadcrumbNode,
+  graph,
+  JsonLd,
+  organizationNode,
+  webPageNode,
+  webSiteNode,
+} from "@/lib/seo";
 
 const ACCENT = "#C98A5E";
 
-export const metadata = buildMetadata({
+const SEO = {
   title: "Privacy Policy — Nrdyn",
   description:
     "How Nrdyn collects, uses, and retains information from nrdyn.com, including the contact form, hosting logs, and web fonts.",
   path: "/privacy",
+};
+
+export const metadata = buildMetadata({
+  ...SEO,
   ogDescription: "How nrdyn.com handles your data.",
   twitterTitle: "Privacy Policy",
   twitterDescription: "How nrdyn.com handles your data.",
   robots: "index, follow",
 });
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Organization", "@id": "https://nrdyn.com/#organization", name: "Nrdyn", url: "https://nrdyn.com/", logo: "https://nrdyn.com/logo.png", email: "info@nrdyn.com" },
-    { "@type": "WebSite", "@id": "https://nrdyn.com/#website", url: "https://nrdyn.com/", name: "Nrdyn", publisher: { "@id": "https://nrdyn.com/#organization" } },
-    {
-      "@type": "WebPage",
-      "@id": "https://nrdyn.com/privacy#webpage",
-      url: "https://nrdyn.com/privacy",
-      name: "Privacy Policy",
-      description: "How nrdyn.com handles your data.",
-      isPartOf: { "@id": "https://nrdyn.com/#website" },
-      about: { "@id": "https://nrdyn.com/#organization" },
-      inLanguage: "en",
-    },
-  ],
-};
+const jsonLd = graph(
+  organizationNode(),
+  webSiteNode(),
+  webPageNode({
+    path: SEO.path,
+    name: "Privacy Policy",
+    description: SEO.description,
+    hasBreadcrumb: true,
+  }),
+  breadcrumbNode(SEO.path, [{ name: "Privacy", path: "/privacy" }]),
+);
 
 export default function PrivacyPage() {
   return (
