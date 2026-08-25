@@ -36,6 +36,38 @@ PAGES = [
 
 # /thanks and /404 are noindex and deliberately absent from the sitemap.
 
+COURSES_TS = "lib/courses.ts"
+
+
+def course_slugs():
+    """Slug for every course declared in lib/courses.ts.
+
+    Used by --dates, which runs as a prebuild and therefore cannot look at out/.
+    The four-space indent matches only top-level entries of the COURSES array,
+    not the nested objects inside a `detail` block. A slug here with no page
+    behind it just leaves an unused key in page-dates.json, which is harmless —
+    the sitemap and llms-full.txt get their list from the build output instead,
+    below, so nothing can reach a crawler on the strength of this regex alone.
+    """
+    src = (ROOT / COURSES_TS).read_text()
+    return re.findall(r'^    id: "([a-z0-9-]+)",$', src, flags=re.M)
+
+
+def course_pages():
+    """The course pages that actually built, as (built, source, url, priority).
+
+    Globbed from out/ rather than derived from lib/courses.ts on purpose: a
+    course only gets a page when its `detail` block is written, and reading the
+    build output means that predicate governs the sitemap without this script
+    having to know the rule. If Next did not emit it, it is not published.
+    """
+    if not OUT.is_dir():
+        return []
+    return [
+        (f"training/{f.name}", COURSES_TS, f"https://nrdyn.com/training/{f.stem}", "0.8")
+        for f in sorted((OUT / "training").glob("*.html"))
+    ]
+
 
 def last_modified(source_path):
     """Committed date of the source file, falling back to today for uncommitted work."""
@@ -117,7 +149,7 @@ def build_llms_full():
         "> Canonical summary: https://nrdyn.com/llms.txt",
         "",
     ]
-    for built_path, source_path, url, _ in PAGES:
+    for built_path, source_path, url, _ in PAGES + course_pages():
         parts.append("---")
         parts.append("")
         parts.append(f"Source: {url}")
@@ -137,7 +169,7 @@ def build_llms_full():
 
 def build_sitemap():
     rows = []
-    for _, source_path, url, priority in PAGES:
+    for _, source_path, url, priority in PAGES + course_pages():
         rows.append(
             "  <url>\n"
             f"    <loc>{url}</loc>\n"
@@ -155,7 +187,7 @@ def build_sitemap():
     (PUBLIC / "sitemap.xml").write_text(out)
     if OUT.is_dir():
         (OUT / "sitemap.xml").write_text(out)
-    return len(PAGES)
+    return len(rows)
 
 
 def build_dates():
@@ -174,8 +206,11 @@ def build_dates():
     checkout.
     """
     dates = {route_path(url): last_modified(src) for _, src, url, _ in PAGES}
-    for path in sorted(COURSE_SOURCES):
-        dates[path] = last_modified(COURSE_SOURCES[path])
+    # Every course page renders from lib/courses.ts, so they share its date —
+    # the route file only holds the layout.
+    courses_date = last_modified(COURSES_TS)
+    for slug in course_slugs():
+        dates[f"/training/{slug}"] = courses_date
     target = ROOT / "lib" / "page-dates.json"
     target.write_text(json.dumps(dates, indent=2, sort_keys=True) + "\n")
     return len(dates)
@@ -185,10 +220,6 @@ def route_path(url):
     """https://nrdyn.com/training -> /training ; https://nrdyn.com/ -> /"""
     tail = url.replace("https://nrdyn.com", "", 1)
     return tail or "/"
-
-
-# Course detail pages are generated from lib/courses.ts, so they share its date.
-COURSE_SOURCES = {}
 
 
 if __name__ == "__main__":

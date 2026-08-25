@@ -2,7 +2,7 @@
 
 > Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product for IRS tax audits.
 
-Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Serves clients worldwide. Last updated: 2026-08-05. Contact: info@nrdyn.com · Website: https://nrdyn.com/
+Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Last updated: 2026-08-24. Contact: info@nrdyn.com · Website: https://nrdyn.com/
 
 The four divisions:
 
@@ -20,6 +20,21 @@ Why one company: Nrdyn removes the seams between vendors. The team that engineer
 - [Training & Certifications](https://nrdyn.com/training): Hands-on certification training for RHCSA, RHCE, Red Hat Ansible, CCNA, NVIDIA-Certified Professional: Agentic AI (NCP-AAI), AWS Solutions Architect Associate, and GCP.
 - [Digital Marketing Agency](https://nrdyn.com/digital-marketing): Website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion rate optimization, analytics, and lead generation.
 - [Aldyn](https://nrdyn.com/aldyn): AI software for IRS tax audits — case management, attorney-work cross-check, connected multi-inbox AI email, and automatic deadline tracking. For business owners facing audits and the tax firms that represent them. Not legal, tax, or accounting advice; Nrdyn does not represent taxpayers before the IRS.
+
+## Certification courses
+
+Each certification has its own page with the vendor's objective domains, the labs, prerequisites, and exam format. No pricing is published; enrollment is by enquiry.
+
+- [NVIDIA Agentic AI (NCP-AAI)](https://nrdyn.com/training/nvidia-agentic-ai): NVIDIA-Certified Professional: Agentic AI. Agent architecture, tool use, retrieval, GPU serving, evaluation, guardrails. ~32 hrs.
+- [RHCSA (EX200)](https://nrdyn.com/training/rhcsa): Red Hat Certified System Administrator. Storage, users, services, networking, SELinux, containers. Performance exam. ~40 hrs.
+- [RHCE (EX294)](https://nrdyn.com/training/rhce): Red Hat Certified Engineer. Ansible playbooks, roles, collections, Vault. Requires RHCSA. ~40 hrs.
+- [Red Hat Ansible Automation](https://nrdyn.com/training/ansible): Inventories, playbooks, roles, templating, Vault, patterns at scale. No exam, no RHCSA prerequisite. ~24 hrs.
+- [CCNA (200-301)](https://nrdyn.com/training/ccna): Cisco Certified Network Associate. All six exam domains with lab time on real topologies. ~60 hrs.
+- [AWS Solutions Architect Associate (SAA-C03)](https://nrdyn.com/training/aws-saa): Secure, resilient, high-performing, and cost-optimised architecture, with hands-on AWS labs. ~40 hrs.
+- [GCP certification (ACE + PCA)](https://nrdyn.com/training/gcp): Associate Cloud Engineer and Professional Cloud Architect tracks in one course. ~40 hrs.
+
+## Company
+
 - [Contact](https://nrdyn.com/contact): Contact form routed by division, or email info@nrdyn.com.
 - [Privacy policy](https://nrdyn.com/privacy): How nrdyn.com handles data.
 

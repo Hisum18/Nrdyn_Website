@@ -73,6 +73,51 @@
   status = 301
   force = true
 
+# The seven certification pages. Explicit rather than a splat because a
+# splat can carry the rest of the path forward but cannot strip .html off it.
+
+[[redirects]]
+  from = "/training/nvidia-agentic-ai.html"
+  to = "/training/nvidia-agentic-ai"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/rhcsa.html"
+  to = "/training/rhcsa"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/rhce.html"
+  to = "/training/rhce"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/ansible.html"
+  to = "/training/ansible"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/ccna.html"
+  to = "/training/ccna"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/aws-saa.html"
+  to = "/training/aws-saa"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/gcp.html"
+  to = "/training/gcp"
+  status = 301
+  force = true
+
 # ─── Headers ───
 # script-src 'self' covers Next's own bundle. The two cloudflareinsights hosts
 # are the only third party on the site: static.cloudflareinsights.com serves
