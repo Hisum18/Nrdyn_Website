@@ -62,7 +62,7 @@ export default function PrivacyPage() {
             Privacy <span className="accent">policy.</span>
           </h1>
           <p className="lede">
-            Effective date: July 31, 2026. This policy describes how Nrdyn handles
+            Effective date: August 24, 2026. This policy describes how Nrdyn handles
             information collected through nrdyn.com.
           </p>
         </header>
@@ -89,6 +89,17 @@ export default function PrivacyPage() {
               to deliver and secure the site. See{" "}
               <a href="https://www.netlify.com/privacy/" rel="noopener">
                 Netlify&apos;s privacy policy
+              </a>
+              .
+            </li>
+            <li>
+              <strong>Analytics.</strong> We use Cloudflare Web Analytics to count
+              page views and see which pages people reach. It sets no cookies, writes
+              nothing to your browser&apos;s storage, and builds no profile or
+              cross-site identifier — there is nothing for it to follow you with, and
+              nothing for us to link back to you. See{" "}
+              <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">
+                Cloudflare Web Analytics
               </a>
               .
             </li>

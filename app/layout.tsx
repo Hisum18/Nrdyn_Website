@@ -22,6 +22,19 @@ const spectral = Spectral({
   style: ["normal", "italic"],
 });
 
+/* Read at build time in a server component, so they are inlined into the
+   static HTML — set them in Netlify's build environment, not at runtime.
+   Every one is optional: with none set the site builds and behaves exactly as
+   it did before analytics existed, which is what makes this safe to land
+   before the accounts are created.
+
+   NRDYN_GOOGLE_VERIFICATION   Search Console token (see .env.example)
+   NRDYN_BING_VERIFICATION     Bing Webmaster Tools token
+   NRDYN_CF_BEACON_TOKEN       Cloudflare Web Analytics site token */
+const googleVerification = process.env.NRDYN_GOOGLE_VERIFICATION;
+const bingVerification = process.env.NRDYN_BING_VERIFICATION;
+const cfBeaconToken = process.env.NRDYN_CF_BEACON_TOKEN;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://nrdyn.com"),
   icons: {
@@ -31,6 +44,20 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
+  /* Belt and braces. The primary verification for both engines is a DNS TXT
+     record, which covers http/https/www/non-www and every future subdomain in
+     one property and cannot be broken by a later refactor of this file. These
+     tags are the second path, and they survive page metadata: Next merges root
+     and page metadata per top-level key, and buildMetadata never returns a
+     `verification` key, so this value reaches all eight pages. */
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+        },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -85,7 +112,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+
+        {/* Cloudflare Web Analytics: no cookies, no localStorage, no
+            cross-site identifiers, and no personal data — so it needs no
+            consent banner under ePrivacy Art. 5(3), which is most of why it
+            was chosen over the alternatives.
+
+            Last in <body> and deferred so it cannot block the hero's first
+            paint. Being script-based, it undercounts by whatever share of
+            visitors run an ad blocker; that is fine for reading direction and
+            worth knowing before these numbers are ever shown to a client.
+
+            Requires the two matching CSP directives in netlify.toml. */}
+        {cfBeaconToken ? (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+          />
+        ) : null}
+      </body>
     </html>
   );
 }
