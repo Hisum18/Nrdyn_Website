@@ -6,7 +6,7 @@
 ---
 
 Source: https://nrdyn.com/
-Last modified: 2026-08-24
+Last modified: 2026-08-27
 
 Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product for IRS tax audits. Contact info@nrdyn.com.
 Skip to content
@@ -368,7 +368,7 @@ Request a proposal Meet Aldyn
 ---
 
 Source: https://nrdyn.com/aldyn
-Last modified: 2026-08-24
+Last modified: 2026-08-27
 
 Skip to content
 
@@ -443,6 +443,60 @@ Get a demo Back to Nrdyn
 ## Legal
 
 Aldyn is software. Nrdyn is not a law firm, a certified public accountant, or an enrolled agent, and does not represent taxpayers before the Internal Revenue Service. Aldyn's summaries, document reviews, and cross-check findings are automated analyses provided for information only. They are not legal, tax, or accounting advice, they do not replace professional representation, and using Aldyn creates no attorney-client or practitioner-client relationship. Deadlines identified automatically from correspondence should always be verified against the original notice. Consult a qualified tax professional before acting on anything Aldyn reports.
+
+---
+
+Source: https://nrdyn.com/about
+Last modified: 2026-08-27
+
+Skip to content
+
+About
+
+# One company, four divisions.
+Nrdyn builds AI systems, trains the people who run them, grows the businesses that depend on them, and ships software of its own. Four divisions, one standard, one number to call.
+Founded : 2024 Based in : Annandale, Virginia Serving : DC metro & nationwide Divisions : Four
+What we do
+
+## The four divisions
+
+Each one stands on its own. The point is that they don't have to.
+
+- Engineering
+
+### Custom AI Solutions & Engineering
+Custom AI agents and the infrastructure to run them — AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting. Agents are deployed on infrastructure we secure end to end, rather than handed over and left to someone else.
+
+- Academy
+
+### Training & Certifications
+Hands-on certification training across Red Hat, Cisco, NVIDIA, AWS, and Google Cloud, taught by working engineers and built around exam-style labs. Seven tracks, each with its own page and its own syllabus.
+
+- Agency
+
+### Digital Marketing
+Website design, SEO, paid ads, social, content, email, branding, conversion optimization, analytics, and lead generation — measured on pipeline rather than on impressions.
+
+- Product
+
+### Aldyn
+Our software product: AI for IRS tax audits, covering case management, a cross-check of a tax attorney's work, connected AI email across multiple inboxes, and deadlines created automatically from correspondence.
+
+The seams between vendors are where projects fail.
+Most companies buy AI from one vendor, infrastructure from another, marketing from a third, and software off a shelf, then spend their energy managing the gaps between them. Every handoff is a place for accountability to go missing. Nrdyn is organised the other way round: the team that engineers your AI also secures the servers it runs on, trains your people, grows your pipeline, and ships the products you rely on.
+
+Where we are
+
+## Annandale, Virginia
+
+### Northern Virginia, and wherever the work is
+
+Nrdyn is based in Annandale, Virginia, inside the Washington, D.C. metropolitan area. Training runs live online or onsite, and engineering and marketing engagements run remotely across the United States.
+If you are local, onsite delivery against your own environment is usually where a training cohort earns the most — the interesting problems are always the ones specific to a place.
+
+## Start a conversation
+Tell us what you're building, who needs training, or what you want to grow. The division that handles it will answer.
+Get in touch Browse certifications
 
 ---
 

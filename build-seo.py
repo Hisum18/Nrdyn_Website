@@ -30,6 +30,7 @@ PAGES = [
     ("training.html", "app/training/page.tsx", "https://nrdyn.com/training", "0.9"),
     ("digital-marketing.html", "app/digital-marketing/page.tsx", "https://nrdyn.com/digital-marketing", "0.9"),
     ("aldyn.html", "app/aldyn/page.tsx", "https://nrdyn.com/aldyn", "0.9"),
+    ("about.html", "app/about/page.tsx", "https://nrdyn.com/about", "0.8"),
     ("contact.html", "app/contact/page.tsx", "https://nrdyn.com/contact", "0.7"),
     ("privacy.html", "app/privacy/page.tsx", "https://nrdyn.com/privacy", "0.3"),
 ]

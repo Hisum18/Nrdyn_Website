@@ -16,6 +16,7 @@ Why one company: Nrdyn removes the seams between vendors. The team that engineer
 ## Key pages
 
 - [Nrdyn — Homepage](https://nrdyn.com/): Entity hub. Who Nrdyn is, the four divisions, and who it serves.
+- [About Nrdyn](https://nrdyn.com/about): What the company is, the four divisions and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
 - [Custom AI Solutions & Engineering](https://nrdyn.com/custom-ai-solutions): Custom AI agent development, AI infrastructure, system engineering, network engineering, AI observability and telemetry, and cloud consulting.
 - [Training & Certifications](https://nrdyn.com/training): Hands-on certification training for RHCSA, RHCE, Red Hat Ansible, CCNA, NVIDIA-Certified Professional: Agentic AI (NCP-AAI), AWS Solutions Architect Associate, and GCP.
 - [Digital Marketing Agency](https://nrdyn.com/digital-marketing): Website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion rate optimization, analytics, and lead generation.

@@ -67,6 +67,9 @@ export function Footer({
             <li>
               <Link href="/">Home</Link>
             </li>
+            <li>
+              <Link href="/about">About</Link>
+            </li>
             {showFaqLink && (
               <li>
                 <Link href="#faq">FAQ</Link>
