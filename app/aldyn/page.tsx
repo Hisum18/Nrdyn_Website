@@ -162,7 +162,7 @@ export default function AldynPage() {
                Dimensions are set explicitly, which is the only thing
                next/image would have contributed. */
             <img
-              src="/aldyn-mark.png"
+              src="/aldyn-mark.webp"
               alt=""
               width={44}
               height={44}
@@ -194,9 +194,9 @@ export default function AldynPage() {
                hero paint with a hole in it. */
             <div className="hero-phones">
               {[
-                ["overview", "aldyn-phone-overview.png"],
-                ["deadlines", "aldyn-phone-deadlines.png"],
-                ["mail", "aldyn-phone-mail.png"],
+                ["overview", "aldyn-phone-overview.webp"],
+                ["deadlines", "aldyn-phone-deadlines.webp"],
+                ["mail", "aldyn-phone-mail.webp"],
               ].map(([key, file]) => (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img key={key} src={`/${file}`} alt="" width={295} height={620} />
@@ -237,7 +237,7 @@ export default function AldynPage() {
             <div className="feature-vis feature-vis--shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/aldyn-shot-cases.png"
+                src="/aldyn-shot-cases.webp"
                 alt="Aldyn's case list, with each IRS notice tracked as its own case: CP504 Final Notice of Intent to Levy, CP2000 Underreported Income, and Form 4564 IDR."
                 width={979}
                 height={612}
@@ -266,7 +266,7 @@ export default function AldynPage() {
             <div className="feature-vis feature-vis--shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/aldyn-shot-defense.png"
+                src="/aldyn-shot-defense.webp"
                 alt="Aldyn's Defense check panel, which runs a case's scope and tax-law analysis against a mail thread and reports what it flagged."
                 width={1534}
                 height={959}
@@ -292,7 +292,7 @@ export default function AldynPage() {
             <div className="feature-vis feature-vis--shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/aldyn-shot-inbox.png"
+                src="/aldyn-shot-inbox.webp"
                 alt="Aldyn's mail view, with Inbox and Sent filters and threads auto-tagged by taxpayer entity, related IRS case, and filing status."
                 width={1238}
                 height={774}
@@ -321,7 +321,7 @@ export default function AldynPage() {
             <div className="feature-vis feature-vis--shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/aldyn-shot-deadlines.png"
+                src="/aldyn-shot-deadlines.webp"
                 alt="Aldyn's deadline list, each item carrying its entity, attorney, final date, and a priority badge such as critical or urgent."
                 width={950}
                 height={594}

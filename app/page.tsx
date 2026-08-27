@@ -349,7 +349,7 @@ export default function HomePage() {
                   nothing. Dimensions are set explicitly, which is the only
                   thing next/image would have contributed. */}
               <img
-                src="/aldyn-mark.png"
+                src="/aldyn-mark.webp"
                 alt=""
                 width={44}
                 height={44}
