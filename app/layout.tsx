@@ -23,17 +23,23 @@ const spectral = Spectral({
 });
 
 /* Read at build time in a server component, so they are inlined into the
-   static HTML — set them in Netlify's build environment, not at runtime.
-   Every one is optional: with none set the site builds and behaves exactly as
-   it did before analytics existed, which is what makes this safe to land
-   before the accounts are created.
+   static HTML. An env var of the same name overrides the value here, which is
+   how a staging or preview site would point at its own property.
 
-   NRDYN_GOOGLE_VERIFICATION   Search Console token (see .env.example)
-   NRDYN_BING_VERIFICATION     Bing Webmaster Tools token
-   NRDYN_CF_BEACON_TOKEN       Cloudflare Web Analytics site token */
-const googleVerification = process.env.NRDYN_GOOGLE_VERIFICATION;
+   These two are committed rather than kept in Netlify's environment, and that
+   is deliberate: neither is a secret. Both are published in the page source of
+   every request by design — a crawler and a browser have to be able to read
+   them — and neither grants access to anything. A Search Console token only
+   proves the holder can edit this site, which is the whole point of it. Hiding
+   them would cost a dashboard round-trip on every deploy and buy nothing.
+
+   NRDYN_GOOGLE_VERIFICATION   Search Console — property https://nrdyn.com
+   NRDYN_BING_VERIFICATION     Bing Webmaster Tools — not set up yet
+   NRDYN_CF_BEACON_TOKEN       Cloudflare Web Analytics — site nrdyn.com */
+const googleVerification =
+  process.env.NRDYN_GOOGLE_VERIFICATION ?? "rGgoW1G1DfmYF5-CCBXApGmYRWttvwbhyLxyZZRJ4FQ";
 const bingVerification = process.env.NRDYN_BING_VERIFICATION;
-const cfBeaconToken = process.env.NRDYN_CF_BEACON_TOKEN;
+const cfBeaconToken = process.env.NRDYN_CF_BEACON_TOKEN ?? "95cf78dd771542b3ae0613c2fce11b7d";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nrdyn.com"),
@@ -44,10 +50,11 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
-  /* Belt and braces. The primary verification for both engines is a DNS TXT
-     record, which covers http/https/www/non-www and every future subdomain in
-     one property and cannot be broken by a later refactor of this file. These
-     tags are the second path, and they survive page metadata: Next merges root
+  /* This tag is the verification, not a backup. A DNS TXT record would have
+     given a Domain property covering www and every subdomain at once, but the
+     registrar account wasn't reachable, so the property is a URL prefix on
+     https://nrdyn.com. www already 301s to the apex and every canonical points
+     there, so nothing real is lost. The tag survives page metadata: Next merges root
      and page metadata per top-level key, and buildMetadata never returns a
      `verification` key, so this value reaches all eight pages. */
   ...(googleVerification || bingVerification
