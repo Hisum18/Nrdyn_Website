@@ -43,9 +43,17 @@ const cfBeaconToken = process.env.NRDYN_CF_BEACON_TOKEN ?? "95cf78dd771542b3ae06
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nrdyn.com"),
+  /* The .ico actually contains 16, 32 and 48px frames, but this declared only
+     "32x32" — which undersold it to the one consumer that reads the attribute
+     rather than the file. Google wants a square that is a multiple of 48px for
+     the favicon it shows beside a search result, so a 32px declaration is below
+     the bar it checks against. The sizes list is now honest, and icon-96 gives
+     it an unambiguous one well clear of the minimum. */
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
       { url: "/favicon.svg", type: "image/svg+xml" },
     ],
     apple: "/apple-touch-icon.png",
