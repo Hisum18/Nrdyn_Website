@@ -6,7 +6,7 @@ import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For } from "@/lib/theme";
-import { COURSES, DETAILED_COURSES, courseById } from "@/lib/courses";
+import { COURSES, courseById, courseHref, courseSchemaNode } from "@/lib/courses";
 import {
   buildMetadata,
   JsonLd,
@@ -16,7 +16,6 @@ import {
   webPageNode,
   breadcrumbNode,
   faqNode,
-  ORG_ID,
   SITE,
 } from "@/lib/seo";
 
@@ -28,7 +27,7 @@ const ACCENT = "#9AA86A";
    `detail` block generates no route here, stays anchor-only on the hub, and
    never reaches the sitemap — so a URL cannot exist before its content does. */
 export function generateStaticParams() {
-  return DETAILED_COURSES.map((c) => ({ slug: c.id }));
+  return COURSES.filter((c) => c.detail).map((c) => ({ slug: c.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/training/[slug]">) {
@@ -58,23 +57,7 @@ export default async function CourseDetailPage({ params }: PageProps<"/training/
   const url = `${SITE}${path}`;
   const siblings = COURSES.filter((c) => c.id !== course.id);
 
-  const courseNode = {
-    "@type": "Course",
-    "@id": `${url}#course`,
-    name: d.schema.name,
-    description: d.schema.description,
-    url,
-    provider: { "@id": ORG_ID },
-    /* No `offers`: Course Info requires price and priceCurrency, there is no
-       public pricing, and a priceless Offer earns an error rather than the
-       enhancement. Without it the node stays fully eligible for the Course
-       carousel. See the note in app/training/page.tsx. */
-    hasCourseInstance: {
-      "@type": "CourseInstance",
-      courseMode: ["online", "onsite"],
-      courseWorkload: d.schema.workload,
-    },
-  };
+  const courseNode = courseSchemaNode(course, { withId: true });
 
   const jsonLd = graph(
     organizationNode(),
@@ -172,47 +155,29 @@ export default async function CourseDetailPage({ params }: PageProps<"/training/
             </div>
           </div>
           <div className="svc-list">
-            <article className="svc-row reveal">
-              <div className="svc-head">
-                <h3>In the labs</h3>
-                <p className="svc-lead">
-                  Where the hours actually go. Each of these is done, not watched.
-                </p>
-              </div>
-              <div className="svc-body">
-                <ul>
-                  {d.labs.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-
-            <article className="svc-row reveal">
-              <div className="svc-head">
-                <h3>Who it&apos;s for</h3>
-              </div>
-              <div className="svc-body">
-                <ul>
-                  {d.audience.map((a) => (
-                    <li key={a}>{a}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-
-            <article className="svc-row reveal">
-              <div className="svc-head">
-                <h3>Before you start</h3>
-              </div>
-              <div className="svc-body">
-                <ul>
-                  {d.prerequisites.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+            {[
+              {
+                title: "In the labs",
+                lead: "Where the hours actually go. Each of these is done, not watched.",
+                items: d.labs,
+              },
+              { title: "Who it's for", items: d.audience },
+              { title: "Before you start", items: d.prerequisites },
+            ].map((block) => (
+              <article key={block.title} className="svc-row reveal">
+                <div className="svc-head">
+                  <h3>{block.title}</h3>
+                  {block.lead && <p className="svc-lead">{block.lead}</p>}
+                </div>
+                <div className="svc-body">
+                  <ul>
+                    {block.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
 
             <article className="svc-row reveal">
               <div className="svc-head">
@@ -277,11 +242,7 @@ export default async function CourseDetailPage({ params }: PageProps<"/training/
                   <span className="svc-index-badge">{s.badge}</span>
                   <div className="svc-index-body">
                     <h3>
-                      {s.detail ? (
-                        <Link href={`/training/${s.id}`}>{s.title}</Link>
-                      ) : (
-                        <Link href={`/training#${s.id}`}>{s.title}</Link>
-                      )}
+                      <Link href={courseHref(s)}>{s.title}</Link>
                     </h3>
                     <p>{s.summary}</p>
                   </div>

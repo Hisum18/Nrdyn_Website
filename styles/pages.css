@@ -496,20 +496,27 @@ a.stack-layer:hover {
   line-height: 1.06;
 }
 .course-summary { color: var(--fg); font-size: 15px; line-height: 1.5; }
-.course-meta {
-  margin-top: auto;
+/* The hub card's fact strip and the detail page's (.cert-facts, below) show
+   the same values from the same array, so they share one treatment and differ
+   only in how each is placed. */
+.course-meta,
+.cert-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  padding-top: 16px;
-  border-top: 0.5px solid var(--line);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--fg-muted);
 }
-.course-meta b { color: var(--fg); font-weight: 500; }
+.course-meta b,
+.cert-facts b { color: var(--fg); font-weight: 500; }
+.course-meta {
+  margin-top: auto;
+  gap: 8px 18px;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--line);
+}
 
 /* ─── Feature rows (Aldyn) ─── */
 .feature-list {
@@ -1201,23 +1208,14 @@ a.stack-layer:hover {
    order that isn't there. Two columns instead of three. */
 .svc-index--pairs .svc-index-row { grid-template-columns: 6.5rem 1fr; }
 
-/* The at-a-glance strip under a detail-page hero. Same typographic treatment
-   as .course-meta on the hub card it mirrors, because it is showing the same
-   values from the same array. */
+/* The at-a-glance strip under a detail-page hero. Typography is shared with
+   .course-meta above; this only places it. */
 .cert-facts {
   max-width: var(--max);
   margin: 0 auto;
   padding: 0 var(--pad);
-  display: flex;
-  flex-wrap: wrap;
   gap: 10px 28px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
 }
-.cert-facts b { color: var(--fg); font-weight: 500; }
 
 /* Objective rows carry a heading and a paragraph and nothing else, so the
    1.1fr/1fr split .svc-row uses for head-plus-bulleted-body leaves the title

@@ -1,3 +1,5 @@
+import { ORG_ID, SITE } from "./seo";
+
 /**
  * The seven certifications, in one place.
  *
@@ -813,12 +815,45 @@ export const COURSES: Course[] = [
   },
 ];
 
-/** Only the courses with a written page. The single predicate behind routing,
- *  hub linking and the sitemap. */
-export const DETAILED_COURSES = COURSES.filter(
-  (c): c is Course & { detail: CourseDetail } => Boolean(c.detail),
-);
-
 export function courseById(id: string) {
   return COURSES.find((c) => c.id === id);
+}
+
+/** Where a course lives. Falls back to the hub anchor until its page is
+ *  written — the one place that rule is expressed, rather than three. */
+export function courseHref(course: Course) {
+  return course.detail ? `/training/${course.id}` : `/training#${course.id}`;
+}
+
+/**
+ * The Course JSON-LD node, built once for both the hub and the course's own
+ * page. They each hand-rolled it before, which meant the `offers` line both
+ * files' comments promise to add "the day real prices exist" would have had to
+ * be added twice, correctly, in lockstep.
+ *
+ * No `offers` today: Course Info requires price and priceCurrency, there is no
+ * public pricing, and a priceless Offer earns a "Missing field price" error
+ * instead of the enhancement. Without it these stay fully eligible for the
+ * Course carousel, which needs only name plus the description, provider and
+ * url already here.
+ */
+export function courseSchemaNode(course: Course, opts: { withId?: boolean } = {}) {
+  const url = `${SITE}${courseHref(course)}`;
+  return {
+    "@type": "Course",
+    ...(opts.withId ? { "@id": `${url}#course` } : {}),
+    name: course.detail?.schema.name ?? course.title,
+    description: course.detail?.schema.description ?? course.summary,
+    url,
+    provider: { "@id": ORG_ID },
+    ...(course.detail
+      ? {
+          hasCourseInstance: {
+            "@type": "CourseInstance",
+            courseMode: ["online", "onsite"],
+            courseWorkload: course.detail.schema.workload,
+          },
+        }
+      : {}),
+  };
 }

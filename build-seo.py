@@ -12,6 +12,7 @@ artifact with no history of its own.
 
 Run it on every deploy, or wire it into a pre-commit hook.
 """
+import functools
 import html
 import re
 import json
@@ -40,20 +41,6 @@ PAGES = [
 COURSES_TS = "lib/courses.ts"
 
 
-def course_slugs():
-    """Slug for every course declared in lib/courses.ts.
-
-    Used by --dates, which runs as a prebuild and therefore cannot look at out/.
-    The four-space indent matches only top-level entries of the COURSES array,
-    not the nested objects inside a `detail` block. A slug here with no page
-    behind it just leaves an unused key in page-dates.json, which is harmless —
-    the sitemap and llms-full.txt get their list from the build output instead,
-    below, so nothing can reach a crawler on the strength of this regex alone.
-    """
-    src = (ROOT / COURSES_TS).read_text()
-    return re.findall(r'^    id: "([a-z0-9-]+)",$', src, flags=re.M)
-
-
 def course_pages():
     """The course pages that actually built, as (built, source, url, priority).
 
@@ -70,8 +57,15 @@ def course_pages():
     ]
 
 
+@functools.lru_cache(maxsize=None)
 def last_modified(source_path):
-    """Committed date of the source file, falling back to today for uncommitted work."""
+    """Committed date of the source file, falling back to today for uncommitted work.
+
+    Cached because the sitemap and llms-full.txt passes each walk the same 15
+    rows, and all seven course rows name the same source file — so the
+    uncached version spawned about 39 `git log` processes per build to learn
+    nine dates.
+    """
     try:
         out = subprocess.run(
             ["git", "log", "-1", "--format=%cs", "--", source_path],
@@ -207,11 +201,14 @@ def build_dates():
     checkout.
     """
     dates = {route_path(url): last_modified(src) for _, src, url, _ in PAGES}
-    # Every course page renders from lib/courses.ts, so they share its date —
-    # the route file only holds the layout.
-    courses_date = last_modified(COURSES_TS)
-    for slug in course_slugs():
-        dates[f"/training/{slug}"] = courses_date
+    # One entry for the whole group. Every course page renders from
+    # lib/courses.ts and so shares its date — the route file only holds the
+    # layout — and pageDate() in lib/seo.tsx resolves "/training/<slug>" against
+    # this key. Writing it this way means the generator never has to know the
+    # slugs, which it previously learned by regex-parsing lib/courses.ts from
+    # Python: a match on a four-space indent that any reformat would have broken
+    # silently, dropping a page's date to "today" with no build error.
+    dates["/training/*"] = last_modified(COURSES_TS)
     target = ROOT / "lib" / "page-dates.json"
     target.write_text(json.dumps(dates, indent=2, sort_keys=True) + "\n")
     return len(dates)

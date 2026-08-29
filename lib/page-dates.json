@@ -7,11 +7,5 @@
   "/digital-marketing": "2026-08-24",
   "/privacy": "2026-08-24",
   "/training": "2026-08-24",
-  "/training/ansible": "2026-08-24",
-  "/training/aws-saa": "2026-08-24",
-  "/training/ccna": "2026-08-24",
-  "/training/gcp": "2026-08-24",
-  "/training/nvidia-agentic-ai": "2026-08-24",
-  "/training/rhce": "2026-08-24",
-  "/training/rhcsa": "2026-08-24"
+  "/training/*": "2026-08-24"
 }

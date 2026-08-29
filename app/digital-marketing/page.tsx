@@ -12,6 +12,7 @@ import {
   organizationNode,
   webSiteNode,
   webPageNode,
+  serviceNode,
   breadcrumbNode,
   itemListNode,
   faqNode,
@@ -92,26 +93,19 @@ const jsonLd = graph(
   organizationNode(),
   webSiteNode(),
   webPageNode({
-    ...SEO,
+    path: SEO.path,
     name: SEO.title,
     description: SERVICE_DESCRIPTION,
     aboutId: `${SITE}/digital-marketing#service`,
     hasBreadcrumb: true,
   }),
   breadcrumbNode(SEO.path, [{ name: "Digital Marketing", path: "/digital-marketing" }]),
-  {
-    "@type": "Service",
-    "@id": `${SITE}/digital-marketing#service`,
+  serviceNode({
+    path: "/digital-marketing",
     name: "Digital Marketing Agency",
     serviceType: "Digital marketing agency services",
-    url: `${SITE}/digital-marketing`,
     description: SERVICE_DESCRIPTION,
-    provider: { "@id": ORG_ID },
-    areaServed: [
-      { "@type": "AdministrativeArea", name: "Washington, D.C. metropolitan area" },
-      { "@type": "Country", name: "United States" },
-    ],
-  },
+  }),
   itemListNode(SEO.path, "Marketing services", SERVICE_NODES),
   faqNode(SEO.path, FAQS),
 );

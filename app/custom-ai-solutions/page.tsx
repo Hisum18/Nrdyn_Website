@@ -13,6 +13,7 @@ import {
   organizationNode,
   webSiteNode,
   webPageNode,
+  serviceNode,
   breadcrumbNode,
   itemListNode,
   faqNode,
@@ -162,26 +163,19 @@ const jsonLd = graph(
   organizationNode(),
   webSiteNode(),
   webPageNode({
-    ...SEO,
+    path: SEO.path,
     name: SEO.title,
     description: SERVICE_DESCRIPTION,
     aboutId: `${SITE}/custom-ai-solutions#service`,
     hasBreadcrumb: true,
   }),
   breadcrumbNode(SEO.path, [{ name: "Custom AI Solutions", path: "/custom-ai-solutions" }]),
-  {
-    "@type": "Service",
-    "@id": `${SITE}/custom-ai-solutions#service`,
+  serviceNode({
+    path: "/custom-ai-solutions",
     name: "Custom AI Solutions & Engineering",
     serviceType: "Custom AI agent development and AI infrastructure",
-    url: `${SITE}/custom-ai-solutions`,
     description: SERVICE_DESCRIPTION,
-    provider: { "@id": ORG_ID },
-    areaServed: [
-      { "@type": "AdministrativeArea", name: "Washington, D.C. metropolitan area" },
-      { "@type": "Country", name: "United States" },
-    ],
-  },
+  }),
   itemListNode(SEO.path, "Custom AI services", SERVICE_NODES),
   faqNode(SEO.path, FAQS),
 );

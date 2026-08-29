@@ -55,8 +55,9 @@ const jsonLd = graph(
   organizationNode(),
   webSiteNode(),
   webPageNode({
-    ...SEO,
+    path: SEO.path,
     name: SEO.title,
+    description: SEO.description,
     primaryImageId: `${SITE}/#logo`,
   }),
   faqNode(SEO.path, FAQS),

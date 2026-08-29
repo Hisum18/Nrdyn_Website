@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer";
 import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
 import { CourseGrid } from "@/components/training/course-grid";
-import { COURSES } from "@/lib/courses";
+import { COURSES, courseHref, courseSchemaNode } from "@/lib/courses";
 import { HeroBanner } from "@/components/ui/hero-banner";
 import { accentVars, accent2For } from "@/lib/theme";
 import { ProximityTable, ProximityRow } from "@/components/ui/proximity-table";
@@ -15,10 +15,10 @@ import {
   organizationNode,
   webSiteNode,
   webPageNode,
+  serviceNode,
   breadcrumbNode,
   itemListNode,
   faqNode,
-  ORG_ID,
   SITE,
 } from "@/lib/seo";
 
@@ -46,39 +46,15 @@ export const metadata = buildMetadata({
   ogImageAlt: "Nrdyn Training & Certifications",
 });
 
-/* Course nodes carry no `offers`. Google's Course Info enhancement requires
-   price and priceCurrency; there is no public pricing, and a priceless Offer
-   earns a "Missing field price" error rather than the enhancement — worse than
-   its absence. Without offers these stay fully eligible for the Course
-   carousel, which needs only name plus the description/provider/url already
-   here. The day real prices exist, adding offers here lights up all seven at
-   once. */
-const COURSE_NODES = COURSES.map((c) => ({
-  "@type": "Course",
-  name: c.detail?.schema.name ?? c.title,
-  description: c.detail?.schema.description ?? c.summary,
-  /* A course with its own page is named by that URL. Without one it falls back
-     to the anchor, which is what all seven used to do — and which asked Google
-     to treat seven fragments of a single URL as seven distinct courses. */
-  url: c.detail ? `${SITE}/training/${c.id}` : `${SITE}/training#${c.id}`,
-  provider: { "@id": ORG_ID },
-  ...(c.detail
-    ? {
-        hasCourseInstance: {
-          "@type": "CourseInstance",
-          courseMode: ["online", "onsite"],
-          courseWorkload: c.detail.schema.workload,
-        },
-      }
-    : {}),
-}));
+const COURSE_NODES = COURSES.map((c) => courseSchemaNode(c));
 
-/* `detail` is dropped here deliberately — see the note in course-grid.tsx.
-   Client-component props are serialised into this page's HTML, so handing over
-   the full Course objects would republish every child page's copy on the hub. */
+/* `detail` is dropped here deliberately: client-component props are serialised
+   into this page's HTML, so handing CourseGrid the full objects would republish
+   all seven child pages' copy — every objective and every FAQ — on the hub they
+   were split away from. */
 const COURSE_CARDS = COURSES.map(({ detail, ...c }) => ({
   ...c,
-  href: detail ? `/training/${c.id}` : undefined,
+  href: detail ? courseHref({ ...c, detail }) : undefined,
 }));
 
 const SERVICE_DESCRIPTION =
@@ -118,26 +94,19 @@ const jsonLd = graph(
   organizationNode(),
   webSiteNode(),
   webPageNode({
-    ...SEO,
+    path: SEO.path,
     name: SEO.title,
     description: SERVICE_DESCRIPTION,
     aboutId: `${SITE}/training#service`,
     hasBreadcrumb: true,
   }),
   breadcrumbNode(SEO.path, [{ name: "Training & Certifications", path: "/training" }]),
-  {
-    "@type": "Service",
-    "@id": `${SITE}/training#service`,
+  serviceNode({
+    path: "/training",
     name: "Training & Certifications",
     serviceType: "IT certification training",
-    url: `${SITE}/training`,
     description: SERVICE_DESCRIPTION,
-    provider: { "@id": ORG_ID },
-    areaServed: [
-      { "@type": "AdministrativeArea", name: "Washington, D.C. metropolitan area" },
-      { "@type": "Country", name: "United States" },
-    ],
-  },
+  }),
   itemListNode(SEO.path, "Certification courses", COURSE_NODES),
   faqNode(SEO.path, FAQS),
 );

@@ -93,7 +93,7 @@ const jsonLd = graph(
   organizationNode(),
   webSiteNode(),
   webPageNode({
-    ...SEO,
+    path: SEO.path,
     name: SEO.title,
     description: "Aldyn is AI software for IRS tax audits: AI case management, a cross-check that reviews a tax attorney's work, connected AI email across multiple inboxes, and deadlines auto-created from email on a tracking dashboard.",
     aboutId: `${SITE}/aldyn#software`,

@@ -17,7 +17,7 @@ export const metadata = buildMetadata({
   // Next emits its own <meta name="robots" content="noindex"> for not-found;
   // a string here produced a second, contradictory tag. `follow` is the
   // default, so standing down changes nothing a crawler sees.
-  robots: null,
+  noRobots: true,
   noCanonical: true,
 });
 
