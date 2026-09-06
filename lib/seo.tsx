@@ -133,7 +133,7 @@ export function organizationNode() {
     },
     image: { "@id": LOGO_ID },
     description:
-      "Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product.",
+      "Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and software products: Aldyn, Goaldyn, and Fasih.",
     foundingDate: "2024",
     email: "info@nrdyn.com",
     // A real place, not the unresolvable {"@type":"Place", name:"Worldwide"}
@@ -167,6 +167,7 @@ export function organizationNode() {
       "Digital Marketing",
       "SEO",
       "IRS Audit Software",
+      "iOS App Development",
     ],
     // Replaces `department` and `owns`, which were both type errors: department
     // expects an Organization but pointed at three Service nodes, and owns
@@ -207,8 +208,26 @@ export function organizationNode() {
           itemOffered: {
             "@type": "SoftwareApplication",
             name: "Aldyn",
-            url: `${SITE}/aldyn`,
+            url: `${SITE}/products`,
             applicationCategory: "BusinessApplication",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "SoftwareApplication",
+            name: "Goaldyn",
+            url: `${SITE}/products#goaldyn`,
+            applicationCategory: "ProductivityApplication",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "SoftwareApplication",
+            name: "Fasih",
+            url: `${SITE}/products#fasih`,
+            applicationCategory: "EducationalApplication",
           },
         },
       ],

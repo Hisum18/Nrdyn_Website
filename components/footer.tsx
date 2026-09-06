@@ -41,7 +41,7 @@ export function Footer({
           </svg>
           <p>
             Nrdyn is one company with four divisions: custom AI solutions, training
-            &amp; certifications, digital marketing, and the Aldyn software product.
+            &amp; certifications, digital marketing, and Aldyn, Goaldyn &amp; Fasih.
           </p>
         </div>
         <nav className="footer-col" aria-label="Divisions">
@@ -57,7 +57,7 @@ export function Footer({
               <Link href="/digital-marketing">Digital Marketing</Link>
             </li>
             <li>
-              <Link href="/aldyn">Aldyn</Link>
+              <Link href="/products">Products</Link>
             </li>
           </ul>
         </nav>

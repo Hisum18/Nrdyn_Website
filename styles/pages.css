@@ -594,6 +594,20 @@ a.stack-layer:hover {
   display: block;
 }
 
+/* Variant for full-device portrait screenshots (Goaldyn, Fasih) — unlike the
+   16:10 region crops above, these are whole-screen captures, so cropping them
+   the way .feature-vis--shot does would cut real UI off. Kept inside the base
+   .feature-vis pane (same 4:3 box, same radial-gradient ground) and contained
+   rather than covered, the way the original line-art SVGs sat in this box
+   before real screenshots existed — the box frames the phone; it doesn't fill
+   with it. */
+.feature-vis--phone img {
+  width: auto;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgb(0 0 0 / 0.35));
+}
+
 /* ─── Split hero: copy beside phones (Aldyn) ─── */
 /* The note above on .page-hero--focus::before explains why this hero runs one
    column: the open right half was left to the shader, with a radial settling it

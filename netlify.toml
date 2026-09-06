@@ -50,8 +50,24 @@
   force = true
 
 [[redirects]]
+  from = "/products.html"
+  to = "/products"
+  status = 301
+  force = true
+
+# /aldyn was its own page until the Products revamp folded it into /products
+# alongside Goaldyn and Fasih. Both the extensionless and .html forms of the
+# old URL redirect here rather than 404ing — it had been live and indexed for
+# weeks, so old links and cached search results still point at it.
+[[redirects]]
+  from = "/aldyn"
+  to = "/products"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/aldyn.html"
-  to = "/aldyn"
+  to = "/products"
   status = 301
   force = true
 

@@ -23,7 +23,7 @@ const ACCENT = "#C98A5E";
 const SEO = {
   title: "Nrdyn — Custom AI, Training, Marketing & Aldyn Software",
   description:
-    "One company, four divisions: custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and Aldyn IRS-audit software.",
+    "One company, four divisions: custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and Aldyn, Goaldyn & Fasih software.",
   path: "/",
 };
 
@@ -35,7 +35,7 @@ const SEO = {
 const FAQS = [
   {
     q: "What does Nrdyn do?",
-    a: "Nrdyn is one company with four divisions: custom AI solutions and engineering, AI/DevOps/cloud training and certifications, a digital marketing agency, and the Aldyn software product for IRS tax audits. It serves businesses that want AI, infrastructure, marketing, and software from a single accountable partner.",
+    a: "Nrdyn is one company with four divisions: custom AI solutions and engineering, AI/DevOps/cloud training and certifications, a digital marketing agency, and a growing set of software products — Aldyn for IRS tax audits, plus the free iOS apps Goaldyn and Fasih. It serves businesses that want AI, infrastructure, marketing, and software from a single accountable partner.",
   },
   {
     q: "What AI services does Nrdyn offer?",
@@ -48,6 +48,10 @@ const FAQS = [
   {
     q: "Who is Aldyn for?",
     a: "Aldyn is Nrdyn's software product for business owners facing IRS audits, and for the tax attorneys and firms who represent them. It manages audit cases, cross-checks attorney work, runs connected AI email, and auto-creates deadlines from incoming messages.",
+  },
+  {
+    q: "Does Nrdyn make any apps?",
+    a: "Yes — two, both free on the App Store. Goaldyn is a private task, habit, and focus planner that keeps everything on your iPhone with no account. Fasih is a Classical Arabic vocabulary trainer built on spaced repetition, fully offline.",
   },
 ];
 
@@ -66,9 +70,9 @@ const jsonLd = graph(
 export const metadata = buildMetadata({
   ...SEO,
   keywords:
-    "Nrdyn, custom AI solutions for business, enterprise AI consulting company, AI infrastructure company, agentic AI development company, AI training, digital marketing agency, Aldyn",
+    "Nrdyn, custom AI solutions for business, enterprise AI consulting company, AI infrastructure company, agentic AI development company, AI training, digital marketing agency, Aldyn, Goaldyn, Fasih",
   ogDescription:
-    "One company, four divisions: custom AI solutions, training & certifications, digital marketing, and the Aldyn IRS-audit software product.",
+    "One company, four divisions: custom AI solutions, training & certifications, digital marketing, and Aldyn, Goaldyn & Fasih.",
 });
 
 const COMPARE_ROWS: VersusRow[] = [
@@ -107,8 +111,8 @@ export default function HomePage() {
 
       <p className="sr-only">
         Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training
-        and certifications, digital marketing, and the Aldyn software product for IRS
-        tax audits. Contact info@nrdyn.com.
+        and certifications, digital marketing, and software products: Aldyn for IRS tax
+        audits, plus the free iOS apps Goaldyn and Fasih. Contact info@nrdyn.com.
       </p>
 
       <a href="#main" className="skip-link">
@@ -143,7 +147,8 @@ export default function HomePage() {
               <p className="lede hero-intro hero-intro-3">
                 Nrdyn is a technology company with four divisions: custom AI solutions
                 and engineering, AI &amp; DevOps training and certifications, a digital
-                marketing agency, and Aldyn, our AI software for IRS tax audits. One
+                marketing agency, and software products &mdash; Aldyn, our AI software
+                for IRS tax audits, plus the free iOS apps Goaldyn and Fasih. One
                 accountable partner for the work most companies juggle across four
                 vendors.
               </p>
@@ -217,8 +222,8 @@ export default function HomePage() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/aldyn">
-                      <span>Aldyn</span>
+                    <Link href="/products">
+                      <span>Products</span>
                       <em aria-hidden="true">→</em>
                     </Link>
                   </li>
@@ -338,11 +343,12 @@ export default function HomePage() {
               </span>
             </Link>
 
-            <Link href="/aldyn" className="division-card division-card--half reveal">
+            <Link href="/products" className="division-card division-card--half reveal">
               <CardGlow />
-              {/* Only Aldyn carries a mark. Three of the four divisions are
-                  services; this one is a product with an identity of its own,
-                  and the odd card out is the point. */}
+              {/* Only this division carries a mark. The other three are
+                  services; this one ships products with identities of their
+                  own, and the odd card out is the point. Aldyn's mark stands
+                  in for the division — it's the flagship of the three. */}
               {/* eslint-disable-next-line @next/next/no-img-element --
                   next/image optimizes nothing here: next.config sets
                   images.unoptimized for the static export, so it would add a
@@ -357,19 +363,19 @@ export default function HomePage() {
                 className="division-mark"
                 aria-hidden="true"
               />
-              <h3>Aldyn — IRS Audit Software</h3>
+              <h3>Products</h3>
               <p>
-                AI software for IRS tax audits: case management, attorney-work
-                cross-check, connected AI email, and automatic deadline tracking.
+                Aldyn, our AI audit software, plus two free iOS apps: Goaldyn for
+                tasks and habits, and Fasih for Classical Arabic vocabulary.
               </p>
               <div className="division-tags">
-                <span>Audit defense</span>
-                <span>AI email</span>
-                <span>Deadlines</span>
-                <span>SaaS</span>
+                <span>Aldyn</span>
+                <span>Goaldyn</span>
+                <span>Fasih</span>
+                <span>iOS + Web</span>
               </div>
               <span className="division-go">
-                Explore Aldyn <span className="arrow">→</span>
+                Explore Products <span className="arrow">→</span>
               </span>
             </Link>
           </div>

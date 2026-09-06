@@ -1,15 +1,15 @@
 # Nrdyn
 
-> Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product for IRS tax audits.
+> Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and software products: Aldyn, Goaldyn, and Fasih.
 
-Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Last updated: 2026-08-24. Contact: info@nrdyn.com · Website: https://nrdyn.com/
+Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Last updated: 2026-09-05. Contact: info@nrdyn.com · Website: https://nrdyn.com/
 
 The four divisions:
 
 1. **Custom AI Solutions & Engineering.** Builds custom AI agents and the infrastructure to run them: AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting. Agents are deployed on infrastructure Nrdyn secures end-to-end.
 2. **Training & Certifications.** An academy delivering hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud (ACE and PCA tracks), taught by working engineers.
 3. **Digital Marketing Agency.** Full-service growth: website design, SEO, PPC, social, content, email, branding, conversion optimization, analytics, and lead generation.
-4. **Aldyn (software product).** AI software for IRS tax audits: AI case management, a cross-check that reviews a tax attorney's work, connected AI email across multiple inboxes (auto-tagging, summarization, chat-with-your-inbox), and deadlines auto-created from emails on a tracking dashboard. Pricing is quote-based. Aldyn is software: Nrdyn is not a law firm, a certified public accountant, or an enrolled agent, and does not represent taxpayers before the IRS. Aldyn's summaries, document reviews, and cross-check findings are automated analyses for information only — not legal, tax, or accounting advice, and no substitute for professional representation. Auto-detected deadlines should be verified against the original notice.
+4. **Products.** Aldyn: AI software for IRS tax audits — AI case management, a cross-check that reviews a tax attorney's work, connected AI email across multiple inboxes (auto-tagging, summarization, chat-with-your-inbox), and deadlines auto-created from emails on a tracking dashboard. Pricing is quote-based. Aldyn is software: Nrdyn is not a law firm, a certified public accountant, or an enrolled agent, and does not represent taxpayers before the IRS. Aldyn's summaries, document reviews, and cross-check findings are automated analyses for information only — not legal, tax, or accounting advice, and no substitute for professional representation. Auto-detected deadlines should be verified against the original notice. Also two free iOS apps, unrelated to Aldyn and not covered by its disclaimer: Goaldyn, a private task, habit, and focus planner, and Fasih, a Classical Arabic vocabulary trainer built on spaced repetition. Both run fully on-device with no account.
 
 Why one company: Nrdyn removes the seams between vendors. The team that engineers a client's AI also secures the servers it runs on, trains their people, grows their pipeline, and ships the software they rely on. One brand, one standard.
 
@@ -20,7 +20,7 @@ Why one company: Nrdyn removes the seams between vendors. The team that engineer
 - [Custom AI Solutions & Engineering](https://nrdyn.com/custom-ai-solutions): Custom AI agent development, AI infrastructure, system engineering, network engineering, AI observability and telemetry, and cloud consulting.
 - [Training & Certifications](https://nrdyn.com/training): Hands-on certification training for RHCSA, RHCE, Red Hat Ansible, CCNA, NVIDIA-Certified Professional: Agentic AI (NCP-AAI), AWS Solutions Architect Associate, and GCP.
 - [Digital Marketing Agency](https://nrdyn.com/digital-marketing): Website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion rate optimization, analytics, and lead generation.
-- [Aldyn](https://nrdyn.com/aldyn): AI software for IRS tax audits — case management, attorney-work cross-check, connected multi-inbox AI email, and automatic deadline tracking. For business owners facing audits and the tax firms that represent them. Not legal, tax, or accounting advice; Nrdyn does not represent taxpayers before the IRS.
+- [Products](https://nrdyn.com/products): Aldyn (AI software for IRS tax audits — case management, attorney-work cross-check, connected multi-inbox AI email, automatic deadline tracking; not legal, tax, or accounting advice), plus the free iOS apps Goaldyn (tasks, habits, focus) and Fasih (Classical Arabic vocabulary, spaced repetition).
 
 ## Certification courses
 

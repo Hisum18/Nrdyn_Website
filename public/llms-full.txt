@@ -6,13 +6,13 @@
 ---
 
 Source: https://nrdyn.com/
-Last modified: 2026-08-27
+Last modified: 2026-08-29
 
-Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and the Aldyn software product for IRS tax audits. Contact info@nrdyn.com.
+Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and software products: Aldyn for IRS tax audits, plus the free iOS apps Goaldyn and Fasih. Contact info@nrdyn.com.
 Skip to content
 
 # Nrdyn builds AI, trains teams, grows brands & ships software.
-Nrdyn is a technology company with four divisions: custom AI solutions and engineering, AI & DevOps training and certifications, a digital marketing agency, and Aldyn, our AI software for IRS tax audits. One accountable partner for the work most companies juggle across four vendors.
+Nrdyn is a technology company with four divisions: custom AI solutions and engineering, AI & DevOps training and certifications, a digital marketing agency, and software products — Aldyn, our AI software for IRS tax audits, plus the free iOS apps Goaldyn and Fasih. One accountable partner for the work most companies juggle across four vendors.
 Explore the divisions Talk to us
 
 Four divisions
@@ -21,7 +21,7 @@ One accountable partner
 - Custom AI Solutions
 - Training & Certifications
 - Digital Marketing
-- Aldyn
+- Products
 
 Build Engineering
 
@@ -55,10 +55,10 @@ Full-service growth: website design, SEO, paid ads, social, content, email, bran
 SEO PPC Web design Content
 Explore Marketing
 
-### Aldyn — IRS Audit Software
-AI software for IRS tax audits: case management, attorney-work cross-check, connected AI email, and automatic deadline tracking.
-Audit defense AI email Deadlines SaaS
-Explore Aldyn
+### Products
+Aldyn, our AI audit software, plus two free iOS apps: Goaldyn for tasks and habits, and Fasih for Classical Arabic vocabulary.
+Aldyn Goaldyn Fasih iOS + Web
+Explore Products
 
 The seams between vendors are where projects fail.
 Most companies buy AI from one vendor, infrastructure from another, marketing from a third, and software off a shelf, then spend their energy managing the gaps. Nrdyn removes the seams. The team that engineers your AI also secures the servers it runs on, trains your people, grows your pipeline, and ships the products you rely on. One brand, one standard, one number to call.
@@ -89,13 +89,15 @@ FAQ
 
 ## Common questions
 
-What does Nrdyn do? Nrdyn is one company with four divisions: custom AI solutions and engineering, AI/DevOps/cloud training and certifications, a digital marketing agency, and the Aldyn software product for IRS tax audits. It serves businesses that want AI, infrastructure, marketing, and software from a single accountable partner.
+What does Nrdyn do? Nrdyn is one company with four divisions: custom AI solutions and engineering, AI/DevOps/cloud training and certifications, a digital marketing agency, and a growing set of software products — Aldyn for IRS tax audits, plus the free iOS apps Goaldyn and Fasih. It serves businesses that want AI, infrastructure, marketing, and software from a single accountable partner.
 
 What AI services does Nrdyn offer? Nrdyn builds custom AI agents and agentic AI systems, AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting. Agents run on infrastructure Nrdyn secures and monitors end to end.
 
 Does Nrdyn offer training and digital marketing? Yes. Nrdyn's academy delivers hands-on training and certification prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI, AWS Solutions Architect, and GCP. Its digital marketing division offers website design, SEO, PPC, social media, content, email, branding, and lead generation.
 
 Who is Aldyn for? Aldyn is Nrdyn's software product for business owners facing IRS audits, and for the tax attorneys and firms who represent them. It manages audit cases, cross-checks attorney work, runs connected AI email, and auto-creates deadlines from incoming messages.
+
+Does Nrdyn make any apps? Yes — two, both free on the App Store. Goaldyn is a private task, habit, and focus planner that keeps everything on your iPhone with no account. Fasih is a Classical Arabic vocabulary trainer built on spaced repetition, fully offline.
 
 ## One team for your whole stack
 Tell us what you're building, who you need to train, how you want to grow, or which audit you're fighting. We'll point you at the right division.
@@ -105,7 +107,7 @@ Or reach us directly at info@nrdyn.com
 ---
 
 Source: https://nrdyn.com/custom-ai-solutions
-Last modified: 2026-08-24
+Last modified: 2026-08-29
 
 Skip to content
 
@@ -190,7 +192,7 @@ Start a project Train your team
 ---
 
 Source: https://nrdyn.com/training
-Last modified: 2026-08-24
+Last modified: 2026-08-29
 
 Skip to content
 
@@ -280,7 +282,7 @@ Enroll now See AI services
 ---
 
 Source: https://nrdyn.com/digital-marketing
-Last modified: 2026-08-24
+Last modified: 2026-08-29
 
 Skip to content
 
@@ -367,10 +369,12 @@ Request a proposal Meet Aldyn
 
 ---
 
-Source: https://nrdyn.com/aldyn
-Last modified: 2026-08-27
+Source: https://nrdyn.com/products
+Last modified: 2026-09-05
 
 Skip to content
+
+Products
 
 # Aldyn: AI software for IRS tax audits.
 Aldyn is AI software that manages your IRS audit end to end: organising the case, cross-checking your tax attorney's work, running connected AI email across your inboxes, and creating deadlines automatically so nothing slips while the stakes are highest.
@@ -436,13 +440,63 @@ What does Aldyn's cross-check actually do? Aldyn cross-checks the documents and 
 
 What can Aldyn's AI do with my email? Aldyn connects multiple inboxes and applies AI to auto-tag and summarize messages, let you chat with your inbox to find anything instantly, and automatically extract dates to create deadlines on a tracking dashboard.
 
+iOS App · Free
+
+## Goaldyn
+
+A calm, private planner that brings tasks, habits, focus sessions, and goals into one place — everything stored on your iPhone.
+
+Tasks
+
+### Quick to add, easy to trust.
+Quick-add with natural language, or dictate a task with the voice button. Organize with lists, tags, priorities, and subtasks, and swipe to complete or delete.
+
+Habits
+
+### Streaks that actually hold you to it.
+Flexible schedules — daily, weekly, or specific days. Streaks and consistency stats over 7, 30, or 90 days, or all time, with a check-in from the app or a Home Screen widget.
+
+Focus
+
+### A Pomodoro timer that stays out of your way.
+A clean focus timer with short and long breaks, a live countdown in the Dynamic Island and on the Lock Screen, and sessions linked to a task or habit so your focus time adds up automatically.
+
+Platform: iOS 17+ Price: Free Privacy: No account, no ads, no tracking
+Get Goaldyn on the App Store
+
+iOS App · Free
+
+## Fasih
+
+Not a flashcard app — a Classical Arabic lexicon trainer. 1,107 fully-vocalized dictionary entries, scheduled on-device by spaced repetition.
+
+Daily review
+
+### A few minutes a day, on a schedule that forgives.
+Fasih is built on what memory research shows works: retrieval instead of rereading. An FSRS spaced-repetition engine brings each word back right before you would forget it, and a forgiving streak auto-freezes on missed days rather than punishing you.
+
+Dictionary depth
+
+### Every word is a full dictionary entry.
+Meanings, singular and plural, verb forms, transitivity, synonyms, antonyms, root letters, and usage notes, plus three original example sentences with full tashkeel and English translation — not a word-and-definition flashcard.
+
+Library
+
+### 1,100+ words across 21 everyday categories.
+Worship, family, essential verbs, nature, food, time, numbers, and more — each category studied independently. Import your own word lists from Excel and they become new categories with the same scheduling and practice.
+
+Platform: iOS 15+ Price: Free Privacy: 100% offline, no account
+Get Fasih on the App Store
+
+Does Nrdyn make any apps? Yes — two, both free on the App Store. Goaldyn is a private task, habit, and focus planner that keeps everything on your iPhone with no account. Fasih is a Classical Arabic vocabulary trainer built on spaced repetition, fully offline. Neither collects data or shows ads.
+
 ## See it on your own case
 Book a walkthrough and we'll show you how Aldyn organises a case, reads the correspondence, and tracks the dates.
 Get a demo Back to Nrdyn
 
 ## Legal
 
-Aldyn is software. Nrdyn is not a law firm, a certified public accountant, or an enrolled agent, and does not represent taxpayers before the Internal Revenue Service. Aldyn's summaries, document reviews, and cross-check findings are automated analyses provided for information only. They are not legal, tax, or accounting advice, they do not replace professional representation, and using Aldyn creates no attorney-client or practitioner-client relationship. Deadlines identified automatically from correspondence should always be verified against the original notice. Consult a qualified tax professional before acting on anything Aldyn reports.
+Aldyn is software. Nrdyn is not a law firm, a certified public accountant, or an enrolled agent, and does not represent taxpayers before the Internal Revenue Service. Aldyn's summaries, document reviews, and cross-check findings are automated analyses provided for information only. They are not legal, tax, or accounting advice, they do not replace professional representation, and using Aldyn creates no attorney-client or practitioner-client relationship. Deadlines identified automatically from correspondence should always be verified against the original notice. Consult a qualified tax professional before acting on anything Aldyn reports. Goaldyn and Fasih are separate, unrelated apps: general-purpose productivity and vocabulary tools, not audit or professional software, and this disclaimer does not apply to them.
 
 ---
 
@@ -477,10 +531,10 @@ Hands-on certification training across Red Hat, Cisco, NVIDIA, AWS, and Google C
 ### Digital Marketing
 Website design, SEO, paid ads, social, content, email, branding, conversion optimization, analytics, and lead generation — measured on pipeline rather than on impressions.
 
-- Product
+- Software
 
-### Aldyn
-Our software product: AI for IRS tax audits, covering case management, a cross-check of a tax attorney's work, connected AI email across multiple inboxes, and deadlines created automatically from correspondence.
+### Products
+Aldyn, AI software for IRS tax audits — case management, an attorney-work cross-check, connected AI email, and automatic deadlines. Plus two free iOS apps: Goaldyn, a task and habit planner, and Fasih, a Classical Arabic vocabulary trainer.
 
 The seams between vendors are where projects fail.
 Most companies buy AI from one vendor, infrastructure from another, marketing from a third, and software off a shelf, then spend their energy managing the gaps between them. Every handoff is a place for accountability to go missing. Nrdyn is organised the other way round: the team that engineers your AI also secures the servers it runs on, trains your people, grows your pipeline, and ships the products you rely on.
@@ -553,7 +607,7 @@ If this policy changes, we will update this page and its effective date.
 ---
 
 Source: https://nrdyn.com/training/ansible
-Last modified: 2026-08-24
+Last modified: 2026-08-29
 
 Skip to content
 
@@ -677,7 +731,7 @@ Enroll now Compare certifications
 ---
 
 Source: https://nrdyn.com/training/aws-saa
-Last modified: 2026-08-24
+Last modified: 2026-08-29
 
 Skip to content
 
@@ -796,7 +850,7 @@ Enroll now Compare certifications
 ---
 
 Source: https://nrdyn.com/training/ccna
-Last modified: 2026-08-24
+Last modified: 2026-08-29
 
 Skip to content
 
@@ -924,7 +978,7 @@ Enroll now Compare certifications
 ---
 
 Source: https://nrdyn.com/training/gcp
-Last modified: 2026-08-24
+Last modified: 2026-08-29
 
 Skip to content
 
@@ -1050,7 +1104,7 @@ Enroll now Compare certifications
 ---
 
 Source: https://nrdyn.com/training/nvidia-agentic-ai
-Last modified: 2026-08-24
+Last modified: 2026-08-29
 
 Skip to content
 
@@ -1173,7 +1227,7 @@ Enroll now Compare certifications
 ---
 
 Source: https://nrdyn.com/training/rhce
-Last modified: 2026-08-24
+Last modified: 2026-08-29
 
 Skip to content
 
@@ -1298,7 +1352,7 @@ Enroll now Compare certifications
 ---
 
 Source: https://nrdyn.com/training/rhcsa
-Last modified: 2026-08-24
+Last modified: 2026-08-29
 
 Skip to content
 

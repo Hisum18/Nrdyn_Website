@@ -24,7 +24,7 @@ const ACCENT = "#C98A5E";
 const SEO = {
   title: "About Nrdyn — One Company, Four Divisions in Annandale, VA",
   description:
-    "Nrdyn is one company with four divisions: custom AI solutions, certification training, digital marketing, and the Aldyn software product. Founded 2024.",
+    "Nrdyn is one company with four divisions: custom AI solutions, certification training, digital marketing, and software products. Founded 2024.",
   path: "/about",
 };
 
@@ -33,7 +33,7 @@ export const metadata = buildMetadata({
   keywords:
     "about Nrdyn, Nrdyn company, AI company Annandale Virginia, Northern Virginia AI consulting, Nrdyn divisions",
   ogDescription:
-    "One company with four divisions — custom AI, training, marketing, and Aldyn. Based in Annandale, Virginia.",
+    "One company with four divisions — custom AI, training, marketing, and software products. Based in Annandale, Virginia.",
   twitterTitle: "About Nrdyn",
   twitterDescription: "One company, four divisions. Based in Annandale, Virginia.",
 });
@@ -77,10 +77,10 @@ const DIVISIONS = [
     body: "Website design, SEO, paid ads, social, content, email, branding, conversion optimization, analytics, and lead generation — measured on pipeline rather than on impressions.",
   },
   {
-    id: "aldyn",
-    badge: "Product",
-    title: "Aldyn",
-    body: "Our software product: AI for IRS tax audits, covering case management, a cross-check of a tax attorney's work, connected AI email across multiple inboxes, and deadlines created automatically from correspondence.",
+    id: "products",
+    badge: "Software",
+    title: "Products",
+    body: "Aldyn, AI software for IRS tax audits — case management, an attorney-work cross-check, connected AI email, and automatic deadlines. Plus two free iOS apps: Goaldyn, a task and habit planner, and Fasih, a Classical Arabic vocabulary trainer.",
   },
 ];
 

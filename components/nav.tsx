@@ -10,7 +10,7 @@ const LINKS = [
   { label: "Custom AI", href: "/custom-ai-solutions" },
   { label: "Training", href: "/training" },
   { label: "Marketing", href: "/digital-marketing" },
-  { label: "Aldyn", href: "/aldyn" },
+  { label: "Products", href: "/products" },
 ];
 
 export function Nav({

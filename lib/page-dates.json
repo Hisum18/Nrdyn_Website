@@ -1,11 +1,11 @@
 {
-  "/": "2026-08-27",
+  "/": "2026-08-29",
   "/about": "2026-08-27",
-  "/aldyn": "2026-08-27",
   "/contact": "2026-08-24",
-  "/custom-ai-solutions": "2026-08-24",
-  "/digital-marketing": "2026-08-24",
+  "/custom-ai-solutions": "2026-08-29",
+  "/digital-marketing": "2026-08-29",
   "/privacy": "2026-08-24",
-  "/training": "2026-08-24",
-  "/training/*": "2026-08-24"
+  "/products": "2026-09-05",
+  "/training": "2026-08-29",
+  "/training/*": "2026-08-29"
 }
