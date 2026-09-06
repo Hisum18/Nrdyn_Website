@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
 
 export function Footer({
   showFaqLink = false,
@@ -11,34 +12,11 @@ export function Footer({
     <footer className="site-footer">
       <div className="footer-grid">
         <div className="footer-brand">
-          <svg
-            className="footer-mark"
-            viewBox="0 0 64 64"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <defs>
-              <linearGradient
-                id="footMark"
-                gradientUnits="userSpaceOnUse"
-                x1="20"
-                y1="6"
-                x2="44"
-                y2="58"
-              >
-                <stop offset="0" style={{ stopColor: "var(--accent,#C98A5E)" }} />
-                <stop offset="1" style={{ stopColor: "var(--accent-2,#8FA8C4)" }} />
-              </linearGradient>
-            </defs>
-            <path
-              d="M32 6 58 21v22L32 58 6 43V21z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="6"
-              strokeLinejoin="round"
-            />
-            <path d="M32 22 45 29.5v15L32 52l-13-7.5v-15z" fill="url(#footMark)" />
-          </svg>
+          {/* Same stale hexagon the homepage's "Four divisions" card carried —
+              see the note there. Replaced with the current mark for the same
+              reason: it inherits text colour instead of an accent gradient,
+              so it holds against every page's accent instead of just some. */}
+          <BrandMark className="footer-mark" />
           <p>
             Nrdyn is one company with four divisions: custom AI solutions, training
             &amp; certifications, digital marketing, and Aldyn, Goaldyn &amp; Fasih.
