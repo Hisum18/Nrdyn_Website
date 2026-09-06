@@ -710,6 +710,14 @@ a.stack-layer:hover {
     drop-shadow(0 0 1.5px rgb(255 255 255 / 0.2))
     drop-shadow(0 24px 42px rgb(0 0 0 / 0.6));
 }
+/* The laptop is a wider device on the same silhouette convention above, so it
+   needs its own width — matching the phones' width would render its screen
+   at a fraction of their size, since the frame is ~1.65:1 instead of tall and
+   narrow. Scaled so its screen reads at roughly the same visual weight as a
+   phone's, not so its width matches one. */
+.hero-phones-flat img.device-laptop {
+  width: clamp(190px, 21vw, 300px);
+}
 
 /* Three marks in the hero's badge chip in place of Aldyn's one. No overlap or
    ring treatment: Aldyn's mark is a raster crystal on a transparent ground and

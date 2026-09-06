@@ -253,13 +253,22 @@ export default function ProductsPage() {
           scrollCueHref="#features"
           scrollCueLabel="Scroll to Aldyn"
           media={
-            /* One phone per product, standing separately rather than fanned
-               and overlapped — three products shown as equals reads oddly if
-               one is still styled as the subject and two as its companions.
-               Left to right follows the page's own scroll order: Aldyn,
-               then Goaldyn, then Fasih.
+            /* Three products, standing separately rather than fanned and
+               overlapped — three products shown as equals reads oddly if one
+               is still styled as the subject and two as its companions. Left
+               to right follows the page's own scroll order: Aldyn, then
+               Goaldyn, then Fasih.
 
-               Alpha-cut phone frames, so drop-shadow follows each
+               Aldyn is the one exception to "phone": it's web software with
+               no mobile app, so showing it in a phone frame would claim a
+               product that doesn't exist. It gets a laptop frame instead —
+               same bezel color and cut-silhouette treatment as the phones,
+               just a wider device — built around the same mail-view
+               screenshot as the "Connected AI email" feature card, since it's
+               the one shot that shows the app's full sidebar-and-content
+               shell rather than a single panel.
+
+               Alpha-cut device frames, so drop-shadow follows each
                silhouette's rounded corners rather than boxing it. Decorative:
                the hero already states what these are in the h1 and lede, and
                the UI inside is far below reading size at this scale — so the
@@ -269,14 +278,18 @@ export default function ProductsPage() {
                eager, not lazy: they are above the fold, and lazy would let the
                hero paint with a hole in it. */
             <div className="hero-phones-flat">
-              {[
-                ["aldyn", "aldyn-phone-overview.webp"],
-                ["goaldyn", "goaldyn-phone-tasks.webp"],
-                ["fasih", "fasih-phone-today.webp"],
-              ].map(([key, file]) => (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img key={key} src={`/${file}`} alt="" width={295} height={620} />
-              ))}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/aldyn-laptop-overview.webp"
+                alt=""
+                width={1398}
+                height={852}
+                className="device-laptop"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/goaldyn-phone-tasks.webp" alt="" width={295} height={620} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/fasih-phone-today.webp" alt="" width={295} height={620} />
             </div>
           }
         />
