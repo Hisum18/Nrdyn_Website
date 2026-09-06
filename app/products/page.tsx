@@ -203,65 +203,75 @@ export default function ProductsPage() {
       <main id="main">
         <HeroBackground accent={ACCENT} accent2={accent2For(ACCENT)} />
 
-        {/* Unchanged from when this was the whole page: Aldyn is still this
-            division's flagship, and the hero's own phone screenshots are
-            Aldyn's screens specifically, so re-badging it as a generic
-            "products" hero would have meant showing the wrong app in it.
-            badgeLabel is the one addition — it tells a visitor arriving at
-            /products that Aldyn is the first of more than one thing here,
-            without changing what the hero actually says. */}
+        {/* Genuinely a "products" hero now, not Aldyn's with a label stuck on
+            it: the headline introduces all three by naming the company that
+            makes them rather than any one of them, the badge carries all
+            three icons, and the phones are three equals in a row rather than
+            one flagship with two companions either side of it. Aldyn keeps
+            first position in the reading order and the first section below
+            the fold — it's still the most substantial of the three — but
+            nothing about the hero's size or brightness singles it out
+            anymore. */}
         <HeroBanner
           badgeIcon={
-            /* eslint-disable-next-line @next/next/no-img-element --
-               next/image optimizes nothing here: next.config sets
-               images.unoptimized for the static export, so it would add a
-               component wrapper around a 44px decorative PNG and buy nothing.
-               Dimensions are set explicitly, which is the only thing
-               next/image would have contributed. */
-            <img
-              src="/aldyn-mark.webp"
-              alt=""
-              width={44}
-              height={44}
-              className="aldyn-mark"
-              aria-hidden="true"
-            />
+            /* Three marks, not one: Aldyn's own (a raster crystal, not an app
+               icon — it has no App Store listing) alongside Goaldyn's and
+               Fasih's real App Store icons. Left un-rounded/rounded to match
+               what each actually is, rather than forcing three different
+               kinds of asset into one uniform tile shape. */
+            <div className="products-badge-icons">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/aldyn-mark.webp" alt="" width={22} height={22} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/goaldyn-icon.webp"
+                alt=""
+                width={22}
+                height={22}
+                style={{ borderRadius: "22%" }}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/fasih-icon.webp"
+                alt=""
+                width={22}
+                height={22}
+                style={{ borderRadius: "22%" }}
+              />
+            </div>
           }
-          badgeLabel="Products"
           title={
             <>
-              Aldyn: <span className="accent">AI software</span> for IRS tax audits.
+              Products, made by <span className="accent">Nrdyn.</span>
             </>
           }
-          description="Aldyn is AI software that manages your IRS audit end to end: organising the case, cross-checking your tax attorney's work, running connected AI email across your inboxes, and creating deadlines automatically so nothing slips while the stakes are highest."
+          description="Nrdyn builds more than one thing. Aldyn is AI software for IRS tax audits; Goaldyn and Fasih are free iOS apps for tasks and habits, and for Classical Arabic vocabulary. All three below, starting with Aldyn."
           primaryText="Get a demo"
           primaryHref="/contact"
-          secondaryText="See features"
+          secondaryText="Explore all three"
           secondaryHref="#features"
           scrollCueHref="#features"
-          scrollCueLabel="Scroll to features"
+          scrollCueLabel="Scroll to Aldyn"
           media={
-            /* One phone per product now that this hero opens a page about
-               three of them, not one. Aldyn keeps the center slot — the
-               hero's own h1 and lede are still about Aldyn specifically, so
-               it stays the subject the cluster's size and brightness point
-               at; Goaldyn and Fasih take the two side slots, the same way a
-               real product family shot leads with its flagship.
+            /* One phone per product, standing separately rather than fanned
+               and overlapped — three products shown as equals reads oddly if
+               one is still styled as the subject and two as its companions.
+               Left to right follows the page's own scroll order: Aldyn,
+               then Goaldyn, then Fasih.
 
                Alpha-cut phone frames, so drop-shadow follows each
                silhouette's rounded corners rather than boxing it. Decorative:
-               the hero already states what the product is in the h1 and
-               lede, and the UI inside is far below reading size at this
-               scale — so the wrapper carries aria-hidden and these get empty
-               alt rather than three descriptions a screen reader would have
-               to sit through.
+               the hero already states what these are in the h1 and lede, and
+               the UI inside is far below reading size at this scale — so the
+               wrapper carries aria-hidden and these get empty alt rather than
+               three descriptions a screen reader would have to sit through.
 
                eager, not lazy: they are above the fold, and lazy would let the
                hero paint with a hole in it. */
-            <div className="hero-phones">
+            <div className="hero-phones-flat">
               {[
-                ["goaldyn", "goaldyn-phone-tasks.webp"],
                 ["aldyn", "aldyn-phone-overview.webp"],
+                ["goaldyn", "goaldyn-phone-tasks.webp"],
                 ["fasih", "fasih-phone-today.webp"],
               ].map(([key, file]) => (
                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -282,7 +292,6 @@ export default function ProductsPage() {
             <div className="feature-text">
               <div className="feature-eyebrow">Case management</div>
               <h3>Your entire IRS audit, in one managed case.</h3>
-              <p className="feature-lead">Aldyn turns a chaotic audit into a single managed case.</p>
               <p className="feature-body">
                 Documents, correspondence, and actions live in one place. Aldyn&apos;s
                 AI summarizes where the case stands, surfaces what the IRS is asking
@@ -318,10 +327,6 @@ export default function ProductsPage() {
             <div className="feature-text">
               <div className="feature-eyebrow">Attorney cross-check</div>
               <h3>An independent second read of your case file.</h3>
-              <p className="feature-lead">
-                Aldyn reads the work product on your case and surfaces what&apos;s
-                missing or inconsistent.
-              </p>
               <p className="feature-body">
                 Aldyn cross-checks filings and correspondence against the record, then
                 explains in plain language what it found: gaps, inconsistencies, and
@@ -347,7 +352,6 @@ export default function ProductsPage() {
             <div className="feature-text">
               <div className="feature-eyebrow">Connected AI email</div>
               <h3>Every inbox summarised, and searchable by chat.</h3>
-              <p className="feature-lead">Aldyn connects your inboxes and lets you chat with your email.</p>
               <p className="feature-body">
                 Connect multiple accounts and Aldyn auto-tags and summarizes every
                 message, then lets you chat with your inbox to find any document,
@@ -373,10 +377,6 @@ export default function ProductsPage() {
             <div className="feature-text">
               <div className="feature-eyebrow">Automatic deadlines</div>
               <h3>Deadlines created from your email, tracked for you.</h3>
-              <p className="feature-lead">
-                Aldyn reads incoming email and auto-creates deadlines on a tracking
-                dashboard.
-              </p>
               <p className="feature-body">
                 When the IRS or your attorney sets a date, Aldyn extracts it
                 automatically and publishes it to a deadline dashboard, with

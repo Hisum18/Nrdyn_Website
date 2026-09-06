@@ -6,7 +6,7 @@
 ---
 
 Source: https://nrdyn.com/
-Last modified: 2026-09-05
+Last modified: 2026-09-06
 
 Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and software products: Aldyn for IRS tax audits, plus the free iOS apps Goaldyn and Fasih. Contact info@nrdyn.com.
 Skip to content
@@ -374,36 +374,30 @@ Last modified: 2026-09-06
 
 Skip to content
 
-Products
-
-# Aldyn: AI software for IRS tax audits.
-Aldyn is AI software that manages your IRS audit end to end: organising the case, cross-checking your tax attorney's work, running connected AI email across your inboxes, and creating deadlines automatically so nothing slips while the stakes are highest.
-Get a demo See features
+# Products, made by Nrdyn.
+Nrdyn builds more than one thing. Aldyn is AI software for IRS tax audits; Goaldyn and Fasih are free iOS apps for tasks and habits, and for Classical Arabic vocabulary. All three below, starting with Aldyn.
+Get a demo Explore all three
 
 ## Aldyn features
 
 Case management
 
 ### Your entire IRS audit, in one managed case.
-Aldyn turns a chaotic audit into a single managed case.
 Documents, correspondence, and actions live in one place. Aldyn's AI summarizes where the case stands, surfaces what the IRS is asking for, and keeps a clear timeline, so you and your representation always know the next move.
 
 Attorney cross-check
 
 ### An independent second read of your case file.
-Aldyn reads the work product on your case and surfaces what's missing or inconsistent.
 Aldyn cross-checks filings and correspondence against the record, then explains in plain language what it found: gaps, inconsistencies, and questions worth raising. An independent second read of your own case file, so you can ask better questions of your representation.
 
 Connected AI email
 
 ### Every inbox summarised, and searchable by chat.
-Aldyn connects your inboxes and lets you chat with your email.
 Connect multiple accounts and Aldyn auto-tags and summarizes every message, then lets you chat with your inbox to find any document, date, or thread instantly, without digging back through months of audit correspondence.
 
 Automatic deadlines
 
 ### Deadlines created from your email, tracked for you.
-Aldyn reads incoming email and auto-creates deadlines on a tracking dashboard.
 When the IRS or your attorney sets a date, Aldyn extracts it automatically and publishes it to a deadline dashboard, with reminders, so a date buried in a thread doesn't slip past you. Always confirm extracted dates against the original notice.
 
 Why Aldyn
