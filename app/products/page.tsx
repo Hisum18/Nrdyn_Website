@@ -241,20 +241,28 @@ export default function ProductsPage() {
           scrollCueHref="#features"
           scrollCueLabel="Scroll to features"
           media={
-            /* Alpha-cut phone frames, so drop-shadow follows each silhouette's
-               rounded corners rather than boxing it. Decorative: the hero
-               already states what the product is in the h1 and lede, and the
-               UI inside is far below reading size at this scale — so the
-               wrapper carries aria-hidden and these get empty alt rather than
-               three descriptions a screen reader would have to sit through.
+            /* One phone per product now that this hero opens a page about
+               three of them, not one. Aldyn keeps the center slot — the
+               hero's own h1 and lede are still about Aldyn specifically, so
+               it stays the subject the cluster's size and brightness point
+               at; Goaldyn and Fasih take the two side slots, the same way a
+               real product family shot leads with its flagship.
+
+               Alpha-cut phone frames, so drop-shadow follows each
+               silhouette's rounded corners rather than boxing it. Decorative:
+               the hero already states what the product is in the h1 and
+               lede, and the UI inside is far below reading size at this
+               scale — so the wrapper carries aria-hidden and these get empty
+               alt rather than three descriptions a screen reader would have
+               to sit through.
 
                eager, not lazy: they are above the fold, and lazy would let the
                hero paint with a hole in it. */
             <div className="hero-phones">
               {[
-                ["overview", "aldyn-phone-overview.webp"],
-                ["deadlines", "aldyn-phone-deadlines.webp"],
-                ["mail", "aldyn-phone-mail.webp"],
+                ["goaldyn", "goaldyn-phone-tasks.webp"],
+                ["aldyn", "aldyn-phone-overview.webp"],
+                ["fasih", "fasih-phone-today.webp"],
               ].map(([key, file]) => (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img key={key} src={`/${file}`} alt="" width={295} height={620} />
@@ -435,10 +443,18 @@ export default function ProductsPage() {
 
         {/* Two more products, each an App Store listing rather than a service
             with its own demo — so the section is proportionate to that: one
-            intro paragraph, three real screenshots, a fact strip, and a link
-            to the actual listing. No comparison table and no dedicated FAQ,
-            because there is no competitor being displaced and nothing here
-            that the App Store page doesn't already answer. */}
+            intro paragraph, one compact card, a fact strip, and a link to the
+            actual listing. No comparison table and no dedicated FAQ, because
+            there is no competitor being displaced and nothing here that the
+            App Store page doesn't already answer.
+
+            Three feature cards apiece used to sit here — one full-width row
+            per screenshot. A whole-device portrait screenshot boxed at 88% of
+            a 4:3 pane left real empty margin either side of it, and three of
+            those in a row was most of this page's scroll. One card holding
+            all three features as a short list, with the phones themselves
+            doing the showing rather than a paragraph per screenshot, says the
+            same things in a fifth of the height. */}
         <section id="goaldyn" className="svc-section">
           <div className="section-head reveal" style={{ paddingLeft: 0, paddingRight: 0 }}>
             <div>
@@ -461,79 +477,47 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <div className="feature-list" style={{ padding: 0 }}>
-            <article className="feature-card reveal">
-              <CardGlow />
-              <div className="feature-text">
-                <div className="feature-eyebrow">Tasks</div>
-                <h3>Quick to add, easy to trust.</h3>
-                <p className="feature-body">
-                  Quick-add with natural language, or dictate a task with the voice
-                  button. Organize with lists, tags, priorities, and subtasks, and
-                  swipe to complete or delete.
-                </p>
+          <article className="feature-card reveal">
+            <CardGlow />
+            <div className="feature-text">
+              <div className="svc-body">
+                <ul>
+                  <li>
+                    <b>Tasks.</b> Quick-add with natural language or a voice button.
+                    Lists, tags, priorities, subtasks, and swipe to complete.
+                  </li>
+                  <li>
+                    <b>Habits.</b> Flexible schedules, streaks, and consistency stats
+                    over 7, 30, 90 days, or all time.
+                  </li>
+                  <li>
+                    <b>Focus.</b> A Pomodoro timer with a live countdown in the
+                    Dynamic Island and on the Lock Screen.
+                  </li>
+                </ul>
               </div>
-              <div className="feature-vis feature-vis--phone">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/goaldyn-shot-tasks.webp"
-                  alt="Goaldyn's task list, with quick-add, starred priorities, due dates, and a tab bar for Tasks, Habits, Calendar, Focus, and Progress."
-                  width={1284}
-                  height={2778}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </article>
-
-            <article className="feature-card reveal">
-              <CardGlow />
-              <div className="feature-text">
-                <div className="feature-eyebrow">Habits</div>
-                <h3>Streaks that actually hold you to it.</h3>
-                <p className="feature-body">
-                  Flexible schedules — daily, weekly, or specific days. Streaks and
-                  consistency stats over 7, 30, or 90 days, or all time, with a
-                  check-in from the app or a Home Screen widget.
-                </p>
-              </div>
-              <div className="feature-vis feature-vis--phone">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/goaldyn-shot-habits.webp"
-                  alt="Goaldyn's habits screen, showing today's completion and a weekly streak grid for three habits."
-                  width={1284}
-                  height={2778}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </article>
-
-            <article className="feature-card reveal">
-              <CardGlow />
-              <div className="feature-text">
-                <div className="feature-eyebrow">Focus</div>
-                <h3>A Pomodoro timer that stays out of your way.</h3>
-                <p className="feature-body">
-                  A clean focus timer with short and long breaks, a live countdown
-                  in the Dynamic Island and on the Lock Screen, and sessions linked
-                  to a task or habit so your focus time adds up automatically.
-                </p>
-              </div>
-              <div className="feature-vis feature-vis--phone">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/goaldyn-shot-focus.webp"
-                  alt="Goaldyn's focus timer mid-session, counting down from 25 minutes with pause, reset, and extend controls."
-                  width={1284}
-                  height={2778}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </article>
-          </div>
+            </div>
+            <div className="mini-phones">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/goaldyn-phone-habits.webp"
+                alt="Goaldyn's habits screen, showing today's completion and a weekly streak grid."
+                width={295}
+                height={620}
+                loading="lazy"
+                decoding="async"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/goaldyn-phone-focus.webp"
+                alt="Goaldyn's focus timer mid-session, counting down with pause, reset, and extend controls."
+                width={295}
+                height={620}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </article>
 
           <div className="cert-facts reveal">
             <span>
@@ -581,82 +565,49 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <div className="feature-list" style={{ padding: 0 }}>
-            <article className="feature-card reveal">
-              <CardGlow />
-              <div className="feature-text">
-                <div className="feature-eyebrow">Daily review</div>
-                <h3>A few minutes a day, on a schedule that forgives.</h3>
-                <p className="feature-body">
-                  Fasih is built on what memory research shows works: retrieval
-                  instead of rereading. An FSRS spaced-repetition engine brings each
-                  word back right before you would forget it, and a forgiving streak
-                  auto-freezes on missed days rather than punishing you.
-                </p>
+          <article className="feature-card reveal">
+            <CardGlow />
+            <div className="feature-text">
+              <div className="svc-body">
+                <ul>
+                  <li>
+                    <b>Daily review.</b> A few minutes a day, scheduled by FSRS
+                    spaced repetition. A forgiving streak auto-freezes on missed
+                    days instead of punishing you.
+                  </li>
+                  <li>
+                    <b>Full dictionary entries.</b> Meanings, plural/singular,
+                    verb forms, synonyms, antonyms, root letters, and three
+                    example sentences per word with tashkeel.
+                  </li>
+                  <li>
+                    <b>1,100+ words, 21 categories.</b> Worship, family, verbs,
+                    nature, food, and more. Import your own lists from Excel.
+                  </li>
+                </ul>
               </div>
-              <div className="feature-vis feature-vis--phone">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/fasih-shot-today.webp"
-                  alt="Fasih's Today screen: a 12-day streak, 14 cards due now, 4 new words available, and a Review 14 cards button."
-                  width={1284}
-                  height={2778}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </article>
-
-            <article className="feature-card reveal">
-              <CardGlow />
-              <div className="feature-text">
-                <div className="feature-eyebrow">Dictionary depth</div>
-                <h3>Every word is a full dictionary entry.</h3>
-                <p className="feature-body">
-                  Meanings, singular and plural, verb forms, transitivity, synonyms,
-                  antonyms, root letters, and usage notes, plus three original
-                  example sentences with full tashkeel and English translation —
-                  not a word-and-definition flashcard.
-                </p>
-              </div>
-              <div className="feature-vis feature-vis--phone">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/fasih-shot-dictionary.webp"
-                  alt="Fasih's dictionary entry for the word salah (prayer): its meanings, plural form, synonyms, root, and three example sentences with translations."
-                  width={1284}
-                  height={2778}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </article>
-
-            <article className="feature-card reveal">
-              <CardGlow />
-              <div className="feature-text">
-                <div className="feature-eyebrow">Library</div>
-                <h3>1,100+ words across 21 everyday categories.</h3>
-                <p className="feature-body">
-                  Worship, family, essential verbs, nature, food, time, numbers, and
-                  more — each category studied independently. Import your own word
-                  lists from Excel and they become new categories with the same
-                  scheduling and practice.
-                </p>
-              </div>
-              <div className="feature-vis feature-vis--phone">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/fasih-shot-library.webp"
-                  alt="Fasih's library screen listing categories with word counts, including Worship & Faith, Family & People, and Essential Verbs."
-                  width={1284}
-                  height={2778}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </article>
-          </div>
+            </div>
+            <div className="mini-phones">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/fasih-phone-dictionary.webp"
+                alt="Fasih's dictionary entry for the word salah (prayer): its meanings, plural form, synonyms, root, and example sentences with translations."
+                width={295}
+                height={620}
+                loading="lazy"
+                decoding="async"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/fasih-phone-library.webp"
+                alt="Fasih's library screen listing categories with word counts, including Worship & Faith and Essential Verbs."
+                width={295}
+                height={620}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </article>
 
           <div className="cert-facts reveal">
             <span>

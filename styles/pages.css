@@ -594,18 +594,31 @@ a.stack-layer:hover {
   display: block;
 }
 
-/* Variant for full-device portrait screenshots (Goaldyn, Fasih) — unlike the
-   16:10 region crops above, these are whole-screen captures, so cropping them
-   the way .feature-vis--shot does would cut real UI off. Kept inside the base
-   .feature-vis pane (same 4:3 box, same radial-gradient ground) and contained
-   rather than covered, the way the original line-art SVGs sat in this box
-   before real screenshots existed — the box frames the phone; it doesn't fill
-   with it. */
-.feature-vis--phone img {
-  width: auto;
-  height: 88%;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 40px rgb(0 0 0 / 0.35));
+/* Compact pair of phones for a feature card that shows two screenshots rather
+   than one long paragraph per screenshot (Goaldyn, Fasih) — the same
+   silhouette convention as .hero-phones (alpha-cut PNGs, drop-shadow tracing
+   the cutout), at a smaller scale for a half-width card column and without
+   the hero's halo glow or entrance animation, neither of which is worth
+   paying for below the fold. */
+.mini-phones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mini-phones img {
+  width: clamp(108px, 12.5vw, 152px);
+  height: auto;
+  position: relative;
+  filter: drop-shadow(0 14px 28px rgb(0 0 0 / 0.45));
+}
+.mini-phones img:first-child {
+  z-index: 1;
+  margin-right: clamp(-30px, -3.4vw, -22px);
+  transform: rotate(-5deg) translateY(10px);
+}
+.mini-phones img:last-child {
+  z-index: 2;
+  transform: rotate(4deg) translateY(-6px);
 }
 
 /* ─── Split hero: copy beside phones (Aldyn) ─── */
