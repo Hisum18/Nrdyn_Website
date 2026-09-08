@@ -519,12 +519,18 @@ a.stack-layer:hover {
 }
 
 /* ─── Feature rows (Aldyn) ─── */
+/* Bento, not four stacked full-width rows: the case-management card keeps
+   the original detailed treatment (it's the one worth reading in full), and
+   the other three become a row of compact tiles underneath — screenshot as
+   a thumbnail, caption below it, no full paragraph competing with a
+   third-width image for room. Same four cards, same screenshots, roughly
+   half the scroll height. */
 .feature-list {
   max-width: var(--max);
   margin: 0 auto;
   padding: 0 var(--pad) 88px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 .feature-card {
@@ -540,6 +546,30 @@ a.stack-layer:hover {
   box-shadow: var(--glass-edge), var(--glass-lift);
 }
 .feature-card:nth-child(even) .feature-vis { order: -1; }
+/* The lead tile spans the row Aldyn used to give every card; the other
+   three share the row below it, one column each. */
+.feature-list .feature-card:first-of-type {
+  grid-column: 1 / -1;
+}
+/* Compact tiles: a single column (image on top, so the screenshot reads as
+   a thumbnail rather than fighting a paragraph for a third of the width),
+   tighter padding and type to match the smaller frame. */
+.feature-list .feature-card:not(:first-of-type) {
+  grid-template-columns: 1fr;
+  gap: 18px;
+  padding: 28px;
+}
+.feature-list .feature-card:not(:first-of-type) .feature-vis { order: -1; }
+.feature-list .feature-card:not(:first-of-type) .feature-eyebrow { margin-bottom: 10px; }
+.feature-list .feature-card:not(:first-of-type) h3 {
+  font-size: 18px;
+  max-width: none;
+  margin-bottom: 8px;
+}
+.feature-list .feature-card:not(:first-of-type) p.feature-body {
+  font-size: 13.5px;
+  max-width: none;
+}
 .feature-eyebrow {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -636,7 +666,11 @@ a.stack-layer:hover {
      they had no reason to give up. */
   max-width: var(--max);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Slightly favors the media side over an even split. The copy never used
+     its full half anyway — the headline caps at 15ch and the lede at 44ch,
+     both well short of 0.9fr's width — so the extra tenth goes to the three
+     devices, which do use all the room they're given. */
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   column-gap: clamp(24px, 4vw, 64px);
   align-items: center;
 }
@@ -673,6 +707,15 @@ a.stack-layer:hover {
   justify-content: center;
   gap: clamp(16px, 2vw, 26px);
   position: relative;
+  /* Without this the row's own min-width is its content's intrinsic size, so
+     when the vw-scaled devices below want more room than .hero-media's grid
+     column actually has, the row doesn't shrink to fit — it overflows the
+     column and bleeds into the copy column beside it, since flex's default
+     automatic minimum size for image children is their content size, not
+     zero. min-width: 0 here (and on the images) lets flex-shrink do its job:
+     the clamp()s below are a ceiling the row grows toward when there's room,
+     not a size it forces regardless. */
+  min-width: 0;
 }
 /* The frames' bezels are near-black and the page ground is near-black, so the
    silhouettes had no edge to read against — the outermost phone simply
@@ -701,7 +744,8 @@ a.stack-layer:hover {
    phone gets the same size and the same rim-light/shadow stack — deliberately
    identical, where the fanned version varied both by position. */
 .hero-phones-flat img {
-  width: clamp(108px, 12.2vw, 168px);
+  width: clamp(126px, 14.5vw, 196px);
+  min-width: 0;
   height: auto;
   display: block;
   position: relative;
@@ -714,9 +758,10 @@ a.stack-layer:hover {
    needs its own width — matching the phones' width would render its screen
    at a fraction of their size, since the frame is ~1.65:1 instead of tall and
    narrow. Scaled so its screen reads at roughly the same visual weight as a
-   phone's, not so its width matches one. */
+   phone's, not so its width matches one. Same ratio to the phone width as
+   before (~1.79x) — larger overall, not reproportioned. */
 .hero-phones-flat img.device-laptop {
-  width: clamp(190px, 21vw, 300px);
+  width: clamp(226px, 26vw, 351px);
 }
 
 /* Three marks in the hero's badge chip in place of Aldyn's one. No overlap or
@@ -728,9 +773,15 @@ a.stack-layer:hover {
 .products-badge-icons {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
-.products-badge-icons img { display: block; }
+/* Sized up from the original 22px, which read as an afterthought next to the
+   headline — plus a shadow of their own, since the chip's translucent
+   background alone wasn't enough to make three small marks stand out. */
+.products-badge-icons img {
+  display: block;
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.45));
+}
 
 /* Below this the copy needs the full width, and three phones beside it would
    leave the headline at a handful of characters per line. The hero drops back
@@ -878,6 +929,7 @@ a.stack-layer:hover {
   .division-card--half { grid-column: auto; }
   .svc-row { grid-template-columns: 1fr; gap: 16px; }
   .course-grid { grid-template-columns: 1fr; }
+  .feature-list { grid-template-columns: 1fr; }
   .feature-card { grid-template-columns: 1fr; gap: 24px; padding: 32px; }
   .feature-card:nth-child(even) .feature-vis { order: 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }

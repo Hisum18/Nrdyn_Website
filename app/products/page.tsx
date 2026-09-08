@@ -221,21 +221,21 @@ export default function ProductsPage() {
                kinds of asset into one uniform tile shape. */
             <div className="products-badge-icons">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/aldyn-mark.webp" alt="" width={22} height={22} />
+              <img src="/aldyn-mark.webp" alt="" width={32} height={32} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/goaldyn-icon.webp"
                 alt=""
-                width={22}
-                height={22}
+                width={32}
+                height={32}
                 style={{ borderRadius: "22%" }}
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/fasih-icon.webp"
                 alt=""
-                width={22}
-                height={22}
+                width={32}
+                height={32}
                 style={{ borderRadius: "22%" }}
               />
             </div>
