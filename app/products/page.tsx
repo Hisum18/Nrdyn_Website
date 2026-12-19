@@ -82,7 +82,7 @@ const GOALDYN_NODE = {
   name: "Goaldyn",
   applicationCategory: "ProductivityApplication",
   operatingSystem: "iOS",
-  url: `${SITE}/products#goaldyn`,
+  url: "https://goaldyn.nrdyn.com/",
   downloadUrl: "https://apps.apple.com/us/app/goaldyn/id6793334193",
   publisher: { "@id": ORG_ID },
   description:
@@ -105,7 +105,7 @@ const FASIH_NODE = {
   alternateName: "Fasih: Memorize Classical Vocab",
   applicationCategory: "EducationalApplication",
   operatingSystem: "iOS",
-  url: `${SITE}/products#fasih`,
+  url: "https://fasih.nrdyn.com/",
   downloadUrl:
     "https://apps.apple.com/us/app/fasih-memorize-classical-vocab/id6793274429",
   publisher: { "@id": ORG_ID },
@@ -543,7 +543,7 @@ export default function ProductsPage() {
               <b>Privacy:</b> No account, no ads, no tracking
             </span>
           </div>
-          <p className="reveal" style={{ marginTop: 20 }}>
+          <p className="reveal" style={{ marginTop: 20, display: "flex", flexWrap: "wrap", gap: 12 }}>
             <a
               href="https://apps.apple.com/us/app/goaldyn/id6793334193"
               className="btn btn-primary"
@@ -551,6 +551,9 @@ export default function ProductsPage() {
               rel="noopener"
             >
               Get Goaldyn on the App Store <span className="arrow">→</span>
+            </a>
+            <a href="https://goaldyn.nrdyn.com/" className="btn btn-ghost">
+              Visit the Goaldyn site
             </a>
           </p>
         </section>
@@ -633,7 +636,7 @@ export default function ProductsPage() {
               <b>Privacy:</b> 100% offline, no account
             </span>
           </div>
-          <p className="reveal" style={{ marginTop: 20 }}>
+          <p className="reveal" style={{ marginTop: 20, display: "flex", flexWrap: "wrap", gap: 12 }}>
             <a
               href="https://apps.apple.com/us/app/fasih-memorize-classical-vocab/id6793274429"
               className="btn btn-primary"
@@ -641,6 +644,9 @@ export default function ProductsPage() {
               rel="noopener"
             >
               Get Fasih on the App Store <span className="arrow">→</span>
+            </a>
+            <a href="https://fasih.nrdyn.com/" className="btn btn-ghost">
+              Visit the Fasih site
             </a>
           </p>
         </section>
@@ -668,6 +674,9 @@ export default function ProductsPage() {
             <Link href="/contact" className="btn btn-primary">
               Get a demo <span className="arrow">→</span>
             </Link>
+            <a href="https://aldyn.nrdyn.com/" className="btn btn-ghost">
+              Visit the Aldyn site
+            </a>
             <Link href="/" className="btn btn-ghost">
               Back to Nrdyn
             </Link>
