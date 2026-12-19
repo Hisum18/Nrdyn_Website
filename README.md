@@ -51,6 +51,14 @@ The first `npm run dev` or `npm run build` writes `lib/page-dates.json`
 (git-ignored), which `lib/seo.tsx` imports. Until then, in a fresh clone, an
 editor or a bare `tsc` reports that file missing.
 
+Each site is its own Next project, so Next reads `.env` files from
+`sites/<id>/`, never from the repository root. To override one of the
+variables in `.env.example` locally, put it in `sites/<id>/.env.local` (one
+per site; git ignores it), or export it in the shell before `npm run dev` or
+`npm run build`. A `.env` or `.env.local` in the root is ignored. Netlify's
+environment variables are not affected: every build gets them as its process
+environment.
+
 ## Layout
 
 ```
@@ -117,11 +125,49 @@ Its links and addresses come out right because every link goes through
 - `absOn(business, path)`: the public address, the same in every build (used
   where a record must read the same everywhere, such as the Organization).
 
-So nrdyn.com comes out exactly as before, and on a hidden site, links to
-nrdyn.com pages and to other hidden businesses point at nrdyn.com.
+So nrdyn.com's pages keep the text, links, metadata, structured data, page
+dates and SEO files they had before the split. Two things did change there:
+the stylesheet has one small marker rule per folder of code (see Styles), and
+the scripts and data Next.js sends for client-side navigation carry the same
+links and words in a new shape. On a hidden site, links to nrdyn.com pages and
+to other hidden businesses point at nrdyn.com.
 
 nrdyn.com also serves a hidden site's `files/` (its pages use them). The build
 stops if two sources offer the same path with different contents.
+
+## Fields of lib/sites.json
+
+- `id`: the site's folder, `sites/<id>`, and the name the commands take
+  (`npm run build -- <id>`). Lowercase letters, digits and dashes, starting
+  with a letter. `apex` is nrdyn.com, and the code knows it by that id.
+- `name`: the site's name in `og:site_name`, in the WebSite record of its
+  structured data, and on the first line of a live site's `llms-full.txt`.
+- `alternateName` (optional): a second name for that WebSite record. Only
+  nrdyn.com has one, `NRDYN`.
+- `host`: the site's address, without `https://`. The checks keep a hidden
+  site's host, and any subdomain of it, out of every other site's files.
+- `netlifyProject`: the Netlify project that deploys the site. On Netlify the
+  build stops unless `SITE_NAME` is this name and `URL` is `https://<host>` or
+  `https://<netlifyProject>.netlify.app`.
+- `status`: `live` or `hidden` (see above).
+- `devPort`: the port `npm run dev -- <id>` serves on.
+- `menuLabel`, `footerLabel` (optional): the site's entry in the menu, and in
+  the footer's Divisions column, on every site, in the order of this list.
+  nrdyn.com has neither: the menu's Home entry and the footer's Company column
+  link to it. The entry links to the site's home through `siteHref`: for a live
+  site, `https://<host>/`; for a hidden one, its nrdyn.com address, the `from`
+  of its `legacy` entry whose `to` is `/`. If a hidden site with a label has no
+  such entry, `lib/site.ts` throws and the build of every other site stops. If
+  nrdyn.com has no page at that address (a borrowed one), nrdyn.com's link
+  check stops its build.
+- `legacy`: the site's old nrdyn.com paths, only ever added to. An entry is
+  one path, `{ "from": "/training", "to": "/" }`, or everything below one,
+  `{ "from": "/training/*", "to": "/:splat" }`. While the site is hidden,
+  nrdyn.com serves its pages there: a page's address is the `from` of the first
+  one-path entry whose `to` is the page's path, or else comes from the first
+  `/*` entry. Once the site is live, nrdyn.com forwards these paths to it (the
+  switch adds the forwards). The checks then require a page on the site for
+  every old path, and no page left on nrdyn.com at any of them.
 
 ## Adding a site
 
@@ -169,7 +215,8 @@ nrdyn.com then go to the new address automatically.
    `robots.txt` and `_headers`;
 6. `scripts/check.mjs <id>`: links, images and structured data resolve inside
    the site, canonical and noindex match the status, nothing links to a hidden
-   address (and a live site names none at all), every output file is
+   address or a subdomain of one (and a live site names none at all, not even
+   with its "/" or ":" escaped, as in a share link), every output file is
    accounted for, old addresses and forwards are consistent, Tailwind reads
    every file of code, every page has its git date, and the site's
    `netlify.toml` is complete. `npm run build:all` then type-checks every file
@@ -182,6 +229,16 @@ site gets its own project whose Package directory is `sites/<id>`, reading
 `sites/<id>/netlify.toml`. Each config's `ignore` rule skips a build when a
 push changes nothing that site is built from; nrdyn.com's lists all five site
 folders because it borrows from the hidden ones.
+
+Each new project (`nrdyn-ai`, `nrdyn-training`, `nrdyn-marketing`,
+`nrdyn-products`) must build from a branch that has its
+`sites/<id>/netlify.toml`, such as `main` once the site split is merged. Then
+its first build reads that file and runs `npm run build -- <id>`, and the
+project check in `scripts/build.mjs` makes sure it builds the right site. A
+project created against an older `main` has no such file to read: it builds
+and publishes a copy of nrdyn.com at `nrdyn-<id>.netlify.app`. If one was
+created earlier, check that its first deploy log shows the command
+`npm run build -- <id>`.
 
 Netlify adds its Next.js adapter to these projects by itself. It is not in
 `package.json`, so it is not pinned, and a build can pick up a newer version.
@@ -204,8 +261,11 @@ name. Each rule takes in one folder at every depth, in the form
 name, as in `../sites/*/app/**/*.{ts,tsx}`). The checks fail when a rule has
 another form (`../components/*.{ts,tsx}` stops at the first level, and
 Tailwind builds without a warning while the classes used only in a subfolder
-vanish), or when a file of code is in no rule. Each top folder of code also
-holds a marker class in a comment (for example
+vanish), or when a file of code is in no rule. A file of code directly in
+`sites/<id>/` or in the repository root is in none, since every rule names a
+folder: keep it in a scanned folder. Only config files such as
+`next.config.ts` and `eslint.config.mjs` stay there. Each top folder of code
+also holds a marker class in a comment (for example
 `[--nrdyn-scan-sites-apex-app:1]` in `sites/apex/app/layout.tsx`), and the
 checks fail when one is missing or did not reach the stylesheet, which proves
 Tailwind really reads each folder. So a new folder cannot silently lose its

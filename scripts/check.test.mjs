@@ -6,6 +6,7 @@
 //   node --test scripts/check.test.mjs      (part of npm run build:all)
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { SOURCE_SHEET, checkCross, checkSite, checkTailwindSources, codeFiles, markerName } from "./check.mjs";
@@ -20,6 +21,7 @@ const training = {
   status: "hidden", devPort: 3002,
   legacy: [{ from: "/training", to: "/" }, { from: "/training/*", to: "/:splat" }],
 };
+const ai = { id: "ai", name: "Nrdyn AI", host: "ai.nrdyn.com", netlifyProject: "nrdyn-ai", status: "hidden", devPort: 3001, legacy: [{ from: "/custom-ai-solutions", to: "/" }] };
 
 function page({ robots, canonical, links = [], images = [], jsonLd } = {}) {
   return [
@@ -259,10 +261,43 @@ test("the repository's own @source rules take in every file of code", () => {
     .map((f) => ({ file: `styles/${f}`, text: fs.readFileSync(path.join(ROOT, "styles", f), "utf8") }));
   const files = codeFiles();
   assert.ok(files.includes("components/ui/button.tsx") && files.includes("sites/training/app/[slug]/page.tsx"), files.join(", "));
-  assert.ok(!files.some((f) => /next\.config\.ts$|\.d\.ts$/.test(f)), "config and declaration files are not code a page renders");
+  assert.ok(!files.some((f) => /\.config\.(ts|mjs)$|\.d\.ts$/.test(f)), "config and declaration files are not code a page renders");
   const errors = [];
   checkTailwindSources({ styleSheets, codeFiles: files }, (m) => errors.push(m));
   assert.deepEqual(errors, []);
+});
+
+test("a file of code directly in the root or in sites/<id>/ is in no @source rule, and must move into a scanned folder", () => {
+  // A page can import such a file, so its class names count, but no rule of
+  // the form "../<folder>/**/*.{ts,tsx}" can take it in.
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "nrdyn-code-files-"));
+  try {
+    for (const rel of [
+      // left out: config files, declarations, and files that are not code
+      "eslint.config.mjs", "postcss.config.mjs", "next-env.d.ts", "tsconfig.json",
+      "sites/apex/next.config.ts", "sites/apex/next-env.d.ts", "sites/training/next.config.mjs", "sites/training/vitest.config.ts",
+      // code
+      "promo.tsx", "components/nav.tsx", "sites/apex/promo.tsx", "sites/apex/app/page.tsx", "sites/training/banner.jsx",
+    ]) {
+      fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+      fs.writeFileSync(path.join(root, rel), "");
+    }
+    const files = codeFiles(root);
+    assert.deepEqual(files, ["components/nav.tsx", "promo.tsx", "sites/apex/app/page.tsx", "sites/apex/promo.tsx", "sites/training/banner.jsx"]);
+    const styleSheets = [{ file: SOURCE_SHEET, text: '@source "../components/**/*.{ts,tsx}";\n@source "../sites/*/app/**/*.{ts,tsx}";' }];
+    const errors = [];
+    checkTailwindSources({ styleSheets, codeFiles: files }, (m) => errors.push(m));
+    const unread = "so Tailwind does not read its class names: move it into a scanned folder";
+    assert.deepEqual(errors, [
+      `promo.tsx: no @source rule in styles/globals.css takes in a file in the repository root, ${unread} (components/, sites/*/app/)`,
+      `sites/apex/promo.tsx: no @source rule in styles/globals.css takes in a file directly in sites/apex/, ${unread} (components/, sites/*/app/)`,
+      `sites/training/banner.jsx: no @source rule in styles/globals.css takes in a file directly in sites/training/, ${unread}`,
+    ]);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+  // and the whole site check stops on it
+  fails(liveCtx({ codeFiles: ["lib/site.ts", "sites/apex/promo.tsx"] }), /^sites\/apex\/promo\.tsx: no @source rule .* directly in sites\/apex\/, .* move it into a scanned folder \(lib\/\)$/);
 });
 
 test("netlify.toml: build-skip rule, 404 rules and .html forwards are required", () => {
@@ -327,10 +362,69 @@ test("a site's own check stops a link to, or any mention of, a hidden address", 
   const inScript = liveCtx({ files: new Set([...liveCtx().files, "_next/static/chunks/a.js"]), read: (rel) => (rel.endsWith(".js") ? 'x="https://training.nrdyn.com"' : liveCtx().read(rel)) });
   fails(inScript, /_next\/static\/chunks\/a\.js mentions training\.nrdyn\.com/);
   // a hidden site names its own address in its metadata, but no other hidden one
-  const ai = { id: "ai", name: "Nrdyn AI", host: "ai.nrdyn.com", netlifyProject: "nrdyn-ai", status: "hidden", devPort: 3001, legacy: [{ from: "/custom-ai-solutions", to: "/" }] };
   const h = hiddenCtx({ sites: [apex, training, ai] });
   assert.deepEqual(errorsOf(h), []);
   fails({ ...h, read: (rel) => (rel === "index.html" ? h.read(rel) + "ai.nrdyn.com" : h.read(rel)) }, /index\.html mentions ai\.nrdyn\.com/);
+});
+
+test('a hidden address whose "/" or ":" in front is escaped fails, and the problem shows how it is written', () => {
+  // a share link on nrdyn.com carries the address %-escaped in its query
+  const share = "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftraining.nrdyn.com%2Frhcsa";
+  const shared = liveCtx({ pages: { "about.html": page({ canonical: "https://nrdyn.com/about", links: [share] }) } });
+  assert.deepEqual(errorsOf(shared), ["about.html mentions training.nrdyn.com, which is hidden (found as %2Ftraining.nrdyn.com)"]);
+  // in lower case, and through the escapes of a script or of JSON
+  const inScript = (text) => {
+    const base = liveCtx();
+    return { ...base, files: new Set([...base.files, "_next/static/chunks/a.js"]), read: (rel) => (rel === "_next/static/chunks/a.js" ? text : base.read(rel)) };
+  };
+  for (const [text, form] of [
+    ['u="https%3a%2f%2ftraining.nrdyn.com"', "%2ftraining.nrdyn.com"],
+    ['u="https:\\u002F\\u002Ftraining.nrdyn.com"', "\\u002Ftraining.nrdyn.com"],
+    ['u="https:\\x2f\\x2ftraining.nrdyn.com"', "\\x2ftraining.nrdyn.com"],
+    ['{"url":"https:\\/\\/training.nrdyn.com\\/rhcsa"}', "\\/training.nrdyn.com"],
+  ]) {
+    assert.deepEqual(errorsOf(inScript(text)), [`_next/static/chunks/a.js mentions training.nrdyn.com, which is hidden (found as ${form})`], text);
+  }
+  // a hidden site names no other hidden address that way, but may name its own
+  const h = hiddenCtx({ sites: [apex, training, ai] });
+  const naming = (text) => ({ ...h, read: (rel) => (rel === "index.html" ? h.read(rel) + text : h.read(rel)) });
+  fails(naming("https%3A%2F%2Fai.nrdyn.com"), /^index\.html mentions ai\.nrdyn\.com, which is hidden \(found as %2Fai\.nrdyn\.com\)$/);
+  assert.deepEqual(errorsOf(naming("https%3A%2F%2Ftraining.nrdyn.com")), []);
+});
+
+test("a subdomain of a hidden address fails, as a link and as a mention", () => {
+  // no certificate either, and nrdyn.com's HSTS (includeSubDomains) covers it
+  const link = liveCtx({ pages: { "about.html": page({ canonical: "https://nrdyn.com/about", links: ["https://www.training.nrdyn.com/rhcsa"] }) } });
+  assert.deepEqual(errorsOf(link), [
+    "about.html: links to https://www.training.nrdyn.com/rhcsa, but www.training.nrdyn.com is a subdomain of training.nrdyn.com, which is hidden: nothing may link to it yet",
+    "about.html mentions training.nrdyn.com, which is hidden (found as www.training.nrdyn.com)",
+  ]);
+  // escaped and in capitals, in a payload
+  const base = liveCtx();
+  const payload = { ...base, files: new Set([...base.files, "about.txt"]), read: (rel) => (rel === "about.txt" ? '"href":"https%3A%2F%2FWWW.Training.NRDYN.com"' : base.read(rel)) };
+  assert.deepEqual(errorsOf(payload), ["about.txt mentions training.nrdyn.com, which is hidden (found as %2FWWW.Training.NRDYN.com)"]);
+  // a hidden site may not link to a subdomain of its own address either
+  const h = hiddenCtx();
+  const own = { ...h, read: (rel) => (rel === "index.html" ? page({ robots: "noindex", links: ["https://www.training.nrdyn.com/"] }) : h.read(rel)) };
+  fails(own, /^index\.html: links to https:\/\/www\.training\.nrdyn\.com\/, but www\.training\.nrdyn\.com is a subdomain of training\.nrdyn\.com, which is hidden/);
+});
+
+test("names that only end like a hidden address pass, and only the hidden address is reported", () => {
+  const nearMisses = [
+    // live addresses that nrdyn.com links to today
+    "https://aldyn.nrdyn.com/", "https://goaldyn.nrdyn.com/", "https://fasih.nrdyn.com/",
+    // longer names that end the same way are other addresses, escaped or not
+    "https://mytraining.nrdyn.com/", "https://my-training.nrdyn.com/", "https://openai.nrdyn.com/",
+    "https://x.com/share?u=https%3A%2F%2Fmy-training.nrdyn.com", "https://x.com/share?u=https:\\u002F\\u002Fopenai.nrdyn.com",
+    // an escape without its "%" or "\" is part of a longer name
+    "https://x.com/box2Ftraining.nrdyn.com", "https://x.com/u002Fai.nrdyn.com",
+  ];
+  const ctx = liveCtx({
+    sites: [apex, training, ai],
+    pages: { "about.html": page({ canonical: "https://nrdyn.com/about", links: [...nearMisses, "https://x.com/share?u=https%3A%2F%2Fai.nrdyn.com"] }) },
+    toml: tomlFor(apex, ["/", "/about", "/thanks"], { folders: ["sites/apex", "sites/training", "sites/ai"] }),
+  });
+  assert.deepEqual(errorsOf(ctx), ["about.html mentions ai.nrdyn.com, which is hidden (found as %2Fai.nrdyn.com)"]);
 });
 
 test("across sites: links land on real pages, and hidden addresses appear nowhere", () => {

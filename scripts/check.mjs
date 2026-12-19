@@ -18,13 +18,15 @@
  *   - every file in out/ comes from the site's public folder, from Next (pages,
  *     their RSC payloads, _next/) or from scripts/build-seo.py;
  *   - no page links to a hidden site's address, and no file of a live site
- *     names one at all (a hidden site may name its own, in its metadata);
+ *     names one at all (a hidden site may name its own, in its metadata),
+ *     nor a subdomain of one, nor one whose "/" or ":" in front is escaped;
  *   - every old nrdyn.com address that forwards to a live site has a page there;
  *   - no forward to another address starts from a page or file the site still has;
  *   - Tailwind reads every file of code: each @source rule in
  *     styles/globals.css takes in its folder at every depth, together they
- *     take in every file, and the marker class planted in each folder reached
- *     the built stylesheet;
+ *     take in every file (one directly in the root or in sites/<id>/, other
+ *     than a config file, is in none), and the marker class planted in each
+ *     folder reached the built stylesheet;
  *   - git supplied the date of every page;
  *   - the site's netlify.toml: publish folder, build command, build-skip rule,
  *     404 rules, a forced .html -> extensionless forward for every page, and
@@ -233,8 +235,14 @@ export function checkSite(ctx) {
           err(`${rel}: ${kind === "link" ? "links to" : "names"} ${value}, but ${u.host} is hidden: nothing may link to it yet (siteHref gives its nrdyn.com address)`);
         }
         crossRefs.push({ site: site.id, rel, kind, url: u.href });
-      } else if (image) {
-        err(`${rel}: image ${value} is on ${u.host}; the CSP (img-src 'self') only allows ${site.host}'s own files`);
+      } else {
+        if (image) err(`${rel}: image ${value} is on ${u.host}; the CSP (img-src 'self') only allows ${site.host}'s own files`);
+        // A subdomain of a hidden address (www.training.nrdyn.com) has no
+        // certificate either, and nrdyn.com's HSTS covers it too.
+        const under = sites.find((s) => s.status === "hidden" && u.host.endsWith(`.${s.host}`));
+        if (under) {
+          err(`${rel}: ${kind === "link" ? "links to" : "names"} ${value}, but ${u.host} is a subdomain of ${under.host}, which is hidden: nothing may link to it yet`);
+        }
       }
     };
     for (const [kind, value, image] of addressesOf(page)) check(kind, value, image);
@@ -275,18 +283,70 @@ export function checkSite(ctx) {
 
 /* Mentions anywhere in a site's output, not just links: a live site names no
    hidden address at all (nrdyn.com's HSTS covers every subdomain, and a hidden
-   one has no certificate yet), and a hidden site names no other hidden one. */
+   one has no certificate yet), and a hidden site names no other hidden one.
+   A subdomain of a hidden address counts (www.training.nrdyn.com), and so does
+   an address whose "/" or ":" in front is escaped, as in a share link's
+   ?url=https%3A%2F%2Ftraining.nrdyn.com: each file is read as it is, and with
+   those escapes decoded. A longer name that only ends the same way
+   (mytraining.nrdyn.com) is another address, and does not count. */
 function hiddenMentions({ site, sites, files, read }) {
   const found = [];
-  const forbidden = sites.filter((s) => s.status === "hidden" && s.id !== site.id);
+  const forbidden = sites
+    .filter((s) => s.status === "hidden" && s.id !== site.id)
+    .map((s) => ({ host: s.host, re: new RegExp(`(?<![a-z0-9-])${s.host.replace(/\./g, "\\.")}`, "gi") }));
   for (const rel of [...files].filter((f) => TEXT_FILE.test(f)).sort()) {
-    const text = read(rel);
-    for (const s of forbidden) {
-      const re = new RegExp(`(?<![a-z0-9.-])${s.host.replace(/\./g, "\\.")}`, "i");
-      if (re.test(text)) found.push(`${rel} mentions ${s.host}, which is hidden`);
+    const text = read(rel) ?? "";
+    const decoded = decodeSeparators(text);
+    for (const { host, re } of forbidden) {
+      const forms = new Map(); // where the host starts in the file -> how it is written there
+      for (const m of decoded.text.matchAll(re)) {
+        const start = nameStart(decoded.text, m.index);
+        const escape = decoded.escapes.get(start - 1) ?? "";
+        forms.set(decoded.rawIndex(m.index), escape + decoded.text.slice(start, m.index + m[0].length));
+      }
+      for (const m of text.matchAll(re)) {
+        if (!forms.has(m.index)) forms.set(m.index, text.slice(nameStart(text, m.index), m.index + m[0].length));
+      }
+      if (forms.size) found.push(`${rel} mentions ${host}, which is hidden (found as ${[...new Set(forms.values())].join(", ")})`);
     }
   }
   return found;
+}
+
+// What can stand for the "/" or ":" in front of an address: a %-escape (a
+// share link's ?url=https%3A%2F%2F...), or \u002F, \x2F or \/ in a script or
+// JSON. Hex digits in either case; JavaScript and JSON write only \u and \x.
+const ESCAPED_SEPARATOR = /%2[fF]|%3[aA]|\\u002[fF]|\\x2[fF]|\\\//g;
+
+/**
+ * text with those escapes decoded to "/" or ":", where each one was (index in
+ * the decoded text -> the escape as written), and a function that takes an
+ * index in the decoded text back to the text as read.
+ */
+function decodeSeparators(raw) {
+  const escapes = new Map();
+  let dropped = 0;
+  const text = raw.replace(ESCAPED_SEPARATOR, (escape, at) => {
+    escapes.set(at - dropped, escape);
+    dropped += escape.length - 1;
+    return /^%3a$/i.test(escape) ? ":" : "/";
+  });
+  const rawIndex = (i) => {
+    let shift = 0;
+    for (const [at, escape] of escapes) {
+      if (at >= i) break;
+      shift += escape.length - 1;
+    }
+    return i + shift;
+  };
+  return { text, escapes, rawIndex };
+}
+
+/** Where the name that ends with the host found at `at` starts: before its subdomain, if it has one. */
+function nameStart(text, at) {
+  let start = at;
+  while (start > 0 && at - start < 253 && /[a-z0-9.-]/i.test(text[start - 1])) start--;
+  return start;
 }
 
 function checkSeoFiles({ site, files, read }, err) {
@@ -476,6 +536,18 @@ export function checkTailwindSources({ styleSheets = [], codeFiles = [] }, err) 
   const missed = new Map(); // folder -> its files that no rule takes in
   for (const file of codeFiles) {
     if (scanned(file)) continue;
+    if (!markerFolderOf(file)) {
+      // directly in the repository root or in sites/<id>/, where no rule of
+      // the form above can look; a page may still import it
+      const where = file.includes("/") ? `directly in ${file.slice(0, file.lastIndexOf("/"))}/` : "in the repository root";
+      const ext = file.slice(file.lastIndexOf(".") + 1);
+      const folders = [...new Set(globs.filter((g) => g.exts.has(ext)).map((g) => `${g.dirs.join("/")}/`))];
+      err(
+        `${file}: no @source rule in ${SOURCE_SHEET} takes in a file ${where}, so Tailwind does not read its class names: ` +
+          `move it into a scanned folder${folders.length ? ` (${folders.join(", ")})` : ""}`,
+      );
+      continue;
+    }
     const dir = file.slice(0, file.lastIndexOf("/"));
     missed.set(dir, [...(missed.get(dir) ?? []), file.slice(dir.length + 1)]);
   }
@@ -606,44 +678,61 @@ export function checkCross(builds, sites) {
 // ─── Command line ───
 
 /**
- * Every file of code a site can compile, as paths relative to the repository,
- * at any depth: below every top-level folder except those that hold no page
- * code, and below every folder of sites/<id>/ except the generated ones and
- * files/. Files directly in the root or in sites/<id>/ are the projects' own
- * config (next.config.ts), and .d.ts files hold no class names.
+ * Every file of code a site can compile, as paths relative to the repository
+ * (`root`, for the tests): at any depth below every top-level folder except
+ * those that hold no page code, and below every folder of sites/<id>/ except
+ * the generated ones and files/; and the files directly in the root and in
+ * each sites/<id>/, since a page can import those too. Config files
+ * (next.config.*, *.config.{js,mjs,cjs,ts}, such as eslint.config.mjs) and
+ * .d.ts files (next-env.d.ts) hold no class names and are left out.
  */
-export function codeFiles() {
+export function codeFiles(root = ROOT) {
   const skipTop = new Set(["node_modules", "sites", "scripts", "tools", "styles", "public-shared"]);
   const skipSite = new Set(["out", ".next", "public", "files", "node_modules"]);
+  const isCode = (name) => /\.(tsx?|jsx?|mjs|cjs)$/.test(name) && !name.endsWith(".d.ts");
   const found = [];
   const add = (folder) => {
-    for (const f of listFiles(path.join(ROOT, folder))) {
-      if (/\.(tsx?|jsx?|mjs|cjs)$/.test(f) && !f.endsWith(".d.ts") && !/(^|\/)(node_modules|\.next|out|public)\//.test(f)) found.push(`${folder}/${f}`);
+    for (const f of listFiles(path.join(root, folder))) {
+      if (isCode(f) && !/(^|\/)(node_modules|\.next|out|public)\//.test(f)) found.push(`${folder}/${f}`);
     }
   };
-  for (const e of fs.readdirSync(ROOT, { withFileTypes: true })) {
+  const addLoose = (entries, folder) => {
+    for (const e of entries) {
+      if (e.isFile() && isCode(e.name) && !/^next\.config\.|\.config\.(js|mjs|cjs|ts)$/.test(e.name)) found.push(folder ? `${folder}/${e.name}` : e.name);
+    }
+  };
+  const top = fs.readdirSync(root, { withFileTypes: true });
+  addLoose(top, "");
+  for (const e of top) {
     if (e.isDirectory() && !skipTop.has(e.name) && !e.name.startsWith(".")) add(e.name);
   }
-  for (const s of fs.readdirSync(path.join(ROOT, "sites"), { withFileTypes: true })) {
+  for (const s of fs.readdirSync(path.join(root, "sites"), { withFileTypes: true })) {
     if (!s.isDirectory()) continue;
-    for (const e of fs.readdirSync(path.join(ROOT, "sites", s.name), { withFileTypes: true })) {
+    const entries = fs.readdirSync(path.join(root, "sites", s.name), { withFileTypes: true });
+    addLoose(entries, `sites/${s.name}`);
+    for (const e of entries) {
       if (e.isDirectory() && !skipSite.has(e.name) && !e.name.startsWith(".")) add(`sites/${s.name}/${e.name}`);
     }
   }
   return found.sort();
 }
 
-/** The folder whose marker covers a file of code: its top-level folder, or sites/<id>/<folder>. */
+/**
+ * The folder whose marker covers a file of code: its top-level folder, or
+ * sites/<id>/<folder>. Null for a file directly in the root or in sites/<id>/,
+ * which is in no such folder (checkTailwindSources reports it).
+ */
 function markerFolderOf(file) {
   const parts = file.split("/");
-  return (parts[0] === "sites" ? parts.slice(0, 3) : parts.slice(0, 1)).join("/");
+  const depth = parts[0] === "sites" ? 3 : 1;
+  return parts.length > depth ? parts.slice(0, depth).join("/") : null;
 }
 
 function plantedMarkers(files) {
   const planted = new Set();
   for (const file of files) {
     const folder = markerFolderOf(file);
-    if (!planted.has(folder) && fs.readFileSync(path.join(ROOT, file), "utf8").includes(`[${markerName(folder)}:1]`)) planted.add(folder);
+    if (folder && !planted.has(folder) && fs.readFileSync(path.join(ROOT, file), "utf8").includes(`[${markerName(folder)}:1]`)) planted.add(folder);
   }
   return planted;
 }
@@ -678,7 +767,7 @@ function checkBuiltSite(id) {
     publicFiles: new Set(listFiles(path.join(siteDir(id), "public"))),
     styleSheets: styleSheets(),
     codeFiles: code,
-    markerFolders: [...new Set(code.map(markerFolderOf))].sort(),
+    markerFolders: [...new Set(code.map(markerFolderOf).filter(Boolean))].sort(),
     plantedMarkers: plantedMarkers(code),
   };
   return { ...build, ...checkSite(ctx) };
