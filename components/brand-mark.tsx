@@ -38,7 +38,7 @@ const RAW = '<mask id="nrdyn-mark" maskUnits="userSpaceOnUse" x="325" y="156" wi
 export function BrandMark({ className }: { className?: string }) {
   /* The mask id was a hardcoded literal until this component was used more
      than once per page (nav, plus the two spots that used to carry a stale
-     hexagon — see app/page.tsx and components/footer.tsx). Two
+     hexagon — see sites/apex/app/page.tsx and components/footer.tsx). Two
      <mask id="nrdyn-mark"> elements in one document is invalid SVG, and which
      one a mask="url(#nrdyn-mark)" resolves against is left to the browser —
      harmless only because every instance defines an identical mask. useId

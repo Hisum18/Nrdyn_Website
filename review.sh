@@ -82,6 +82,11 @@ if [ "$AHEAD" -gt 0 ]; then
   # the deploy succeeds at all.
   head_ "Pushing would deploy nrdyn.com"
   printf "  build: %s\n" "$(grep -m1 'command *=' netlify.toml 2>/dev/null | sed 's/.*= *//' || echo '(netlify.toml not found)')"
+  # The other sites deploy from their own Netlify projects, each reading
+  # sites/<id>/netlify.toml, once those projects exist.
+  for t in sites/*/netlify.toml; do
+    [ -f "$t" ] && printf "  %sand, from %s: %s%s\n" "$DIM" "$t" "$(grep -m1 'command *=' "$t" | sed 's/.*= *//')" "$O"
+  done
   printf "  %spush with:%s git push origin %s\n" "$DIM" "$O" "$BRANCH"
 else
   printf "%snothing to push%s\n" "$GRN" "$O"
@@ -92,8 +97,10 @@ head_ "Pre-push checks"
 UNTRACKED=$(git ls-files --others --exclude-standard | wc -l | tr -d ' ')
 [ "$UNTRACKED" -gt 0 ] && printf "  %s· %s untracked file(s) — not in any commit%s\n" "$YEL" "$UNTRACKED" "$O" || true
 # Committing build output would fight the Netlify build rather than help it.
-git diff --name-only "$RANGE" 2>/dev/null | grep -qE '^(out|\.next)/' \
-  && printf "  %s· build output is staged for push — out/ and .next/ should stay ignored%s\n" "$RED" "$O" || true
+# Each site (sites/<id>) has its own out/ and .next/, and a generated public/.
+# Deletions do not count: removing such a file from git is the cure, not the problem.
+git diff --name-only --diff-filter=d "$RANGE" 2>/dev/null | grep -qE '^(sites/[^/]+/)?(out|\.next|public)/|^lib/page-dates\.json$' \
+  && printf "  %s· build output is staged for push — out/, .next/ and the generated public/ should stay ignored%s\n" "$RED" "$O" || true
 # Anything that looks like a credential.
 if git diff "$RANGE" 2>/dev/null | grep -qiE '^\+.*(nfp_[A-Za-z0-9]{20,}|api[_-]?key *= *["'"'"'][^"'"'"']{16,})'; then
   printf "  %s· a line in this diff looks like a token or API key — check before pushing%s\n" "$RED" "$O"

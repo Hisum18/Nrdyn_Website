@@ -6,6 +6,30 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "ai-site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "ai"],
+      "port": 3001
+    },
+    {
+      "name": "training-site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "training"],
+      "port": 3002
+    },
+    {
+      "name": "marketing-site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "marketing"],
+      "port": 3003
+    },
+    {
+      "name": "products-site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "products"],
+      "port": 3004
     }
   ]
 }

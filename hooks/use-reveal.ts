@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+// Tailwind scan marker for hooks/ (checked by scripts/check.mjs): [--nrdyn-scan-hooks:1]
+
 /** Fades in .reveal/.rise elements as they enter the viewport. */
 export function useReveal() {
   useEffect(() => {

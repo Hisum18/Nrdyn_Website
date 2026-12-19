@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
+import { SITES, siteHref } from "@/lib/site";
 
 export function Footer({
   showFaqLink = false,
@@ -25,28 +26,21 @@ export function Footer({
         <nav className="footer-col" aria-label="Divisions">
           <h3>Divisions</h3>
           <ul>
-            <li>
-              <Link href="/custom-ai-solutions">Custom AI Solutions</Link>
-            </li>
-            <li>
-              <Link href="/training">Training &amp; Certifications</Link>
-            </li>
-            <li>
-              <Link href="/digital-marketing">Digital Marketing</Link>
-            </li>
-            <li>
-              <Link href="/products">Products</Link>
-            </li>
+            {SITES.filter((site) => site.footerLabel).map((site) => (
+              <li key={site.id}>
+                <Link href={siteHref(site.id, "/")}>{site.footerLabel}</Link>
+              </li>
+            ))}
           </ul>
         </nav>
         <nav className="footer-col" aria-label="Company">
           <h3>Company</h3>
           <ul>
             <li>
-              <Link href="/">Home</Link>
+              <Link href={siteHref("apex", "/")}>Home</Link>
             </li>
             <li>
-              <Link href="/about">About</Link>
+              <Link href={siteHref("apex", "/about")}>About</Link>
             </li>
             {showFaqLink && (
               <li>
@@ -54,10 +48,10 @@ export function Footer({
               </li>
             )}
             <li>
-              <Link href="/contact">Contact</Link>
+              <Link href={siteHref("apex", "/contact")}>Contact</Link>
             </li>
             <li>
-              <Link href="/privacy">Privacy</Link>
+              <Link href={siteHref("apex", "/privacy")}>Privacy</Link>
             </li>
           </ul>
         </nav>

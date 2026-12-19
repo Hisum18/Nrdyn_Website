@@ -111,7 +111,7 @@
 
 /* ─── Aldyn product mark ─── */
 /* Raster, not vector — the source is a PNG render with no SVG master, so it
-   can't take currentColor and can't be tinted. Sized down to 256px in public/
+   can't take currentColor and can't be tinted. Sized down to 256px in public-shared/
    from a 500px original; at these display sizes that still covers 3x. */
 .aldyn-mark {
   width: 44px;
