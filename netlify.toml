@@ -23,6 +23,11 @@
 [build.processing]
   skip_processing = true
 
+# TEMPORARY, removed before merging: deploy previews also record the build
+# machine's versions in /__build-info.txt. See scripts/build-info.sh.
+[context.deploy-preview]
+  command = "npm run build && python3 build-seo.py && sh scripts/build-info.sh"
+
 # ─── Netlify's own addresses → nrdyn.com ───
 # nrdyn.netlify.app and main--nrdyn.netlify.app served a full public copy of
 # the site. These come first because the first matching rule wins. Deploy
