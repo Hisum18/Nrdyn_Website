@@ -269,7 +269,7 @@ export default function DigitalMarketingPage() {
             <Link href="/contact" className="btn btn-primary">
               Request a proposal <span className="arrow">→</span>
             </Link>
-            <Link href="/aldyn" className="btn btn-ghost">
+            <Link href="/products" className="btn btn-ghost">
               Meet Aldyn
             </Link>
           </div>

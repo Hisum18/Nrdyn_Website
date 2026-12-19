@@ -123,7 +123,10 @@ export default function ContactPage() {
               </div>
               <div>
                 <label htmlFor="cf-interest">I&apos;m interested in</label>
-                <select id="cf-interest" name="interest">
+                <select id="cf-interest" name="interest" required defaultValue="">
+                  <option value="" disabled>
+                    Choose one
+                  </option>
                   <option>Custom AI Solutions</option>
                   <option>Training &amp; Certifications</option>
                   <option>Digital Marketing</option>

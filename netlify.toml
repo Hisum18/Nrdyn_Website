@@ -23,6 +23,23 @@
 [build.processing]
   skip_processing = true
 
+# ─── Netlify's own addresses → nrdyn.com ───
+# nrdyn.netlify.app and main--nrdyn.netlify.app served a full public copy of
+# the site. These come first because the first matching rule wins. Deploy
+# previews and deploy permalinks have other hostnames and still open.
+
+[[redirects]]
+  from = "https://nrdyn.netlify.app/*"
+  to = "https://nrdyn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://main--nrdyn.netlify.app/*"
+  to = "https://nrdyn.com/:splat"
+  status = 301
+  force = true
+
 # ─── Canonical URL form: .html → extensionless ───
 
 [[redirects]]
