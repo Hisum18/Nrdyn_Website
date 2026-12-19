@@ -1,0 +1,75 @@
+# Deploy config for marketing.nrdyn.com (Netlify project "nrdyn-marketing"; site "marketing" in
+# lib/sites.json). Netlify reads this file because the project's Package
+# directory is sites/marketing. Its Base directory is empty, so the build runs at
+# the repository root and every path here is relative to the root.
+#
+# The site is hidden: it builds and deploys, but every page says noindex, the
+# build adds an X-Robots-Tag: noindex header, and nothing links to it.
+# nrdyn.com serves the same pages at their old addresses (/digital-marketing...)
+# until the switch makes this site live.
+
+# `ignore` skips the build when a push changes nothing this site is built
+# from: shared code and top-level files rebuild it, Markdown files, .github
+# and .claude do not, and of sites/ only this site's own folder counts.
+[build]
+  command = "npm run build -- marketing"
+  publish = "sites/marketing/out"
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)sites' ':(exclude).github' ':(exclude).claude' ':(exclude)*.md' && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- sites/marketing || false"
+
+[build.processing]
+  skip_processing = true
+
+# ─── Not-found addresses ───
+# As on nrdyn.com: the not-found page is built as 404.html and _not-found.html,
+# and these make /404 and /_not-found answer 404 rather than 200.
+
+[[redirects]]
+  from = "/404"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_not-found"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# ─── Canonical URL form: .html → extensionless ───
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+# ─── Headers ───
+# script-src 'self' covers Next's own bundle. The two cloudflareinsights hosts
+# are the only third party on the site: static.cloudflareinsights.com serves
+# the analytics beacon and cloudflareinsights.com receives its measurements.
+# They are separate hostnames, so both directives are required — with only the
+# script-src entry the beacon loads and then fails silently on every send.
+#
+# Fonts are self-hosted via next/font (built into the bundle at
+# build time), so there's no runtime request to Google's font CDN and no
+# font-src/style-src exception needed for it. The hero background is a WebGL
+# shader (@paper-design/shaders-react) rendered from the bundle, not an
+# external image, so img-src stays at 'self' data:.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+
+# Next content-hashes everything under this path, so a changed file is a
+# changed URL and the old one can be cached forever. /vendor/* used to hold a
+# version-pinned Three.js; that was removed long ago and the rule had been
+# matching nothing since.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

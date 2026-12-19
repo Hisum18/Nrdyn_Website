@@ -1,4 +1,6 @@
-# Deploy config for nrdyn.com.
+# Deploy config for nrdyn.com (Netlify project "nrdyn"; site "apex" in
+# lib/sites.json, built from sites/apex). The other sites each have their own
+# netlify.toml in sites/<id>/, which their Netlify projects read.
 #
 # The canonical URL for every page is extensionless (/training, not
 # /training.html). That form has to actually resolve, or every canonical and
@@ -16,9 +18,17 @@
 # `next dev` resolves extensionless paths the same way, so local dev and
 # production agree on what a URL means.
 
+# `ignore` skips the build when a push changes nothing nrdyn.com is built
+# from: shared code and top-level files rebuild it, Markdown files, .github
+# and .claude do not, and of sites/ only the folders listed at the end count.
+# nrdyn.com borrows the pages of every hidden site, so all five are listed
+# while those sites are hidden. With no cached commit (a first build) or an
+# unknown one, it builds. scripts/check.mjs fails the build if a hidden site's
+# folder is missing from the list.
 [build]
-  command = "npm run build && python3 build-seo.py"
-  publish = "out"
+  command = "npm run build"
+  publish = "sites/apex/out"
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)sites' ':(exclude).github' ':(exclude).claude' ':(exclude)*.md' && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- sites/apex sites/ai sites/training sites/marketing sites/products || false"
 
 [build.processing]
   skip_processing = true
@@ -155,6 +165,25 @@
   from = "/training/gcp.html"
   to = "/training/gcp"
   status = 301
+  force = true
+
+# ─── Not-found addresses ───
+# The not-found page is built as 404.html and _not-found.html, so /404 and
+# /_not-found used to answer 200 with it. These make them answer 404, like any
+# address that does not exist. Netlify documents 404 rules for paths with no
+# file; forcing one over an existing file is undocumented, so if the deploy
+# preview shows them misbehaving, drop them.
+
+[[redirects]]
+  from = "/404"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_not-found"
+  to = "/404.html"
+  status = 404
   force = true
 
 # ─── Headers ───

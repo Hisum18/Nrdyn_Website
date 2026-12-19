@@ -1,0 +1,69 @@
+{
+  "$comment": "The one list of sites this repository builds, one per address. Read by lib/site.ts (links, menu, footer, SEO), scripts/*.mjs and scripts/build-seo.py; README.md explains every field. status: live = served and indexed on its own address. hidden = built and deployable on its own address, but noindex on every page and linked from nowhere, while nrdyn.com keeps serving its pages at their old addresses by borrowing them (sites/apex/app/...). legacy: the old nrdyn.com paths of a site's pages, only ever added to. While a site is hidden, the first entry whose `to` matches a path is the address nrdyn.com serves that page at.",
+  "sites": [
+    {
+      "id": "apex",
+      "name": "Nrdyn",
+      "alternateName": "NRDYN",
+      "host": "nrdyn.com",
+      "netlifyProject": "nrdyn",
+      "status": "live",
+      "devPort": 3000,
+      "legacy": []
+    },
+    {
+      "id": "ai",
+      "name": "Nrdyn AI",
+      "host": "ai.nrdyn.com",
+      "netlifyProject": "nrdyn-ai",
+      "status": "hidden",
+      "devPort": 3001,
+      "menuLabel": "Custom AI",
+      "footerLabel": "Custom AI Solutions",
+      "legacy": [
+        { "from": "/custom-ai-solutions", "to": "/" }
+      ]
+    },
+    {
+      "id": "training",
+      "name": "Nrdyn Training",
+      "host": "training.nrdyn.com",
+      "netlifyProject": "nrdyn-training",
+      "status": "hidden",
+      "devPort": 3002,
+      "menuLabel": "Training",
+      "footerLabel": "Training & Certifications",
+      "legacy": [
+        { "from": "/training", "to": "/" },
+        { "from": "/training/*", "to": "/:splat" }
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Nrdyn Marketing",
+      "host": "marketing.nrdyn.com",
+      "netlifyProject": "nrdyn-marketing",
+      "status": "hidden",
+      "devPort": 3003,
+      "menuLabel": "Marketing",
+      "footerLabel": "Digital Marketing",
+      "legacy": [
+        { "from": "/digital-marketing", "to": "/" }
+      ]
+    },
+    {
+      "id": "products",
+      "name": "Nrdyn Products",
+      "host": "products.nrdyn.com",
+      "netlifyProject": "nrdyn-products",
+      "status": "hidden",
+      "devPort": 3004,
+      "menuLabel": "Products",
+      "footerLabel": "Products",
+      "legacy": [
+        { "from": "/products", "to": "/" },
+        { "from": "/aldyn", "to": "/" }
+      ]
+    }
+  ]
+}

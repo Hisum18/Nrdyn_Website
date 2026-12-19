@@ -1,0 +1,29 @@
+# Builds every site and runs every check, on each pull request and on each
+# push to main: the same `npm run build:all` that should pass locally before
+# pushing. Netlify builds and deploys the sites; this only proves they build.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Full history: every page's date is the date git last saw its source
+      # change, and the build stops on a shallow clone rather than guess.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build:all

@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "prebuild": "python3 build-seo.py --dates"
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "build:all": "node --test scripts/check.test.mjs && node scripts/build.mjs --all",
+    "check": "node scripts/check.mjs",
+    "test": "node --test scripts/check.test.mjs",
+    "lint": "eslint"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

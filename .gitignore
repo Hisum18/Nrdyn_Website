@@ -14,12 +14,21 @@
 .env
 .env.local
 
-# Next.js
+# Next.js: one project per site (sites/<id>), each with its own build output
 /node_modules
 /.next/
 /out/
+/sites/*/.next/
+/sites/*/out/
+# (unanchored, so it covers sites/<id>/next-env.d.ts too)
 next-env.d.ts
 *.tsbuildinfo
+
+# Generated before every build and dev server (scripts/public.mjs,
+# scripts/build-seo.py). sitemap.xml and llms-full.txt are written straight
+# into sites/<id>/out.
+/sites/*/public/
+/lib/page-dates.json
 
 # Claude Code
 # The shared launch config is tracked; settings.local.json is not — it holds

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose the Open Graph cards in public/og-*.png.
+"""Compose the Open Graph cards, og-*.png, into the folders their sites serve.
 
 These used to be opaque binaries with no way to remake them, which is how they
 ended up carrying a retired logo and a certification name the rest of the site
@@ -45,8 +45,12 @@ BEFORE RUNNING: capture the backgrounds
   repo for five source images is a bad trade for a difference no one can see.
 
 USAGE
-  python3 tools/make-og.py            # writes straight into public/
+  python3 tools/make-og.py            # writes each card into its site's folder
   python3 tools/make-og.py --dry      # writes to a temp dir instead
+
+  The home card is shared by every site (public-shared/); each other card
+  belongs to the site whose page uses it (sites/<id>/files/), and nrdyn.com
+  serves it too while that site is hidden.
 """
 import base64
 import pathlib
@@ -57,7 +61,7 @@ import sys
 import tempfile
 
 ROOT   = pathlib.Path(__file__).resolve().parent.parent
-PUBLIC = ROOT / "public"
+SHARED = ROOT / "public-shared"
 BG_DIR = ROOT / "tools" / "og-backgrounds"
 
 W, H = 1200, 630
@@ -66,14 +70,14 @@ LOCK_H = 300                    # lockup height; its own box is 614x707
 LOCK_W = round(614 / 707 * LOCK_H)
 TEXT_X = 86 + LOCK_W + 56       # text column, clear of the lockup
 
-# slug -> (output filename, headline line 1, headline line 2)
+# slug -> (folder, output filename, headline line 1, headline line 2)
 # Lines are each page's <h1>, broken where the page breaks it.
 HEADLINES = {
-    "home":       ("og-image.png",      "One company,",               "four divisions."),
-    "custom-ai":  ("og-custom-ai.png",  "Custom AI agents,",          "engineered end-to-end."),
-    "training":   ("og-training.png",   "Get certified in",           "AI, cloud & DevOps."),
-    "marketing":  ("og-marketing.png",  "A digital marketing agency", "that drives growth."),
-    "aldyn":      ("og-aldyn.png",      "Aldyn: AI software",         "for IRS tax audits."),
+    "home":       ("public-shared",          "og-image.png",      "One company,",               "four divisions."),
+    "custom-ai":  ("sites/ai/files",         "og-custom-ai.png",  "Custom AI agents,",          "engineered end-to-end."),
+    "training":   ("sites/training/files",   "og-training.png",   "Get certified in",           "AI, cloud & DevOps."),
+    "marketing":  ("sites/marketing/files",  "og-marketing.png",  "A digital marketing agency", "that drives growth."),
+    "aldyn":      ("sites/products/files",   "og-aldyn.png",      "Aldyn: AI software",         "for IRS tax audits."),
 }
 
 
@@ -84,7 +88,7 @@ def lockup():
     against mid-grey, which is most of a desaturated shader. Its mask id is
     renamed so it cannot collide with anything else in the composed document.
     """
-    src = (PUBLIC / "lockup.svg").read_text()
+    src = (SHARED / "lockup.svg").read_text()
     vb = re.search(r'viewBox="([^"]+)"', src).group(1)
     inner = (re.sub(r"^<svg[^>]*>|</svg>$", "", src).strip()
              .replace('id="nrdyn-lockup"', 'id="lk"')
@@ -133,7 +137,7 @@ def compose(bg_path, line1, line2, lock_vb, lock_inner):
 
 def main():
     dry = "--dry" in sys.argv
-    out_dir = pathlib.Path(tempfile.mkdtemp(prefix="og-")) if dry else PUBLIC
+    dry_dir = pathlib.Path(tempfile.mkdtemp(prefix="og-")) if dry else None
     lock_vb, lock_inner = lockup()
 
     missing = [s for s in HEADLINES if find_bg(s) is None]
@@ -143,7 +147,8 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
-        for slug, (name, l1, l2) in HEADLINES.items():
+        for slug, (folder, name, l1, l2) in HEADLINES.items():
+            out_dir = dry_dir or ROOT / folder
             svg = tmp / f"{slug}.svg"
             svg.write_text(compose(find_bg(slug), l1, l2, lock_vb, lock_inner))
             subprocess.run(["qlmanage", "-t", "-s", "1200", "-o", str(tmp), str(svg)],
@@ -156,9 +161,10 @@ def main():
             data = (out_dir / name).read_bytes()
             w, h = struct.unpack(">II", data[16:24])
             flag = "" if (w, h) == (W, H) else "  ** WRONG SIZE **"
-            print(f"  {name:22s} {w}x{h}  {len(data) // 1024:>4d} KB{flag}")
+            print(f"  {str(out_dir / name):52s} {w}x{h}  {len(data) // 1024:>4d} KB{flag}")
 
-    print(f"\nwrote to {out_dir}")
+    if dry_dir:
+        print(f"\nwrote to {dry_dir}")
 
 
 if __name__ == "__main__":
