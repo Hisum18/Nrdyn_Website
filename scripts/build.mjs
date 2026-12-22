@@ -7,11 +7,12 @@
 //
 // npm run build, npm run build -- <id> and npm run build:all call this. Each
 // site build is: Netlify project check, page dates, public folder,
-// `next build sites/<id>`, SEO files, and the checks, in that order; any step
-// that fails stops the build.
+// `next build sites/<id>`, SEO files, nrdyn.com's forwards, and the checks, in
+// that order; any step that fails stops the build.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { forwards, redirectsFile } from "./forwards.mjs";
 import { assemblePublic } from "./public.mjs";
 import { ROOT, SITES, siteById, siteDir } from "./sites.mjs";
 
@@ -80,6 +81,10 @@ function buildSite(id) {
     hint: `. If it failed inside next/font/google, delete sites/${site.id}/.next and build again.`,
   });
   run("SEO files", PYTHON, ["scripts/build-seo.py", "seo", site.id]);
+  if (site.id === "apex" && redirectsFile()) {
+    fs.writeFileSync(path.join(siteDir(site.id), "out", "_redirects"), redirectsFile());
+    console.log(`\n── forwards\n_redirects  ${forwards().length} rules from old addresses to the businesses' own sites`);
+  }
   run("checks", process.execPath, ["scripts/check.mjs", site.id]);
 }
 

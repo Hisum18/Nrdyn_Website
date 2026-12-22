@@ -188,15 +188,16 @@ export function organizationNode() {
       "IRS Audit Software",
       "iOS App Development",
     ],
-    // The same on every site: a hidden business is listed at its nrdyn.com
-    // address until it is live (absOn in lib/site.ts).
+    // The same on every site: a business is listed at its own address once it
+    // is live, and at its nrdyn.com one until then (absOn in lib/site.ts). Each
+    // product is listed at the site made for it.
     //
     // Replaces `department` and `owns`, which were both type errors: department
     // expects an Organization but pointed at three Service nodes, and owns
     // expects a Product or OwnershipInfo but pointed at a SoftwareApplication
     // whose @id also dangled. hasOfferCatalog is type-correct, invents no
-    // entities that don't exist, and still creates real edges to all four
-    // division URLs.
+    // entities that don't exist, and still creates real edges to the
+    // divisions' and products' URLs.
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Nrdyn divisions",
@@ -230,7 +231,7 @@ export function organizationNode() {
           itemOffered: {
             "@type": "SoftwareApplication",
             name: "Aldyn",
-            url: absOn("products", "/"),
+            url: "https://aldyn.nrdyn.com/",
             applicationCategory: "BusinessApplication",
           },
         },
@@ -239,7 +240,7 @@ export function organizationNode() {
           itemOffered: {
             "@type": "SoftwareApplication",
             name: "Goaldyn",
-            url: absOn("products", "/#goaldyn"),
+            url: "https://goaldyn.nrdyn.com/",
             applicationCategory: "ProductivityApplication",
           },
         },
@@ -248,7 +249,7 @@ export function organizationNode() {
           itemOffered: {
             "@type": "SoftwareApplication",
             name: "Fasih",
-            url: absOn("products", "/#fasih"),
+            url: "https://fasih.nrdyn.com/",
             applicationCategory: "EducationalApplication",
           },
         },

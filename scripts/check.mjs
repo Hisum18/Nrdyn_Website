@@ -16,14 +16,16 @@
  *     without the final slash); a hidden site has none at all;
  *   - noindex: on every page of a hidden site; on a live one only on /thanks
  *     and the not-found pages; robots.txt, sitemap.xml, llms files and
- *     _headers to match the status;
+ *     _headers to match the status; every address in llms.txt to exist;
  *   - every file in out/ comes from the site's public folder, from Next (pages,
  *     their RSC payloads, _next/) or from scripts/build-seo.py;
  *   - no page links to a hidden site's address, and no file of a live site
  *     names one at all (a hidden site may name its own, in its metadata),
  *     nor a subdomain of one, nor one whose "/" or ":" in front is escaped;
- *   - every old nrdyn.com address that forwards to a live site has a page there;
- *   - no forward to another address starts from a page or file the site still has;
+ *   - every old nrdyn.com address that forwards to a live site has a page or
+ *     file there, and nrdyn.com's _redirects is what lib/sites.json asks for;
+ *   - no forward to another address starts from a page or file the site still
+ *     has, and none within the site leads to a page it does not have;
  *   - Tailwind reads every file of code: each @source rule in
  *     styles/globals.css takes in its folder at every depth, together they
  *     take in every file (one directly in the root or in sites/<id>/, other
@@ -31,8 +33,9 @@
  *     folder reached the built stylesheet;
  *   - git supplied the date of every page;
  *   - the site's netlify.toml: publish folder, build command, build-skip rule,
- *     404 rules, a forced .html -> extensionless forward for every page, and
- *     (for a site other than nrdyn.com) the same headers as nrdyn.com.
+ *     404 rules, a forced .html -> extensionless forward for every page, for a
+ *     live site one from its netlify.app addresses, and (for a site other than
+ *     nrdyn.com) the same headers as nrdyn.com.
  * Across sites (--cross): every link from one site to another lands on a page
  * or file that exists, and on a section that page has, and the hidden-address
  * rules above hold for every site.
@@ -40,6 +43,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { redirectsFile } from "./forwards.mjs";
 import { ROOT, SITES, ignoreRule, listFiles, netlifyTomlPath, readToml, siteById, siteDir } from "./sites.mjs";
 
 export const NOT_FOUND = ["404.html", "_not-found.html"];
@@ -303,9 +307,10 @@ export function checkSite(ctx) {
   }
 
   for (const problem of hiddenMentions(ctx)) err(problem);
-  checkSeoFiles(ctx, err);
+  checkSeoFiles(ctx, err, crossRefs);
   checkOutputFiles(ctx, err);
   checkLegacy(ctx, err);
+  checkRedirectsFile(ctx, err);
   checkForwards(ctx, err);
   checkTailwindSources(ctx, err);
   checkMarkers(ctx, err);
@@ -382,7 +387,7 @@ function nameStart(text, at) {
   return start;
 }
 
-function checkSeoFiles({ site, files, read }, err) {
+function checkSeoFiles({ site, sites, files, read }, err, crossRefs) {
   const own = `https://${site.host}`;
   const robots = files.has("robots.txt") ? read("robots.txt") : null;
   if (robots === null) return err(`robots.txt is missing`);
@@ -401,6 +406,23 @@ function checkSeoFiles({ site, files, read }, err) {
   for (const name of ["llms.txt", "llms-full.txt", "sitemap.xml"]) if (!files.has(name)) err(`${name} is missing`);
   if (!robots.split("\n").includes(`Sitemap: ${own}/sitemap.xml`)) err(`robots.txt does not name ${own}/sitemap.xml`);
   if (files.has("_headers") && /X-Robots-Tag:.*noindex/i.test(read("_headers"))) err("_headers sets noindex on a live site");
+  // The addresses llms.txt gives: this site's are looked up here, another
+  // site's by checkCross. Hidden ones are hiddenMentions' business.
+  for (const [match] of (files.has("llms.txt") ? read("llms.txt") : "").matchAll(/https?:\/\/[^\s()<>"]+/g)) {
+    const url = match.replace(/[.,;:]+$/, "");
+    let u;
+    try {
+      u = new URL(url);
+    } catch {
+      err(`llms.txt gives "${url}", which cannot be read as a URL`);
+      continue;
+    }
+    if (u.host === site.host) {
+      if (!resolves(files, decodedPath(u) ?? "")) err(`llms.txt gives ${url}, which is not a page or file of ${site.host}`);
+    } else if (sites.some((s) => s.host === u.host && s.status === "live")) {
+      crossRefs.push({ site: site.id, rel: "llms.txt", kind: "link", url: u.href });
+    }
+  }
   if (!files.has("sitemap.xml")) return;
   for (const [, loc] of read("sitemap.xml").matchAll(/<loc>([^<]*)<\/loc>/g)) {
     let u;
@@ -428,7 +450,8 @@ function checkSeoFiles({ site, files, read }, err) {
    as the /static/... folder Next makes from a project's legacy static/ folder. */
 function checkOutputFiles({ site, files, publicFiles }, err) {
   if (!publicFiles) return;
-  const generated = new Set(site.status === "live" ? ["sitemap.xml", "llms-full.txt"] : ["robots.txt", "_headers"]);
+  const live = ["sitemap.xml", "llms-full.txt", site.id === "apex" ? "_redirects" : "robots.txt"];
+  const generated = new Set(site.status === "live" ? live : ["robots.txt", "_headers"]);
   const pages = new Set([...files].filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -".html".length)));
   const stray = [...files].filter((f) => {
     if (f.startsWith("_next/") || f.endsWith(".html") || publicFiles.has(f) || generated.has(f)) return false;
@@ -443,33 +466,33 @@ function checkOutputFiles({ site, files, publicFiles }, err) {
   }
 }
 
-/* For a live site: every old nrdyn.com address that forwards to it (its
-   `legacy` list) must have a page here. A "/x/*" entry covers many addresses;
-   the ones that existed are read from nrdyn.com's netlify.toml, which has a
-   .html forward for every page it ever served. */
-export function checkLegacy({ site, files, rootToml }, err) {
-  if (site.status !== "live" || !site.legacy?.length) return;
-  for (const { from, to } of site.legacy) {
-    if (!from.endsWith("/*")) {
-      if (!isPage(files, to)) err(`old address https://nrdyn.com${from} forwards to ${site.host}${to}, which has no page`);
-      continue;
-    }
-    const oldPrefix = from.slice(0, -1); // "/training/"
-    const newPrefix = to.replace(/:splat$/, ""); // "/"
-    const known = new Set();
-    for (const r of rootToml?.redirects ?? []) {
-      for (const p of [r.from, r.to]) {
-        if (typeof p === "string" && p.startsWith(oldPrefix) && !/[*:]/.test(p)) known.add(p.replace(/\.html$/, ""));
-      }
-    }
-    if (!known.size && ![...files].some((f) => f.endsWith(".html") && `/${f}`.startsWith(newPrefix) && !NOT_FOUND.includes(f))) {
-      err(`old addresses under https://nrdyn.com${oldPrefix} forward to ${site.host}${newPrefix}, which has no pages`);
-    }
-    for (const old of known) {
-      const target = `${newPrefix}${old.slice(oldPrefix.length)}`;
-      if (!isPage(files, target)) err(`old address https://nrdyn.com${old} forwards to ${site.host}${target}, which has no page`);
-    }
+/* For a live site: every old nrdyn.com address that forwards to it (`legacy`
+   and `legacyFiles`) must have a page or file here. A "/x/*" entry is for the
+   addresses nobody wrote down: the pages nrdyn.com really had below it each
+   have an entry of their own. */
+export function checkLegacy({ site, files }, err) {
+  if (site.status !== "live") return;
+  for (const { from, to } of site.legacy ?? []) {
+    if (!from.endsWith("/*") && !isPage(files, to)) err(`old address https://nrdyn.com${from} forwards to ${site.host}${to}, which has no page`);
   }
+  for (const file of site.legacyFiles ?? []) {
+    if (!files.has(file.slice(1))) err(`old address https://nrdyn.com${file} forwards to ${site.host}${file}, which does not exist`);
+  }
+}
+
+/* nrdyn.com's _redirects sends the old addresses of every live site there. It
+   is written by the build, so it differs from lib/sites.json only when another
+   _redirects got in its way, or the list changed after the build. No other
+   site has one: their forwards are in their netlify.toml. */
+export function checkRedirectsFile({ site, sites, files, read }, err) {
+  const expected = site.id === "apex" ? redirectsFile(sites) : "";
+  const found = files.has("_redirects") ? read("_redirects") : "";
+  if (found === expected) return;
+  err(
+    expected
+      ? "_redirects is not the one lib/sites.json asks for (see scripts/forwards.mjs): old addresses would not forward. Build nrdyn.com again"
+      : `_redirects: ${site.host} must not have one; put its forwards in its netlify.toml, where the checks read them`,
+  );
 }
 
 /** Whether a forward from `from` would start at a page or file the site still has. */
@@ -482,12 +505,17 @@ function startsAtUsedPath(files, from) {
 /* No forward to another address may start from a page or file this site
    still has: either the forward never fires, or the page is unreachable, and
    both are mistakes. For nrdyn.com the forwards also include the old
-   addresses of every live site (their `legacy` lists): once a site is live,
-   nrdyn.com must have dropped the pages it borrowed from it. */
+   addresses of every live site (their `legacy` and `legacyFiles`): once a site
+   is live, nrdyn.com must have dropped the pages it borrowed from it. A
+   forward within the site must lead to a page or file it has: one that
+   outlived its page would end at a 404. */
 export function checkForwards({ site, sites, files, toml }, err) {
   for (const r of toml?.redirects ?? []) {
     if (typeof r.from !== "string" || !r.from.startsWith("/") || typeof r.to !== "string") continue;
-    if (!/^https?:\/\//.test(r.to)) continue;
+    if (!/^https?:\/\//.test(r.to)) {
+      if (!r.to.includes(":") && !resolves(files, r.to)) err(`netlify.toml forwards ${r.from} to ${r.to}, which is not a page or file of ${site.host}`);
+      continue;
+    }
     let to;
     try {
       to = new URL(r.to);
@@ -501,7 +529,7 @@ export function checkForwards({ site, sites, files, toml }, err) {
   if (site.id !== "apex") return;
   for (const other of sites) {
     if (other.id === site.id || other.status !== "live") continue;
-    for (const { from } of other.legacy ?? []) {
+    for (const from of [...(other.legacy ?? []).map((m) => m.from), ...(other.legacyFiles ?? [])]) {
       if (startsAtUsedPath(files, from)) {
         err(`${other.host} is live, so nrdyn.com${from} forwards there, but nrdyn.com still has a page or file at it: delete the page borrowed from ${other.id}`);
       }
@@ -664,6 +692,17 @@ function checkNetlify({ site, sites, toml, rootToml, tomlName }, htmlFiles, err)
   for (const from of ["/404", "/_not-found"]) {
     if (!redirects.some((r) => r.from === from && r.status === 404 && r.force === true)) {
       err(`${where}: no 404 rule for ${from}`);
+    }
+  }
+  // Netlify serves every project at two addresses of its own as well. While a
+  // site is hidden they are how it is looked at; once it is live they would be
+  // a second public copy of it.
+  if (site.status === "live") {
+    for (const name of [site.netlifyProject, `main--${site.netlifyProject}`]) {
+      const [from, to] = [`https://${name}.netlify.app/*`, `https://${site.host}/:splat`];
+      if (!redirects.some((r) => r.from === from && r.to === to && r.status === 301 && r.force === true)) {
+        err(`${where}: no forced 301 from ${from} to ${to}, so a second copy of the site stays public there`);
+      }
     }
   }
   // The .html file exists, so only a forced rule ever fires: Netlify never
