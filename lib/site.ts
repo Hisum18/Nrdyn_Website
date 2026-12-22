@@ -29,8 +29,10 @@ export interface Site {
   netlifyProject: string;
   status: SiteStatus;
   devPort: number;
-  /** Label in the shared menu (components/nav.tsx); a site without one is not in the menu. */
-  menuLabel?: string;
+  /** Label in the bar of businesses on every page (components/nav.tsx); a site without one is not in the bar. */
+  barLabel?: string;
+  /** The site's own menu: pages of its own, or sections of its home page ("/#faq"). */
+  menu?: { label: string; path: string }[];
   /** Label in the footer's Divisions column; a site without one is not listed there. */
   footerLabel?: string;
   /** Old nrdyn.com paths of this site's pages. Only ever added to. */
