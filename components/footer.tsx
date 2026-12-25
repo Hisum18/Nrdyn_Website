@@ -19,12 +19,13 @@ export function Footer({
               so it holds against every page's accent instead of just some. */}
           <BrandMark className="footer-mark" />
           <p>
-            Nrdyn is one company with four divisions: custom AI solutions, training
-            &amp; certifications, digital marketing, and Aldyn, Goaldyn &amp; Fasih.
+            Nrdyn is one company with five businesses: recruiting, custom AI
+            solutions, training &amp; certifications, digital marketing, and Aldyn,
+            Goaldyn &amp; Fasih.
           </p>
         </div>
-        <nav className="footer-col" aria-label="Divisions">
-          <h3>Divisions</h3>
+        <nav className="footer-col" aria-label="Businesses">
+          <h3>Businesses</h3>
           <ul>
             {SITES.filter((site) => site.footerLabel).map((site) => (
               <li key={site.id}>
@@ -88,7 +89,7 @@ export function Footer({
       {disclaimer && <p className="footer-disclaimer">{disclaimer}</p>}
       <div className="footer-base">
         <span>© 2026 Nrdyn. All rights reserved.</span>
-        <span>One brand · Four divisions</span>
+        <span>One brand · Five businesses</span>
       </div>
     </footer>
   );

@@ -1,22 +1,25 @@
 # Nrdyn
 
-> Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and software products: Aldyn, Goaldyn, and Fasih.
+> Nrdyn recruits people for employers: permanent hires, contract staff and executive search. It also provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and software products: Aldyn, Goaldyn, and Fasih.
 
-Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Last updated: 2026-12-21. Contact: info@nrdyn.com · Website: https://nrdyn.com/
+Nrdyn (also written NRDYN) is one company with five businesses. nrdyn.com is the website of the company and of its recruiting business; each of the other four has its own website. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Last updated: 2026-12-24. Contact: info@nrdyn.com · Website: https://nrdyn.com/
 
-The four divisions:
+The five businesses:
 
-1. **Custom AI Solutions & Engineering.** Builds custom AI agents and the infrastructure to run them: AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting. Agents are deployed on infrastructure Nrdyn secures end-to-end.
-2. **Training & Certifications.** An academy delivering hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud (ACE and PCA tracks), taught by working engineers.
-3. **Digital Marketing Agency.** Full-service growth: website design, SEO, PPC, social, content, email, branding, conversion optimization, analytics, and lead generation.
-4. **Products.** Aldyn: AI software for IRS tax audits — AI case management, a cross-check that reviews a tax attorney's work, connected AI email across multiple inboxes (auto-tagging, summarization, chat-with-your-inbox), and deadlines auto-created from emails on a tracking dashboard. Pricing is quote-based. Aldyn is software: Nrdyn is not a law firm, a certified public accountant, or an enrolled agent, and does not represent taxpayers before the IRS. Aldyn's summaries, document reviews, and cross-check findings are automated analyses for information only — not legal, tax, or accounting advice, and no substitute for professional representation. Auto-detected deadlines should be verified against the original notice. Also two free iOS apps, unrelated to Aldyn and not covered by its disclaimer: Goaldyn, a private task, habit, and focus planner, and Fasih, a Classical Arabic vocabulary trainer built on spaced repetition. Both run fully on-device with no account.
+1. **Recruiting.** Finds, screens and introduces people for employers: permanent hires, contract staff and executive search, on site, hybrid or remote. The employer describes the role, gets the terms in writing before the search starts, meets a shortlist, and chooses. The employer pays the fee; the person looking for work never pays. A candidate's résumé goes to an employer only after the candidate says yes to that job.
+2. **Custom AI Solutions & Engineering.** Builds custom AI agents and the infrastructure to run them: AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting. Agents are deployed on infrastructure Nrdyn secures end-to-end.
+3. **Training & Certifications.** An academy delivering hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud (ACE and PCA tracks), taught by working engineers.
+4. **Digital Marketing Agency.** Full-service growth: website design, SEO, PPC, social, content, email, branding, conversion optimization, analytics, and lead generation.
+5. **Products.** Aldyn: AI software for IRS tax audits — AI case management, a cross-check that reviews a tax attorney's work, connected AI email across multiple inboxes (auto-tagging, summarization, chat-with-your-inbox), and deadlines auto-created from emails on a tracking dashboard. Pricing is quote-based. Aldyn is software: Nrdyn is not a law firm, a certified public accountant, or an enrolled agent, and does not represent taxpayers before the IRS. Aldyn's summaries, document reviews, and cross-check findings are automated analyses for information only — not legal, tax, or accounting advice, and no substitute for professional representation. Auto-detected deadlines should be verified against the original notice. Also two free iOS apps, unrelated to Aldyn and not covered by its disclaimer: Goaldyn, a private task, habit, and focus planner, and Fasih, a Classical Arabic vocabulary trainer built on spaced repetition. Both run fully on-device with no account.
 
 Why one company: Nrdyn removes the seams between vendors. The team that engineers a client's AI also secures the servers it runs on, trains their people, grows their pipeline, and ships the software they rely on. One brand, one standard.
 
 ## Key pages
 
-- [Nrdyn — Homepage](https://nrdyn.com/): Entity hub. Who Nrdyn is, the four divisions, and who it serves.
-- [About Nrdyn](https://nrdyn.com/about): What the company is, the four divisions and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
+- [Nrdyn — Homepage](https://nrdyn.com/): Recruiting. Three ways to hire, how a search works, what candidates can expect, and links to the other four businesses.
+- [For employers](https://nrdyn.com/employers): Tell Nrdyn about a role. What each service includes, what it costs and who pays, and a form to send the role.
+- [For candidates](https://nrdyn.com/candidates): Send a résumé by email. What happens next, who sees it and how long it is kept. Free for candidates.
+- [About Nrdyn](https://nrdyn.com/about): What the company is, the five businesses and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
 - [Custom AI Solutions & Engineering](https://ai.nrdyn.com/): Custom AI agent development, AI infrastructure, system engineering, network engineering, AI observability and telemetry, and cloud consulting.
 - [Training & Certifications](https://training.nrdyn.com/): Hands-on certification training for RHCSA, RHCE, Red Hat Ansible, CCNA, NVIDIA-Certified Professional: Agentic AI (NCP-AAI), AWS Solutions Architect Associate, and GCP.
 - [Digital Marketing Agency](https://marketing.nrdyn.com/): Website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion rate optimization, analytics, and lead generation.
@@ -36,12 +39,12 @@ Each certification has its own page with the vendor's objective domains, the lab
 
 ## Company
 
-- [Contact](https://nrdyn.com/contact): Contact form routed by division, or email info@nrdyn.com.
+- [Contact](https://nrdyn.com/contact): Contact form routed by business, or email info@nrdyn.com.
 - [Privacy policy](https://nrdyn.com/privacy): How nrdyn.com handles data.
 
 ## Optional
 
-- [Full site content](https://nrdyn.com/llms-full.txt): Complete text of every page on nrdyn.com in one file. The four divisions' sites each have their own:
+- [Full site content](https://nrdyn.com/llms-full.txt): Complete text of every page on nrdyn.com in one file. The other four businesses' sites each have their own:
 - [Custom AI, full content](https://ai.nrdyn.com/llms-full.txt)
 - [Training, full content](https://training.nrdyn.com/llms-full.txt)
 - [Digital marketing, full content](https://marketing.nrdyn.com/llms-full.txt)

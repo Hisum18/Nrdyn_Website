@@ -1,0 +1,446 @@
+/* recruiting.css: nrdyn.com's recruiting pages (home, /employers, /candidates).
+   Builds on styles.css and pages.css. Terracotta (--accent on these pages) is the
+   employer's side, slate blue the candidate's, from the two doors onwards. */
+
+/* The doors carry the colour here, so the moving background steps back. At full
+   strength its bright patches also passed behind small text and washed it out. */
+.rec .hero-aurora { opacity: 0.42; }
+.rec .cta h2 { text-wrap: balance; }
+.rec .lede,
+.rec main p { text-wrap: pretty; }
+
+/* ─── Home: a headline and two doors ─── */
+.rec-hero {
+  min-height: calc(100svh - var(--bar-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(112px, 14vh, 148px) var(--pad) clamp(40px, 6vh, 64px);
+  position: relative;
+}
+.rec-hero-inner {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.rec-hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(32px, 5.5vh, 56px);
+  position: relative;
+}
+.flip,
+.side-hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* The headline turns over like a rolling sign: each half of a line is one face of
+   a bar as deep as the line is tall. All lines share one place, so nothing moves,
+   and each row is a window with soft edges, so two rows never cross mid-turn. */
+.flips { display: grid; }
+.flip {
+  grid-area: 1 / 1;
+  display: grid; /* so the rows' margins add up instead of merging */
+  margin: 0;
+  font-size: clamp(46px, 6.2vw, 90px);
+  color: var(--fg);
+}
+.flip-row {
+  /* room for the tails of g, p and y, taken back by the margin */
+  --above: 0.12em;
+  --below: 0.2em;
+  display: block;
+  margin: calc(-1 * var(--above)) -0.08em calc(-1 * var(--below));
+  padding: var(--above) 0.08em var(--below);
+  perspective: 11em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--above), #000 calc(100% - 0.12em), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--above), #000 calc(100% - 0.12em), transparent);
+}
+.flip-row > span {
+  display: block;
+  transform-origin: 50% 50% -0.49em;
+  backface-visibility: hidden;
+}
+/* The second row waits for the first to be nearly round: together they collide. */
+.flip-row + .flip-row > span { transition-delay: 260ms; }
+.flip:not([data-turn="on"]) { pointer-events: none; user-select: none; }
+.flip[data-turn="wait"] .flip-row > span { opacity: 0; transform: rotateX(-90deg); }
+.flip[data-turn="off"] .flip-row > span { opacity: 0; transform: rotateX(90deg); }
+.flip[data-turn="on"] .flip-row > span,
+.flip[data-turn="off"] .flip-row > span {
+  transition-property: transform, opacity;
+  transition-duration: 800ms;
+  transition-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+}
+.flips-stop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 236, 0.22);
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+/* The circle is small, the place to press is not. */
+.flips-stop::before { content: ""; position: absolute; inset: -7px; }
+.flips-stop svg { width: 13px; height: 13px; fill: currentColor; stroke-width: 1; }
+.flips-stop:hover { color: var(--fg); border-color: currentColor; }
+.flips-stop:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .flip:not(:first-child) { display: none; }
+}
+.rec-hero .lede {
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.5;
+  color: var(--fg-muted);
+  padding-bottom: 6px;
+}
+
+/* Two leaves of one doorway: they share a seam, and the one you reach for opens. */
+.doors { display: flex; gap: 3px; }
+.door {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: clamp(230px, 32vh, 300px);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.6vw, 38px);
+  text-decoration: none;
+  transition: flex-grow 560ms cubic-bezier(0.2, 0.7, 0.2, 1), background 300ms ease;
+}
+.door:first-child { border-radius: 26px 5px 5px 26px; }
+.door:last-child { border-radius: 5px 26px 26px 5px; }
+.door--employers {
+  --door-fg: #17120F;
+  --door-soft: rgba(23, 18, 15, 0.74);
+  background: var(--accent);
+}
+.door--candidates {
+  --door-fg: #10151B;
+  --door-soft: rgba(16, 21, 27, 0.74);
+  background: var(--accent-2);
+}
+.door h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(36px, 3.7vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--door-fg);
+}
+.door p {
+  margin-top: 14px;
+  max-width: 34ch;
+  font-size: clamp(16px, 1.2vw, 17.5px);
+  line-height: 1.45;
+  color: var(--door-soft);
+}
+.door-go {
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--door-fg);
+}
+.door-go i {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--door-fg);
+  color: #F4F1EC;
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.door-go svg { width: 21px; height: 21px; }
+.door:hover .door-go i { transform: translateX(6px); }
+.door:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+@media (hover: hover) and (min-width: 861px) {
+  .door:hover { flex-grow: 1.16; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door, .door-go i { transition: none; }
+  .door:hover { flex-grow: 1; }
+}
+
+/* ─── Sections ─── */
+.rec-section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad) 48px;
+  position: relative;
+}
+.rec-section .section-head h2,
+.rec-split-head h2,
+.cand-head h2,
+.faq .section-head h2 { text-wrap: balance; }
+
+/* Three ways to hire: one panel, so they read as a choice and not as three products. */
+.ways {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* title, text, "good when": each lines up across the three */
+  grid-template-rows: auto auto auto;
+  border-radius: 22px;
+  border: 0.5px solid var(--line);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
+}
+.way {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: clamp(24px, 2.6vw, 36px);
+}
+.way + .way { border-left: 0.5px solid var(--line); }
+.way h3,
+.step h3,
+.promises h3,
+.kin-card h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.way h3 { font-size: clamp(22px, 2vw, 27px); margin-bottom: 12px; }
+.way p { font-size: 16px; line-height: 1.5; color: var(--fg-muted); max-width: 34ch; }
+.way .way-when { padding-top: 44px; font-size: 14.5px; }
+.way-when b { color: var(--accent); font-weight: 500; }
+
+/* ─── Heading on the left, steps on the right ─── */
+.rec-split {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 104px var(--pad) 88px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: start;
+  position: relative;
+}
+.rec-split-head { position: sticky; top: calc(var(--bar-h) + 112px); }
+.rec-split-head h2,
+.cand-head h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  max-width: 11ch;
+}
+.rec-split-head p,
+.cand-head p {
+  margin: 20px 0 28px;
+  max-width: 36ch;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+.steps { list-style: none; counter-reset: step; }
+.step {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 48px 80px;
+}
+.step:last-child { padding-bottom: 0; }
+.step::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -9px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--accent) 60%, transparent);
+  background: var(--bg);
+  font-family: var(--font-serif);
+  font-size: 25px;
+  line-height: 1;
+  color: var(--accent);
+}
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 47px;
+  bottom: 17px;
+  width: 1px;
+  background: color-mix(in oklab, var(--accent) 34%, transparent);
+}
+.step h3 { font-size: clamp(22px, 2vw, 28px); margin-bottom: 10px; }
+.step p { max-width: 46ch; font-size: 16.5px; line-height: 1.55; color: var(--fg-muted); }
+
+/* ─── The candidate's side of the home page ─── */
+/* The same colour as the candidate's door, so it reads as the room behind it. */
+.cand { --accent: #8FA8C4; --panel-fg: #10151B; --panel-soft: rgba(16, 21, 27, 0.76); }
+.cand-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(28px, 4.4vw, 64px);
+  border-radius: 26px;
+  background: var(--accent);
+  color: var(--panel-fg);
+}
+.cand-panel .cand-head p,
+.cand-panel .promises p { color: var(--panel-soft); }
+.cand-panel .btn-primary { background: var(--panel-fg); color: #F4F1EC; }
+.promises { list-style: none; }
+.promises li { padding: 24px 0; }
+.promises li:first-child { padding-top: 4px; }
+.promises li:last-child { padding-bottom: 0; }
+.promises li + li { border-top: 1px solid rgba(16, 21, 27, 0.2); }
+.promises h3 { font-size: clamp(20px, 1.7vw, 24px); margin-bottom: 8px; }
+.promises p { font-size: 16px; line-height: 1.5; color: var(--fg-muted); max-width: 46ch; }
+
+/* ─── More from Nrdyn: each card in the colour of the site it opens ─── */
+.kin { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kin-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 248px;
+  padding: 28px;
+  border-radius: 22px;
+  border: 0.5px solid var(--line);
+  background:
+    radial-gradient(130% 90% at 100% 100%, color-mix(in oklab, var(--accent) 34%, transparent), transparent 68%),
+    var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
+  color: var(--fg);
+  text-decoration: none;
+}
+.kin-card h3 { font-size: clamp(21px, 1.8vw, 25px); margin-bottom: 10px; }
+.kin-card p { font-size: 15.5px; line-height: 1.5; color: var(--fg-muted); }
+.kin-go {
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.kin-go svg { width: 18px; height: 18px; flex: none; transition: transform 240ms ease; }
+.kin-card:hover .kin-go svg { transform: translate(3px, -3px); }
+
+/* ─── /employers and /candidates: words on the left, the thing to do on the right ─── */
+.side-hero {
+  max-width: calc(var(--max) + 2 * var(--pad));
+  margin: 0 auto;
+  min-height: calc(100svh - var(--bar-h));
+  padding: clamp(128px, 17vh, 176px) var(--pad) 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 35rem);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: start;
+  position: relative;
+}
+.side-hero-label { font-size: 15px; font-weight: 500; color: var(--accent); margin-bottom: 18px; }
+.side-hero h1 { font-size: clamp(46px, 6vw, 86px); max-width: 10ch; }
+.side-hero .lede {
+  margin-top: 26px;
+  max-width: 40ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+.side-hero-facts { list-style: none; margin-top: 34px; display: grid; gap: 12px; }
+.side-hero-facts li { position: relative; padding-left: 22px; font-size: 16px; color: var(--fg-muted); }
+.side-hero-facts li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  font-size: 9px;
+  color: var(--accent);
+}
+.side-hero .contact-form { margin-top: 0; scroll-margin-top: calc(var(--bar-h) + 96px); }
+.side-hero .contact-form textarea { min-height: 120px; }
+.form-note { font-size: 13.5px; line-height: 1.5; color: var(--fg-dim); }
+.form-note a { color: var(--fg-muted); }
+
+/* The email to send, drawn as one. */
+.mail {
+  scroll-margin-top: calc(var(--bar-h) + 96px);
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 22px;
+  border: 0.5px solid color-mix(in oklab, var(--accent) 26%, transparent);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-lift);
+}
+.mail dl > div {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 0.5px solid var(--line);
+}
+.mail dl > div:first-child { padding-top: 0; }
+.mail dt { font-size: 14px; color: var(--fg-dim); }
+.mail dd { font-size: 17px; color: var(--fg); }
+.mail dd span { color: var(--fg-dim); }
+.mail ul { list-style: none; display: grid; gap: 13px; margin: 26px 0 30px; }
+.mail li { position: relative; padding-left: 22px; font-size: 16.5px; line-height: 1.45; color: var(--fg-muted); }
+.mail li::before { content: "◆"; position: absolute; left: 0; top: 6px; font-size: 9px; color: var(--accent); }
+.mail .form-note { margin-top: 22px; }
+
+.equal {
+  max-width: 70ch;
+  margin-top: 36px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--fg-dim);
+}
+
+@media (max-width: 1080px) {
+  .kin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .rec-hero { min-height: auto; }
+  .rec-hero-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .doors { flex-direction: column; }
+  .door { flex: none; min-height: 212px; }
+  .door:first-child { border-radius: 24px 24px 5px 5px; }
+  .door:last-child { border-radius: 5px 5px 24px 24px; }
+  .ways { grid-template-columns: minmax(0, 1fr); }
+  .way { display: block; }
+  .way .way-when { padding-top: 18px; }
+  .way + .way { border-left: 0; border-top: 0.5px solid var(--line); }
+  .rec-split,
+  .cand-panel,
+  .side-hero { grid-template-columns: minmax(0, 1fr); }
+  .rec-split { padding-top: 72px; }
+  .rec-split-head { position: static; }
+  .side-hero { min-height: auto; padding-top: 120px; }
+}
+@media (max-width: 560px) {
+  .kin { grid-template-columns: minmax(0, 1fr); }
+  .kin-card { min-height: 0; }
+  .step { padding-left: 68px; }
+}

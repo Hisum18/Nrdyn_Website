@@ -4,7 +4,7 @@
 
 An academy delivering hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud (ACE and PCA tracks), taught by working engineers.
 
-Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Contact: info@nrdyn.com · Company website: https://nrdyn.com/
+Nrdyn (also written NRDYN) is one company with five businesses: recruiting, custom AI solutions, training and certifications, digital marketing, and software products. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Contact: info@nrdyn.com · Company website: https://nrdyn.com/
 
 ## Pages
 
@@ -24,9 +24,9 @@ Each certification has its own page with the vendor's objective domains, the lab
 
 ## Company
 
-- [About Nrdyn](https://nrdyn.com/about): What the company is, the four divisions and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
-- [Contact](https://nrdyn.com/contact): Contact form routed by division, or email info@nrdyn.com.
-- [Summary of the whole company](https://nrdyn.com/llms.txt): The four divisions and their pages.
+- [About Nrdyn](https://nrdyn.com/about): What the company is, the five businesses and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
+- [Contact](https://nrdyn.com/contact): Contact form routed by business, or email info@nrdyn.com.
+- [Summary of the whole company](https://nrdyn.com/llms.txt): The five businesses and their pages.
 
 ## Optional
 

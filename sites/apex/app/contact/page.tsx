@@ -22,19 +22,19 @@ import {
 const ACCENT = "#5FA383";
 
 const SEO = {
-  title: "Contact Nrdyn — Custom AI, Training, Marketing & Aldyn",
+  title: "Contact Nrdyn — Recruiting, Custom AI, Training & Marketing",
   description:
-    "Contact Nrdyn about a custom AI build, certification training for your team, a marketing engagement, or an Aldyn demo.",
+    "Contact Nrdyn about hiring, looking for work, a custom AI build, certification training, a marketing engagement, or an Aldyn demo.",
   path: "/contact",
 };
 
 export const metadata = buildMetadata({
   ...SEO,
   ogDescription:
-    "Contact Nrdyn about a custom AI build, certification training, a marketing engagement, or an Aldyn demo.",
+    "Contact Nrdyn about hiring, looking for work, a custom AI build, certification training, a marketing engagement, or an Aldyn demo.",
   twitterTitle: "Contact Nrdyn",
   twitterDescription:
-    "Custom AI, certification training, digital marketing, or an Aldyn demo — send a note and the right division answers.",
+    "Hiring, looking for work, custom AI, certification training, digital marketing, or an Aldyn demo. Send a note and the people who handle it will answer.",
   robots: "index, follow, max-snippet:-1, max-image-preview:large",
 });
 
@@ -80,12 +80,12 @@ export default function ContactPage() {
         <header className="page-hero">
           <div className="eyebrow hero-intro hero-intro-1">Contact</div>
           <h1 className="hero-intro hero-intro-2">
-            Tell us what you&apos;re <span className="accent">building.</span>
+            Tell us what you <span className="accent">need.</span>
           </h1>
           <p className="lede hero-intro hero-intro-3">
-            A custom AI build, certification training for your team, a marketing
-            engagement, or an Aldyn demo. Send a note and the division that handles
-            it will answer.
+            Hiring, looking for work, a custom AI build, certification training, a
+            marketing engagement, or an Aldyn demo. Send a note and the people who
+            handle it will answer.
           </p>
         </header>
 
@@ -128,6 +128,8 @@ export default function ContactPage() {
                   <option value="" disabled>
                     Choose one
                   </option>
+                  <option>Recruiting: I&apos;m hiring</option>
+                  <option>Recruiting: I&apos;m looking for work</option>
                   <option>Custom AI Solutions</option>
                   <option>Training &amp; Certifications</option>
                   <option>Digital Marketing</option>

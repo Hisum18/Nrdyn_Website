@@ -1,10 +1,11 @@
 # Nrdyn_Website
 
-Company website for **Nrdyn** — one company, four divisions: custom AI solutions
-and engineering, training and certifications, digital marketing, and software
-products (Aldyn, Goaldyn and Fasih).
+Company website for **Nrdyn** — one company, five businesses: recruiting, custom
+AI solutions and engineering, training and certifications, digital marketing,
+and software products (Aldyn, Goaldyn and Fasih).
 
-Live site: <https://nrdyn.com>
+Live site: <https://nrdyn.com>. It is the recruiting business and the company's
+own site; each of the other four businesses has its own address.
 
 One repository builds five static sites, one per address, from shared code:
 
@@ -85,7 +86,8 @@ Pages exist once, in their business's folder:
 
 | Page                      | Source                                  | Address                                 |
 | ------------------------- | --------------------------------------- | --------------------------------------- |
-| home                      | `sites/apex/app/page.tsx`               | nrdyn.com                               |
+| home (recruiting)         | `sites/apex/app/page.tsx`               | nrdyn.com                               |
+| for employers, for candidates | `sites/apex/app/<page>/page.tsx`    | nrdyn.com/employers, /candidates        |
 | about, contact, privacy, thanks | `sites/apex/app/<page>/page.tsx`  | nrdyn.com/about, /contact, /privacy, /thanks |
 | custom AI                 | `sites/ai/app/page.tsx`                 | ai.nrdyn.com                            |
 | training                  | `sites/training/app/page.tsx`           | training.nrdyn.com                      |
@@ -153,9 +155,8 @@ stops if two sources offer the same path with different contents.
   or section it names does not exist.
 - `barLabel`, `footerLabel` (optional): the site's entry in the bar of
   businesses at the top of every page (on a phone, under "More from Nrdyn" in
-  the menu), and in the footer's Divisions column, on every site, in the order
-  of this list. nrdyn.com has no `footerLabel`: the footer's Company column
-  links to it. The entry links to the site's home through `siteHref`: for a live
+  the menu), and in the footer's Businesses column, on every site, in the order
+  of this list. The entry links to the site's home through `siteHref`: for a live
   site, `https://<host>/`; for a hidden one, its nrdyn.com address, the `from`
   of its `legacy` entry whose `to` is `/`. If a hidden site with a label has no
   such entry, `lib/site.ts` throws and the build of every other site stops. If

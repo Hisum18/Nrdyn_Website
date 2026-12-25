@@ -9,12 +9,14 @@
       "netlifyProject": "nrdyn",
       "status": "live",
       "devPort": 3000,
-      "barLabel": "Nrdyn",
+      "barLabel": "Recruiting",
       "menu": [
-        { "label": "Home", "path": "/" },
+        { "label": "For employers", "path": "/employers" },
+        { "label": "For candidates", "path": "/candidates" },
         { "label": "About", "path": "/about" },
         { "label": "Contact", "path": "/contact" }
       ],
+      "footerLabel": "Recruiting",
       "legacy": []
     },
     {

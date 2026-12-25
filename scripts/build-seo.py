@@ -50,6 +50,8 @@ ROBOTS = ROOT / "sites" / "apex" / "files" / "robots.txt"
 # build fails if a page that may be indexed is missing here.
 SITEMAP = [
     ("sites/apex/app/page.tsx", "1.0"),
+    ("sites/apex/app/employers/page.tsx", "0.9"),
+    ("sites/apex/app/candidates/page.tsx", "0.9"),
     ("sites/ai/app/page.tsx", "0.9"),
     ("sites/training/app/page.tsx", "0.9"),
     ("sites/marketing/app/page.tsx", "0.9"),

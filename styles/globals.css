@@ -24,6 +24,7 @@
   @import "../styles/styles.css";
   @import "../styles/pages.css";
   @import "../styles/training.css";
+  @import "../styles/recruiting.css";
 }
 
 /* Every folder that holds class names, as a file glob that takes in the

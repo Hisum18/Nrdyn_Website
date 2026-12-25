@@ -1,13 +1,12 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Versus, type VersusRow } from "@/components/ui/versus";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { HeroBackground } from "@/components/hero-background";
 import { PageEffects } from "@/components/page-effects";
-import { accentVars, accent2For } from "@/lib/theme";
 import { CardGlow } from "@/components/ui/card-glow";
-import { BrandMark } from "@/components/brand-mark";
+import { accentVars, accent2For } from "@/lib/theme";
 import {
   buildMetadata,
   JsonLd,
@@ -15,47 +14,31 @@ import {
   organizationNode,
   webSiteNode,
   webPageNode,
-  faqNode,
   LOGO_ID,
 } from "@/lib/seo";
-import { siteHref } from "@/lib/site";
+import { siteById, siteHref } from "@/lib/site";
+import { FlipLines } from "@/sites/apex/components/flip-lines";
+import { Steps } from "@/sites/apex/components/steps";
 
+/* The owner approved these pages on 2026-12-24. What they say about fees, about
+   candidates and about résumés are promises to the public. When the way of
+   working changes, change it in all five places: here, on /employers and
+   /candidates, on /privacy, and in sites/apex/files/llms.txt.
+
+   No page here names a region: the owner asked on 2026-12-24 to keep it open. */
+
+// Terracotta is the brand's colour, and on the recruiting pages the employer's
+// side. Its counterweight, slate blue, is the candidate's side.
 const ACCENT = "#C98A5E";
 
 const SEO = {
-  title: "Nrdyn — Custom AI, Training, Marketing & Aldyn Software",
+  title: "Nrdyn — Recruiting You Can Rely On",
   description:
-    "One company, four divisions: custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and Aldyn, Goaldyn & Fasih software.",
+    "Excellent people you can count on. Nrdyn finds, screens and introduces them: permanent hires, contract staff and executive search.",
   path: "/",
 };
 
-/* The single source for this page's FAQ — the <details> list below and the
-   FAQPage markup both render from it. They used to be written out separately
-   and had drifted: three questions in the markup against four on screen, with
-   "Who is Aldyn for?" missing entirely and two answers whose wording no longer
-   matched. Every other page already mapped one array, and none of them drifted. */
-const FAQS = [
-  {
-    q: "What does Nrdyn do?",
-    a: "Nrdyn is one company with four divisions: custom AI solutions and engineering, AI/DevOps/cloud training and certifications, a digital marketing agency, and a growing set of software products — Aldyn for IRS tax audits, plus the free iOS apps Goaldyn and Fasih. It serves businesses that want AI, infrastructure, marketing, and software from a single accountable partner.",
-  },
-  {
-    q: "What AI services does Nrdyn offer?",
-    a: "Nrdyn builds custom AI agents and agentic AI systems, AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting. Agents run on infrastructure Nrdyn secures and monitors end to end.",
-  },
-  {
-    q: "Does Nrdyn offer training and digital marketing?",
-    a: "Yes. Nrdyn's academy delivers hands-on training and certification prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA Agentic AI, AWS Solutions Architect, and GCP. Its digital marketing division offers website design, SEO, PPC, social media, content, email, branding, and lead generation.",
-  },
-  {
-    q: "Who is Aldyn for?",
-    a: "Aldyn is Nrdyn's software product for business owners facing IRS audits, and for the tax attorneys and firms who represent them. It manages audit cases, cross-checks attorney work, runs connected AI email, and auto-creates deadlines from incoming messages.",
-  },
-  {
-    q: "Does Nrdyn make any apps?",
-    a: "Yes — two, both free on the App Store. Goaldyn is a private task, habit, and focus planner that keeps everything on your iPhone with no account. Fasih is a Classical Arabic vocabulary trainer built on spaced repetition, fully offline.",
-  },
-];
+export const metadata = buildMetadata(SEO);
 
 const jsonLd = graph(
   organizationNode(),
@@ -66,56 +49,106 @@ const jsonLd = graph(
     description: SEO.description,
     primaryImageId: LOGO_ID,
   }),
-  faqNode(SEO.path, FAQS),
 );
 
-export const metadata = buildMetadata({
-  ...SEO,
-  keywords:
-    "Nrdyn, custom AI solutions for business, enterprise AI consulting company, AI infrastructure company, agentic AI development company, AI training, digital marketing agency, Aldyn, Goaldyn, Fasih",
-  ogDescription:
-    "One company, four divisions: custom AI solutions, training & certifications, digital marketing, and Aldyn, Goaldyn & Fasih.",
-});
+// The headline, one line at a time, each in two halves so it breaks well. The
+// owner chose all four on 2026-12-24. The first is the page's h1. The second is a
+// promise about how strictly people are screened: it stays only if that is true.
+const HEADLINES: [string, string][] = [
+  ["Excellent people", "you can count on."],
+  ["People we’d", "hire ourselves."],
+  ["Recruiting you", "can rely on."],
+  ["Excellent talent,", "carefully chosen."],
+];
 
-const COMPARE_ROWS: VersusRow[] = [
+// The same three as on /employers, which says more about each.
+const WAYS = [
   {
-    label: "Custom AI + the infrastructure to run it",
-    them: "Two or more suppliers, split scope",
-    us: "One team",
+    title: "Permanent hire",
+    text: "A new member of your team, on your payroll from the first day.",
+    when: "the work is here to stay",
   },
   {
-    label: "Train your team on the same stack you run",
-    them: "Third-party curriculum",
-    us: "Taught by our engineers",
+    title: "Contract staff",
+    text: "Extra hands for a project, a busy stretch or a gap in the team.",
+    when: "you need someone for months, not years",
   },
   {
-    label: "Marketing that understands the product",
-    them: "Ramp-up on your product",
-    us: "In-house context",
+    title: "Executive search",
+    text: "A focused search for one senior role, handled quietly.",
+    when: "the role is too important to get wrong",
+  },
+];
+
+// A promise at every step: the terms come in writing before the search starts.
+const STEPS = [
+  {
+    title: "You tell us about the role",
+    text: "What the person will do, where, from when, and what you can pay. A few lines are enough.",
   },
   {
-    label: "Accountability when something breaks",
-    them: "Shared between suppliers",
-    us: "Single owner",
+    title: "We agree the terms in writing",
+    text: "How much the fee is, what it depends on and when it is due.",
   },
   {
-    label: "Software built by the same people",
-    them: "Licensed off the shelf",
-    us: "Aldyn + custom builds",
+    title: "You meet a shortlist",
+    text: "We talk to people ourselves and send you only those who fit, with a note on why.",
+  },
+  {
+    title: "You choose",
+    text: "We arrange the interviews, carry the offer, and stay in touch until the first day.",
+  },
+];
+
+// The candidates' side, in full on /candidates.
+const PROMISES = [
+  {
+    title: "You never pay us",
+    text: "The employer pays our fee, never the person looking for work.",
+  },
+  {
+    title: "We ask before we share",
+    text: "Your résumé goes to an employer only after you say yes to that job.",
+  },
+  {
+    title: "You hear about the job first",
+    text: "Who the employer is, what the work is and what it pays, before you decide.",
+  },
+];
+
+/* The accent is the one each business's own site uses. */
+const KIN = [
+  {
+    site: "ai",
+    accent: "#C4646B",
+    title: "AI Engineering",
+    text: "Custom AI agents, and the infrastructure they run on.",
+  },
+  {
+    site: "training",
+    accent: "#9AA86A",
+    title: "Training",
+    text: "Seven certification courses, taught by working engineers.",
+  },
+  {
+    site: "marketing",
+    accent: "#7FA9D9",
+    title: "Marketing",
+    text: "Websites, search, ads, social media and content.",
+  },
+  {
+    site: "products",
+    accent: "#6E8FA8",
+    title: "Products",
+    text: "Our own software: Aldyn, Goaldyn and Fasih.",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div style={accentVars(ACCENT)}>
+    <div className="rec" style={accentVars(ACCENT)}>
       <JsonLd data={jsonLd} />
       <PageEffects />
-
-      <p className="sr-only">
-        Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training
-        and certifications, digital marketing, and software products: Aldyn for IRS tax
-        audits, plus the free iOS apps Goaldyn and Fasih. Contact info@nrdyn.com.
-      </p>
 
       <a href="#main" className="skip-link">
         Skip to content
@@ -123,336 +156,146 @@ export default function HomePage() {
 
       <div className="atmosphere" />
 
-      <Nav ctaText="Get Started" ctaLabel="Get started — contact Nrdyn" />
+      <Nav ctaText="Hire talent" ctaHref={siteHref("apex", "/employers#enquiry")} />
 
       <main id="main">
         <HeroBackground accent={ACCENT} accent2={accent2For(ACCENT)} />
 
-        <section className="hero" data-screen-label="01 Hero">
-          <div className="hero-veil" aria-hidden="true" />
-          <div className="hero-glow" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-          <a href="#divisions" className="hero-scroll-cue" aria-label="Scroll to the divisions">
-            <span />
-          </a>
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <h1 className="hero-intro hero-intro-2">
-                <span className="accent" data-shimmer>
-                  Nrdyn
-                </span>{" "}
-                builds AI, trains teams, grows brands &amp; ships software.
-              </h1>
-              <p className="lede hero-intro hero-intro-3">
-                Nrdyn is a technology company with four divisions: custom AI solutions
-                and engineering, AI &amp; DevOps training and certifications, a digital
-                marketing agency, and software products &mdash; Aldyn, our AI software
-                for IRS tax audits, plus the free iOS apps Goaldyn and Fasih. One
-                accountable partner for the work most companies juggle across four
-                vendors.
+        <section className="rec-hero">
+          <div className="rec-hero-inner">
+            <div className="rec-hero-head">
+              <FlipLines lines={HEADLINES} />
+              <p className="lede hero-intro hero-intro-2">
+                Tell us the role. We find, screen and introduce people worth
+                interviewing.
               </p>
-              <div className="hero-ctas hero-intro hero-intro-4 flex flex-wrap items-center gap-3">
-                <Link
-                  href="#divisions"
-                  className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-neutral-900 shadow-lg shadow-black/20 transition-all hover:scale-[1.03] hover:bg-white/90"
-                >
-                  Explore the divisions
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  href={siteHref("apex", "/contact")}
-                  className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-sm font-medium text-white ring-1 ring-white/30 backdrop-blur transition-colors hover:bg-white/20 hover:ring-white/50"
-                >
-                  Talk to us
-                </Link>
-              </div>
             </div>
 
-            <div className="hero-aside">
-              <div className="glass-card rise is-solid">
-                <div className="glass-head">
-                  {/* Was a hand-drawn hexagon with an accent-gradient fill —
-                      the same shape the nav's own brand-mark comment
-                      documents replacing months ago, for the same reason:
-                      a solid accent-gradient shape reads fine on one page's
-                      accent and disappears on another's (olive on olive).
-                      This card just never got the follow-up. BrandMark
-                      inherits the surrounding text colour instead of an
-                      accent, so it holds on every page. */}
-                  <div className="glass-icon">
-                    <BrandMark />
-                  </div>
-                  <div>
-                    <div className="glass-title">Four divisions</div>
-                    <div className="glass-sub">One accountable partner</div>
-                  </div>
-                </div>
-                <ul className="glass-list">
-                  <li>
-                    <Link href={siteHref("ai", "/")}>
-                      <span>Custom AI Solutions</span>
-                      <em aria-hidden="true">→</em>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={siteHref("training", "/")}>
-                      <span>Training &amp; Certifications</span>
-                      <em aria-hidden="true">→</em>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={siteHref("marketing", "/")}>
-                      <span>Digital Marketing</span>
-                      <em aria-hidden="true">→</em>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={siteHref("products", "/")}>
-                      <span>Products</span>
-                      <em aria-hidden="true">→</em>
-                    </Link>
-                  </li>
-                </ul>
-                <div className="glass-rule" aria-hidden="true" />
-                <div className="glass-stats">
-                  <div>
-                    <span>Build</span>
-                    <b>Engineering</b>
-                  </div>
-                  <div className="glass-div" aria-hidden="true" />
-                  <div>
-                    <span>Train</span>
-                    <b>Certification</b>
-                  </div>
-                  <div className="glass-div" aria-hidden="true" />
-                  <div>
-                    <span>Grow</span>
-                    <b>Marketing</b>
-                  </div>
-                </div>
-                <div className="glass-pills">
-                  <span className="glass-pill">Agentic AI</span>
-                  <span className="glass-pill">Cloud &amp; DevOps</span>
-                  <span className="glass-pill">IRS Tax Audits</span>
-                </div>
-              </div>
-
-              <div className="glass-card glass-marquee rise is-solid">
-                <h3>What we work across</h3>
-                <div className="marquee-window">
-                  <div className="marquee-track" aria-hidden="true">
-                    {Array.from({ length: 3 }).flatMap((_, i) =>
-                      [
-                        "AI Agents",
-                        "Infrastructure",
-                        "Cloud",
-                        "Observability",
-                        "Certifications",
-                        "SEO & PPC",
-                        "Web Design",
-                        "Audit Defense",
-                      ].map((label, j) => <span key={`${i}-${j}`}>{label}</span>)
-                    )}
-                  </div>
-                </div>
-              </div>
+            <div className="doors hero-intro hero-intro-3">
+              <Link href={siteHref("apex", "/employers")} className="door door--employers">
+                <h2>I’m hiring</h2>
+                <p>Tell us who you need. You meet a shortlist, not a pile of résumés.</p>
+                <span className="door-go">
+                  For employers
+                  <i aria-hidden="true">
+                    <ArrowRight />
+                  </i>
+                </span>
+              </Link>
+              <Link href={siteHref("apex", "/candidates")} className="door door--candidates">
+                <h2>I’m looking for work</h2>
+                <p>Send your résumé. It costs you nothing, and we ask before we share it.</p>
+                <span className="door-go">
+                  For candidates
+                  <i aria-hidden="true">
+                    <ArrowRight />
+                  </i>
+                </span>
+              </Link>
             </div>
           </div>
         </section>
 
-        <section id="divisions" className="divisions" data-screen-label="02 Divisions">
+        <section id="ways" className="rec-section">
           <div className="section-head reveal" style={{ paddingLeft: 0, paddingRight: 0 }}>
-            <div>
-              <div className="eyebrow">The divisions</div>
-              <h2>Four businesses held to the same standard</h2>
-            </div>
+            <h2>Three ways to hire</h2>
             <p className="lede">
-              Each division stands on its own. Together they cover the arc from strategy
-              and software through to the infrastructure and growth behind it.
+              Not sure which one you need? Describe the work and we&apos;ll tell you
+              what we would do.
             </p>
           </div>
+          <ul className="ways reveal">
+            {WAYS.map((way) => (
+              <li key={way.title} className="way">
+                <h3>{way.title}</h3>
+                <p>{way.text}</p>
+                <p className="way-when">
+                  <b>Good when</b> {way.when}.
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-          <div className="div-grid">
-            <Link href={siteHref("ai", "/")} className="division-card division-card--lead reveal">
-              <CardGlow />
-              <h3>Custom AI Solutions &amp; Engineering</h3>
-              <p>
-                Custom AI agents and the infrastructure to run them: system and network
-                engineering, observability, and cloud, built and secured end to end.
-              </p>
-              <div className="division-tags">
-                <span>AI agents</span>
-                <span>Infrastructure</span>
-                <span>Cloud</span>
-                <span>Observability</span>
-              </div>
-              <span className="division-go">
-                Explore Custom AI <span className="arrow">→</span>
-              </span>
+        <section id="how" className="rec-split">
+          <div className="rec-split-head reveal">
+            <h2>How a search works</h2>
+            <p>Four steps. You know the price before we start looking.</p>
+            <Link href={siteHref("apex", "/employers#enquiry")} className="btn btn-primary">
+              Tell us about a role <span className="arrow">→</span>
             </Link>
+          </div>
+          <Steps items={STEPS} />
+        </section>
 
-            <Link href={siteHref("training", "/")} className="division-card division-card--narrow reveal">
-              <CardGlow />
-              <h3>Training &amp; Certifications</h3>
+        <section className="rec-section cand" aria-labelledby="cand-heading">
+          <div className="cand-panel reveal">
+            <div className="cand-head">
+              <h2 id="cand-heading">Looking for work?</h2>
               <p>
-                Hands-on certification prep for RHCSA, RHCE, Ansible, CCNA, NVIDIA
-                Agentic AI (NCP-AAI), AWS Solutions Architect, and GCP, taught by working
-                engineers.
+                Send us your résumé and tell us what you want to do next. If a job
+                fits, we call you.
               </p>
-              <div className="division-tags">
-                <span>Red Hat</span>
-                <span>CCNA</span>
-                <span>AWS</span>
-                <span>NVIDIA</span>
-              </div>
-              <span className="division-go">
-                Explore Training <span className="arrow">→</span>
-              </span>
-            </Link>
-
-            <Link href={siteHref("marketing", "/")} className="division-card division-card--half reveal">
-              <CardGlow />
-              <h3>Digital Marketing Agency</h3>
-              <p>
-                Full-service growth: website design, SEO, paid ads, social, content,
-                email, branding, conversion optimization, and lead generation.
-              </p>
-              <div className="division-tags">
-                <span>SEO</span>
-                <span>PPC</span>
-                <span>Web design</span>
-                <span>Content</span>
-              </div>
-              <span className="division-go">
-                Explore Marketing <span className="arrow">→</span>
-              </span>
-            </Link>
-
-            <Link href={siteHref("products", "/")} className="division-card division-card--half reveal">
-              <CardGlow />
-              {/* Only this division carries a mark. The other three are
-                  services; this one ships products with identities of their
-                  own, and the odd card out is the point. Aldyn's mark stands
-                  in for the division — it's the flagship of the three. */}
-              {/* eslint-disable-next-line @next/next/no-img-element --
-                  next/image optimizes nothing here: next.config sets
-                  images.unoptimized for the static export, so it would add a
-                  component wrapper around a 44px decorative PNG and buy
-                  nothing. Dimensions are set explicitly, which is the only
-                  thing next/image would have contributed. */}
-              <img
-                src="/aldyn-mark.webp"
-                alt=""
-                width={44}
-                height={44}
-                className="division-mark"
-                aria-hidden="true"
-              />
-              <h3>Products</h3>
-              <p>
-                Aldyn, our AI audit software, plus two free iOS apps: Goaldyn for
-                tasks and habits, and Fasih for Classical Arabic vocabulary.
-              </p>
-              <div className="division-tags">
-                <span>Aldyn</span>
-                <span>Goaldyn</span>
-                <span>Fasih</span>
-                <span>iOS + Web</span>
-              </div>
-              <span className="division-go">
-                Explore Products <span className="arrow">→</span>
-              </span>
-            </Link>
+              <Link href={siteHref("apex", "/candidates")} className="btn btn-primary">
+                For candidates <span className="arrow">→</span>
+              </Link>
+            </div>
+            <ul className="promises">
+              {PROMISES.map((promise) => (
+                <li key={promise.title}>
+                  <h3>{promise.title}</h3>
+                  <p>{promise.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section className="manifesto" data-screen-label="03 Approach">
-          {/* No label above the quote. "Why one company" only announced what the
-              next two sentences say better, and the pull-quote lands harder
-              without something small and grey in front of it. */}
-          <p className="manifesto-quote reveal">
-            The seams between vendors are where <em>projects fail.</em>
-          </p>
-          <p className="manifesto-body reveal">
-            Most companies buy AI from one vendor, infrastructure from another,
-            marketing from a third, and software off a shelf, then spend their energy
-            managing the gaps. Nrdyn removes the seams. The team that engineers your AI
-            also secures the servers it runs on, trains your people, grows your
-            pipeline, and ships the products you rely on. One brand, one standard, one
-            number to call.
-          </p>
-        </section>
-
-        <section id="compare" className="compare" data-screen-label="04 Compare">
+        <section id="more" className="rec-section">
           <div className="section-head reveal" style={{ paddingLeft: 0, paddingRight: 0 }}>
-            <div>
-              <div className="eyebrow">Why Nrdyn</div>
-              <h2>What you stop managing</h2>
-            </div>
+            <h2>More from Nrdyn</h2>
             <p className="lede">
-              What changes when AI, infrastructure, training, marketing, and software
-              come from a single accountable team.
+              Recruiting is one of five businesses. The other four have their own
+              websites.
             </p>
           </div>
-
-          <div className="reveal">
-            <Versus
-              themTitle="Separate suppliers"
-              usTitle="Nrdyn"
-              cta={{ href: siteHref("apex", "/contact"), label: "Email us today" }}
-              note="How the same five capabilities are arranged with one supplier versus several."
-              rows={COMPARE_ROWS}
-            />
-          </div>
-        </section>
-
-        <section id="faq" className="faq" data-screen-label="05 FAQ">
-          <div className="section-head reveal" style={{ paddingLeft: 0, paddingRight: 0 }}>
-            <div>
-              <div className="eyebrow">FAQ</div>
-              <h2>Common questions</h2>
-            </div>
-          </div>
-
-          <div className="faq-list reveal">
-            {FAQS.map((item, i) => (
-              <details key={item.q} className="faq-item" open={i === 0}>
-                <summary>
-                  {item.q} <span className="faq-plus" aria-hidden="true">+</span>
-                </summary>
-                <div className="faq-answer">
-                  <p>{item.a}</p>
-                </div>
-              </details>
+          <div className="kin">
+            {KIN.map((business) => (
+              <Link
+                key={business.site}
+                href={siteHref(business.site, "/")}
+                className="kin-card reveal"
+                style={{ "--accent": business.accent } as CSSProperties}
+              >
+                <CardGlow />
+                <h3>{business.title}</h3>
+                <p>{business.text}</p>
+                <span className="kin-go">
+                  {siteById(business.site).host}
+                  <ArrowUpRight aria-hidden="true" />
+                </span>
+              </Link>
             ))}
           </div>
         </section>
 
-        <section id="contact" className="cta" data-screen-label="06 CTA">
-          <h2 className="reveal">One team for your whole stack</h2>
+        <section className="cta">
+          <h2 className="reveal">Who do you need next?</h2>
           <p className="reveal">
-            Tell us what you&apos;re building, who you need to train, how you want to
-            grow, or which audit you&apos;re fighting. We&apos;ll point you at the right
-            division.
+            Tell us about the role, or send us your résumé. A person reads both.
           </p>
           <div className="hero-ctas reveal" style={{ justifyContent: "center" }}>
-            <Link href={siteHref("apex", "/contact")} className="btn btn-primary">
-              Email us today <span className="arrow">→</span>
+            <Link href={siteHref("apex", "/employers#enquiry")} className="btn btn-primary">
+              I&apos;m hiring <span className="arrow">→</span>
             </Link>
-            <Link href="#divisions" className="btn btn-ghost">
-              See the divisions
+            <Link href={siteHref("apex", "/candidates")} className="btn btn-ghost">
+              I&apos;m looking for work
             </Link>
           </div>
-          <p className="cta-mail reveal">
-            Or reach us directly at <a href="mailto:info@nrdyn.com">info@nrdyn.com</a>
-          </p>
         </section>
       </main>
 
-      <Footer showFaqLink />
+      <Footer />
     </div>
   );
 }

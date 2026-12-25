@@ -75,7 +75,7 @@ export interface PageSeo {
 export function buildMetadata(seo: PageSeo): Metadata {
   const url = abs(seo.path);
   const ogImage = seo.ogImage ?? "/og-image.png";
-  const ogImageAlt = seo.ogImageAlt ?? "Nrdyn — one company, four divisions";
+  const ogImageAlt = seo.ogImageAlt ?? "Nrdyn — excellent people you can count on";
 
   // Google truncates around 155-160 characters. Four descriptions had drifted
   // past it before anyone noticed, so fail loudly in dev rather than on a SERP.
@@ -152,7 +152,7 @@ export function organizationNode() {
     },
     image: { "@id": LOGO_ID },
     description:
-      "Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and software products: Aldyn, Goaldyn, and Fasih.",
+      "Nrdyn recruits people for employers: permanent hires, contract staff and executive search. It also provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and software products: Aldyn, Goaldyn, and Fasih.",
     foundingDate: "2024",
     email: "info@nrdyn.com",
     // A real place, not the unresolvable {"@type":"Place", name:"Worldwide"}
@@ -163,7 +163,8 @@ export function organizationNode() {
       addressRegion: "VA",
       addressCountry: "US",
     },
-    areaServed: AREA_SERVED,
+    // The whole company, recruiting included, names no region of its own.
+    areaServed: [{ "@type": "Country", name: "United States" }],
     sameAs: ["https://github.com/aldyn-nrdyn", "https://www.instagram.com/nrdynofficial/"],
     contactPoint: {
       "@type": "ContactPoint",
@@ -172,6 +173,9 @@ export function organizationNode() {
       availableLanguage: ["English"],
     },
     knowsAbout: [
+      "Recruiting",
+      "Contract Staffing",
+      "Executive Search",
       "Custom AI Agents",
       "Agentic AI Development",
       "AI Infrastructure",
@@ -200,8 +204,16 @@ export function organizationNode() {
     // divisions' and products' URLs.
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Nrdyn divisions",
+      name: "Nrdyn businesses",
       itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Recruiting",
+            url: absOn("apex", "/employers"),
+          },
+        },
         {
           "@type": "Offer",
           itemOffered: {

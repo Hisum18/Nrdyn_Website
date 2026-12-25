@@ -10,7 +10,8 @@ WHAT EACH CARD IS
   scrim, with the Nrdyn lockup and that page's real <h1> over the top. The
   headlines are copied from the pages, not written here — if a hero headline
   changes, change it in HEADLINES below to match. (Products' <h1> names no
-  product, so its second line does.)
+  product, so its second line does. nrdyn.com's home turns four headlines over;
+  its card carries the first, which is the page's <h1>.)
 
 WHY IT IS BUILT THIS WAY
   There is no image library on this machine (no Pillow, no ImageMagick, no
@@ -74,7 +75,7 @@ TEXT_X = 86 + LOCK_W + 56       # text column, clear of the lockup
 # slug -> (folder, output filename, headline line 1, headline line 2)
 # Lines are each page's <h1>, broken where the page breaks it.
 HEADLINES = {
-    "home":       ("public-shared",          "og-image.png",      "One company,",               "four divisions."),
+    "home":       ("public-shared",          "og-image.png",      "Excellent people",           "you can count on."),
     "custom-ai":  ("sites/ai/files",         "og-custom-ai.png",  "Custom AI agents,",          "engineered end-to-end."),
     "training":   ("sites/training/files",   "og-training.png",   "Get certified in",           "AI, cloud & DevOps."),
     "marketing":  ("sites/marketing/files",  "og-marketing.png",  "A digital marketing agency", "that drives growth."),
