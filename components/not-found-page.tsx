@@ -7,18 +7,16 @@ import { buildMetadata } from "@/lib/seo";
 import { CURRENT, siteHref } from "@/lib/site";
 
 /* Every site's not-found page: each sites/<id>/app/not-found.tsx re-exports
-   this file. Its words are nrdyn.com's on every site, as on every other page
-   of a hidden site; only its home link is that site's own home. */
+   this file. It names the address it is on, and its home link is that site's
+   own home. */
 
 const ACCENT = "#C98A5E";
 
 export const metadata = buildMetadata({
-  title: "Page not found — Nrdyn",
-  description: "That page does not exist on nrdyn.com.",
+  title: `Page not found — ${CURRENT.name}`,
+  description: `That page does not exist on ${CURRENT.host}.`,
   path: "/404",
-  ogDescription: "That page does not exist on nrdyn.com.",
   twitterTitle: "Page not found",
-  twitterDescription: "That page does not exist on nrdyn.com.",
   // Next emits its own <meta name="robots" content="noindex"> for not-found;
   // a string here produced a second, contradictory tag. `follow` is the
   // default, so standing down changes nothing a crawler sees.
@@ -43,7 +41,7 @@ export default function NotFound() {
         <div className="notfound">
           <h1>Page not found.</h1>
           <p>
-            That URL doesn&apos;t exist on nrdyn.com. It may have moved, or the link
+            That URL doesn&apos;t exist on {CURRENT.host}. It may have moved, or the link
             that sent you here may be out of date.
           </p>
           <div className="notfound-links">

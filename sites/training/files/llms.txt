@@ -1,0 +1,33 @@
+# Nrdyn Training
+
+> Nrdyn's training and certifications division: hands-on certification prep, taught by working engineers.
+
+An academy delivering hands-on certification prep across Red Hat (RHCSA EX200, RHCE EX294, Ansible), Cisco (CCNA 200-301), NVIDIA (NVIDIA-Certified Professional: Agentic AI, NCP-AAI), AWS (Solutions Architect Associate SAA-C03), and Google Cloud (ACE and PCA tracks), taught by working engineers.
+
+Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Contact: info@nrdyn.com · Company website: https://nrdyn.com/
+
+## Pages
+
+- [Training & Certifications](https://training.nrdyn.com/): Hands-on certification training for RHCSA, RHCE, Red Hat Ansible, CCNA, NVIDIA-Certified Professional: Agentic AI (NCP-AAI), AWS Solutions Architect Associate, and GCP.
+
+## Certification courses
+
+Each certification has its own page with the vendor's objective domains, the labs, prerequisites, and exam format. No pricing is published; enrollment is by enquiry.
+
+- [NVIDIA Agentic AI (NCP-AAI)](https://training.nrdyn.com/nvidia-agentic-ai): NVIDIA-Certified Professional: Agentic AI. Agent architecture, tool use, retrieval, GPU serving, evaluation, guardrails. ~32 hrs.
+- [RHCSA (EX200)](https://training.nrdyn.com/rhcsa): Red Hat Certified System Administrator. Storage, users, services, networking, SELinux, containers. Performance exam. ~40 hrs.
+- [RHCE (EX294)](https://training.nrdyn.com/rhce): Red Hat Certified Engineer. Ansible playbooks, roles, collections, Vault. Requires RHCSA. ~40 hrs.
+- [Red Hat Ansible Automation](https://training.nrdyn.com/ansible): Inventories, playbooks, roles, templating, Vault, patterns at scale. No exam, no RHCSA prerequisite. ~24 hrs.
+- [CCNA (200-301)](https://training.nrdyn.com/ccna): Cisco Certified Network Associate. All six exam domains with lab time on real topologies. ~60 hrs.
+- [AWS Solutions Architect Associate (SAA-C03)](https://training.nrdyn.com/aws-saa): Secure, resilient, high-performing, and cost-optimised architecture, with hands-on AWS labs. ~40 hrs.
+- [GCP certification (ACE + PCA)](https://training.nrdyn.com/gcp): Associate Cloud Engineer and Professional Cloud Architect tracks in one course. ~40 hrs.
+
+## Company
+
+- [About Nrdyn](https://nrdyn.com/about): What the company is, the four divisions and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
+- [Contact](https://nrdyn.com/contact): Contact form routed by division, or email info@nrdyn.com.
+- [Summary of the whole company](https://nrdyn.com/llms.txt): The four divisions and their pages.
+
+## Optional
+
+- [Full site content](https://training.nrdyn.com/llms-full.txt): Complete text of every page in one file.

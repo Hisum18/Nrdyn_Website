@@ -2,8 +2,8 @@
 # lib/sites.json, built from sites/apex). The other sites each have their own
 # netlify.toml in sites/<id>/, which their Netlify projects read.
 #
-# The canonical URL for every page is extensionless (/training, not
-# /training.html). That form has to actually resolve, or every canonical and
+# The canonical URL for every page is extensionless (/about, not
+# /about.html). That form has to actually resolve, or every canonical and
 # every sitemap entry points at a 404 and the pages fall out of the index.
 # Two halves make it work:
 #
@@ -17,18 +17,22 @@
 #
 # `next dev` resolves extensionless paths the same way, so local dev and
 # production agree on what a URL means.
+#
+# The forwards from the pages that moved to the businesses' own sites
+# (/training, /products, ...) are not here: the build writes them to the
+# _redirects file in the publish folder, from the old addresses in
+# lib/sites.json (scripts/forwards.mjs). Netlify reads that file first.
 
 # `ignore` skips the build when a push changes nothing nrdyn.com is built
 # from: shared code and top-level files rebuild it, Markdown files, .github
-# and .claude do not, and of sites/ only the folders listed at the end count.
-# nrdyn.com borrows the pages of every hidden site, so all five are listed
-# while those sites are hidden. With no cached commit (a first build) or an
-# unknown one, it builds. scripts/check.mjs fails the build if a hidden site's
-# folder is missing from the list.
+# and .claude do not, and of sites/ only the folders listed at the end count:
+# nrdyn.com's own, and that of every hidden site, whose pages it borrows. With
+# no cached commit (a first build) or an unknown one, it builds.
+# scripts/check.mjs fails the build if a hidden site's folder is not listed.
 [build]
   command = "npm run build"
   publish = "sites/apex/out"
-  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)sites' ':(exclude).github' ':(exclude).claude' ':(exclude)*.md' && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- sites/apex sites/ai sites/training sites/marketing sites/products || false"
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)sites' ':(exclude).github' ':(exclude).claude' ':(exclude)*.md' && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- sites/apex || false"
 
 [build.processing]
   skip_processing = true
@@ -59,46 +63,6 @@
   force = true
 
 [[redirects]]
-  from = "/custom-ai-solutions.html"
-  to = "/custom-ai-solutions"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/training.html"
-  to = "/training"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/digital-marketing.html"
-  to = "/digital-marketing"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/products.html"
-  to = "/products"
-  status = 301
-  force = true
-
-# /aldyn was its own page until the Products revamp folded it into /products
-# alongside Goaldyn and Fasih. Both the extensionless and .html forms of the
-# old URL redirect here rather than 404ing — it had been live and indexed for
-# weeks, so old links and cached search results still point at it.
-[[redirects]]
-  from = "/aldyn"
-  to = "/products"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/aldyn.html"
-  to = "/products"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/about.html"
   to = "/about"
   status = 301
@@ -119,51 +83,6 @@
 [[redirects]]
   from = "/thanks.html"
   to = "/thanks"
-  status = 301
-  force = true
-
-# The seven certification pages. Explicit rather than a splat because a
-# splat can carry the rest of the path forward but cannot strip .html off it.
-
-[[redirects]]
-  from = "/training/nvidia-agentic-ai.html"
-  to = "/training/nvidia-agentic-ai"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/training/rhcsa.html"
-  to = "/training/rhcsa"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/training/rhce.html"
-  to = "/training/rhce"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/training/ansible.html"
-  to = "/training/ansible"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/training/ccna.html"
-  to = "/training/ccna"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/training/aws-saa.html"
-  to = "/training/aws-saa"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/training/gcp.html"
-  to = "/training/gcp"
   status = 301
   force = true
 

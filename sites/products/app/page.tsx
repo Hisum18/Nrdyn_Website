@@ -33,6 +33,8 @@ const SEO = {
   description:
     "What Nrdyn builds: Aldyn, AI software for IRS tax audits, and two free iOS apps — Goaldyn for tasks and habits, and Fasih for Arabic vocabulary.",
   path: ownPath("products", "/"),
+  ogImage: "/og-products.png",
+  ogImageAlt: "Nrdyn products: Aldyn, Goaldyn and Fasih",
 };
 
 export const metadata = buildMetadata({

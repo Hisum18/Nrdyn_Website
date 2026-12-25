@@ -2,7 +2,7 @@
 
 > Nrdyn is a company that provides custom AI solutions, AI/DevOps/cloud training and certifications, digital marketing, and software products: Aldyn, Goaldyn, and Fasih.
 
-Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Last updated: 2026-09-05. Contact: info@nrdyn.com · Website: https://nrdyn.com/
+Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Last updated: 2026-12-21. Contact: info@nrdyn.com · Website: https://nrdyn.com/
 
 The four divisions:
 
@@ -17,22 +17,22 @@ Why one company: Nrdyn removes the seams between vendors. The team that engineer
 
 - [Nrdyn — Homepage](https://nrdyn.com/): Entity hub. Who Nrdyn is, the four divisions, and who it serves.
 - [About Nrdyn](https://nrdyn.com/about): What the company is, the four divisions and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
-- [Custom AI Solutions & Engineering](https://nrdyn.com/custom-ai-solutions): Custom AI agent development, AI infrastructure, system engineering, network engineering, AI observability and telemetry, and cloud consulting.
-- [Training & Certifications](https://nrdyn.com/training): Hands-on certification training for RHCSA, RHCE, Red Hat Ansible, CCNA, NVIDIA-Certified Professional: Agentic AI (NCP-AAI), AWS Solutions Architect Associate, and GCP.
-- [Digital Marketing Agency](https://nrdyn.com/digital-marketing): Website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion rate optimization, analytics, and lead generation.
-- [Products](https://nrdyn.com/products): Aldyn (AI software for IRS tax audits — case management, attorney-work cross-check, connected multi-inbox AI email, automatic deadline tracking; not legal, tax, or accounting advice), plus the free iOS apps Goaldyn (tasks, habits, focus) and Fasih (Classical Arabic vocabulary, spaced repetition).
+- [Custom AI Solutions & Engineering](https://ai.nrdyn.com/): Custom AI agent development, AI infrastructure, system engineering, network engineering, AI observability and telemetry, and cloud consulting.
+- [Training & Certifications](https://training.nrdyn.com/): Hands-on certification training for RHCSA, RHCE, Red Hat Ansible, CCNA, NVIDIA-Certified Professional: Agentic AI (NCP-AAI), AWS Solutions Architect Associate, and GCP.
+- [Digital Marketing Agency](https://marketing.nrdyn.com/): Website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion rate optimization, analytics, and lead generation.
+- [Products](https://products.nrdyn.com/): Aldyn (AI software for IRS tax audits — case management, attorney-work cross-check, connected multi-inbox AI email, automatic deadline tracking; not legal, tax, or accounting advice), plus the free iOS apps Goaldyn (tasks, habits, focus) and Fasih (Classical Arabic vocabulary, spaced repetition).
 
 ## Certification courses
 
 Each certification has its own page with the vendor's objective domains, the labs, prerequisites, and exam format. No pricing is published; enrollment is by enquiry.
 
-- [NVIDIA Agentic AI (NCP-AAI)](https://nrdyn.com/training/nvidia-agentic-ai): NVIDIA-Certified Professional: Agentic AI. Agent architecture, tool use, retrieval, GPU serving, evaluation, guardrails. ~32 hrs.
-- [RHCSA (EX200)](https://nrdyn.com/training/rhcsa): Red Hat Certified System Administrator. Storage, users, services, networking, SELinux, containers. Performance exam. ~40 hrs.
-- [RHCE (EX294)](https://nrdyn.com/training/rhce): Red Hat Certified Engineer. Ansible playbooks, roles, collections, Vault. Requires RHCSA. ~40 hrs.
-- [Red Hat Ansible Automation](https://nrdyn.com/training/ansible): Inventories, playbooks, roles, templating, Vault, patterns at scale. No exam, no RHCSA prerequisite. ~24 hrs.
-- [CCNA (200-301)](https://nrdyn.com/training/ccna): Cisco Certified Network Associate. All six exam domains with lab time on real topologies. ~60 hrs.
-- [AWS Solutions Architect Associate (SAA-C03)](https://nrdyn.com/training/aws-saa): Secure, resilient, high-performing, and cost-optimised architecture, with hands-on AWS labs. ~40 hrs.
-- [GCP certification (ACE + PCA)](https://nrdyn.com/training/gcp): Associate Cloud Engineer and Professional Cloud Architect tracks in one course. ~40 hrs.
+- [NVIDIA Agentic AI (NCP-AAI)](https://training.nrdyn.com/nvidia-agentic-ai): NVIDIA-Certified Professional: Agentic AI. Agent architecture, tool use, retrieval, GPU serving, evaluation, guardrails. ~32 hrs.
+- [RHCSA (EX200)](https://training.nrdyn.com/rhcsa): Red Hat Certified System Administrator. Storage, users, services, networking, SELinux, containers. Performance exam. ~40 hrs.
+- [RHCE (EX294)](https://training.nrdyn.com/rhce): Red Hat Certified Engineer. Ansible playbooks, roles, collections, Vault. Requires RHCSA. ~40 hrs.
+- [Red Hat Ansible Automation](https://training.nrdyn.com/ansible): Inventories, playbooks, roles, templating, Vault, patterns at scale. No exam, no RHCSA prerequisite. ~24 hrs.
+- [CCNA (200-301)](https://training.nrdyn.com/ccna): Cisco Certified Network Associate. All six exam domains with lab time on real topologies. ~60 hrs.
+- [AWS Solutions Architect Associate (SAA-C03)](https://training.nrdyn.com/aws-saa): Secure, resilient, high-performing, and cost-optimised architecture, with hands-on AWS labs. ~40 hrs.
+- [GCP certification (ACE + PCA)](https://training.nrdyn.com/gcp): Associate Cloud Engineer and Professional Cloud Architect tracks in one course. ~40 hrs.
 
 ## Company
 
@@ -41,4 +41,8 @@ Each certification has its own page with the vendor's objective domains, the lab
 
 ## Optional
 
-- [Full site content](https://nrdyn.com/llms-full.txt): Complete text of every page in one file.
+- [Full site content](https://nrdyn.com/llms-full.txt): Complete text of every page on nrdyn.com in one file. The four divisions' sites each have their own:
+- [Custom AI, full content](https://ai.nrdyn.com/llms-full.txt)
+- [Training, full content](https://training.nrdyn.com/llms-full.txt)
+- [Digital marketing, full content](https://marketing.nrdyn.com/llms-full.txt)
+- [Products, full content](https://products.nrdyn.com/llms-full.txt)
