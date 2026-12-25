@@ -63,9 +63,10 @@ environment.
 
 ```
 components/ hooks/ lib/ styles/   shared by every site; imports use @/ (the repository root)
-  lib/sites.json                  the sites: name, address, status, Netlify project, menu label, old paths
+  lib/sites.json                  the sites: name, address, status, Netlify project, bar label, menu, old paths
   lib/site.ts                     the site being built, and how pages link across sites
   lib/seo.tsx                     metadata, JSON-LD and page dates, per site
+  components/nav.tsx              the top of every page: the bar of businesses, and the site's own menu
   components/root-layout.tsx      the root layout of every site
   components/not-found-page.tsx   the not-found page of every site
 public-shared/                    files every site serves at the same path (icons, logo, share card)
@@ -151,10 +152,15 @@ stops if two sources offer the same path with different contents.
   `https://<netlifyProject>.netlify.app`.
 - `status`: `live` or `hidden` (see above).
 - `devPort`: the port `npm run dev -- <id>` serves on.
-- `menuLabel`, `footerLabel` (optional): the site's entry in the menu, and in
-  the footer's Divisions column, on every site, in the order of this list.
-  nrdyn.com has neither: the menu's Home entry and the footer's Company column
-  link to it. The entry links to the site's home through `siteHref`: for a live
+- `menu`: the site's own menu, below the bar: `{ "label": "About", "path":
+  "/about" }`, a page of the site or a section of its home page (`/#faq`).
+  Every page of the site carries it, and the checks stop the build when a page
+  or section it names does not exist.
+- `barLabel`, `footerLabel` (optional): the site's entry in the bar of
+  businesses at the top of every page (on a phone, under "More from Nrdyn" in
+  the menu), and in the footer's Divisions column, on every site, in the order
+  of this list. nrdyn.com has no `footerLabel`: the footer's Company column
+  links to it. The entry links to the site's home through `siteHref`: for a live
   site, `https://<host>/`; for a hidden one, its nrdyn.com address, the `from`
   of its `legacy` entry whose `to` is `/`. If a hidden site with a label has no
   such entry, `lib/site.ts` throws and the build of every other site stops. If
@@ -213,15 +219,16 @@ nrdyn.com then go to the new address automatically.
 5. `scripts/build-seo.py seo <id>`: for a live site, `sitemap.xml` and
    `llms-full.txt` scraped from the built HTML; for a hidden one, its
    `robots.txt` and `_headers`;
-6. `scripts/check.mjs <id>`: links, images and structured data resolve inside
-   the site, canonical and noindex match the status, nothing links to a hidden
-   address or a subdomain of one (and a live site names none at all, not even
-   with its "/" or ":" escaped, as in a share link), every output file is
-   accounted for, old addresses and forwards are consistent, Tailwind reads
-   every file of code, every page has its git date, and the site's
-   `netlify.toml` is complete. `npm run build:all` then type-checks every file
-   (each `next build` checks only what its site imports) and checks that the
-   links between sites land on pages that exist.
+6. `scripts/check.mjs <id>`: links (with the section they name), images and
+   structured data resolve inside the site, canonical and noindex match the
+   status, nothing links to a hidden address or a subdomain of one (and a live
+   site names none at all, not even with its "/" or ":" escaped, as in a share
+   link), every output file is accounted for, old addresses and forwards are
+   consistent, Tailwind reads every file of code, every page has its git date,
+   and the site's `netlify.toml` is complete. `npm run build:all` then
+   type-checks every file (each `next build` checks only what its site
+   imports) and checks that the links between sites land on pages and sections
+   that exist.
 
 Netlify: the existing project `nrdyn` builds from the repository root with the
 root `netlify.toml` (`npm run build`, publishing `sites/apex/out`). Each other

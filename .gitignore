@@ -28,7 +28,7 @@ next-env.d.ts
 # scripts/build-seo.py). sitemap.xml and llms-full.txt are written straight
 # into sites/<id>/out.
 /sites/*/public/
-/lib/page-dates.json
+/lib/page-dates.json*
 
 # Claude Code
 # The shared launch config is tracked; settings.local.json is not — it holds

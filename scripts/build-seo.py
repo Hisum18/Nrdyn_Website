@@ -30,6 +30,7 @@ import datetime
 import functools
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -176,7 +177,11 @@ def build_dates(check_site=None, dev=False):
                     entry["from"] = "today, dev server only"
             pages[route] = entry
         dates[site["id"]] = {"pages": pages}
-    DATES_FILE.write_text(json.dumps(dates, indent=2) + "\n", encoding="utf-8")
+    # Every site's build writes this one file, with the same content. Replaced in
+    # one step, so a build that runs beside this one never reads half a file.
+    partial = DATES_FILE.with_name(f"{DATES_FILE.name}.{os.getpid()}.tmp")
+    partial.write_text(json.dumps(dates, indent=2) + "\n", encoding="utf-8")
+    os.replace(partial, DATES_FILE)
 
     for site_id, routes_missing in missing.items():
         note = "using today's date in the dev server" if dev else "no committed date"

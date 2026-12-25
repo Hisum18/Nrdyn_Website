@@ -10,20 +10,34 @@ export interface NavLink {
   href: string;
 }
 
+/**
+ * The business a page belongs to: of the bar's entries that are paths on this
+ * site, the one the page sits at or below. While nrdyn.com borrows a business's
+ * pages, /training/rhcsa is Training's and everything else is nrdyn.com's own.
+ * On a business's own site the only path in the bar is its own, "/".
+ */
+function businessOf(pathname: string, businesses: NavLink[]): NavLink | undefined {
+  return businesses
+    .filter(({ href }) => href === "/" || pathname === href || pathname.startsWith(`${href}/`))
+    .sort((a, b) => b.href.length - a.href.length)[0];
+}
+
 /* The interactive half of the nav. Every href arrives ready-made from
    components/nav.tsx, a server component: importing lib/site.ts here would
    ship the whole site list (lib/sites.json) to the browser in this bundle. */
 export function NavMenu({
+  businesses,
   links: LINKS,
-  homeHref,
+  homeLabel,
   ctaText,
   ctaLabel,
   ctaHref,
 }: {
+  businesses: NavLink[];
   links: NavLink[];
-  homeHref: string;
+  homeLabel: string;
   ctaText: string;
-  ctaLabel: string;
+  ctaLabel?: string;
   ctaHref: string;
 }) {
   const pathname = usePathname();
@@ -73,8 +87,27 @@ export function NavMenu({
     };
   }, [open]);
 
+  /* The bar's list, in the bar on a wide screen and in the panel on a phone.
+     "true" rather than "page": the entry marks the business the page is part
+     of, and on /training/rhcsa it links to a different page, /training. */
+  const current = businessOf(pathname, businesses);
+  const businessList = (
+    <ul>
+      {businesses.map((business) => (
+        <li key={business.href}>
+          <Link href={business.href} aria-current={business === current ? "true" : undefined}>
+            {business.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <header>
+      <nav className="business-bar" aria-label="Nrdyn businesses">
+        {businessList}
+      </nav>
       <nav
         className={`nav${scrolled ? " is-scrolled" : ""}`}
         aria-label="Main navigation"
@@ -84,9 +117,9 @@ export function NavMenu({
       >
         <div className="nav-inner">
           <Link
-            aria-label="Nrdyn home"
+            aria-label={homeLabel}
             className="nav-brand"
-            href={homeHref}
+            href="/"
             style={{ textDecoration: "none", color: "inherit" }}
           >
             <BrandMark className="brand-mark" />
@@ -145,6 +178,10 @@ export function NavMenu({
         <Link href={ctaHref} className="nav-cta" aria-label={ctaLabel}>
           {ctaText}
         </Link>
+        <nav className="panel-businesses" aria-labelledby="panel-businesses-title">
+          <p id="panel-businesses-title">More from Nrdyn</p>
+          {businessList}
+        </nav>
       </div>
     </header>
   );

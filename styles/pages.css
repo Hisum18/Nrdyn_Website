@@ -1169,7 +1169,7 @@ a.stack-layer:hover {
      substance, and the scroll cue below exists only because of that. At 78 the
      top of the next section shows, which both answers the question and takes a
      fifth of a screen off all five pages. */
-  min-height: 78svh;
+  min-height: calc(78svh - var(--bar-h));
   display: flex;
   flex-direction: column;
   justify-content: center;

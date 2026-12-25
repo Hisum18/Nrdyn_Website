@@ -163,16 +163,17 @@ for (const [rel, text] of Object.entries(files)) {
   fs.writeFileSync(path.join(dir, rel), text);
 }
 
-const entry = { id, name: `Nrdyn ${title}`, host, netlifyProject, status: "hidden", devPort, legacy: [] };
+const entry = { id, name: `Nrdyn ${title}`, host, netlifyProject, status: "hidden", devPort, menu: [], legacy: [] };
 console.log(`Wrote sites/${id}/. Now:
 
 1. Add this entry to "sites" in lib/sites.json:
 
 ${JSON.stringify(entry, null, 2).replace(/^/gm, "     ")}
 
-   Leave out menuLabel and footerLabel (they put the site in every menu and
-   footer) until its pages have an address to link to: a legacy entry plus a
-   borrowed page on nrdyn.com, or status "live". A link to a hidden site
+   "menu" is the site's own menu, such as { "label": "FAQ", "path": "/#faq" }.
+   Leave out barLabel and footerLabel (they put the site in every page's bar
+   and footer) until its pages have an address to link to: a legacy entry plus
+   a borrowed page on nrdyn.com, or status "live". A link to a hidden site
    without one stops every build.
 
 2. Add sites/${id} to the last list in the ignore rule of the root netlify.toml,
