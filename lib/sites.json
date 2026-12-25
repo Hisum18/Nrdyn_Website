@@ -1,5 +1,5 @@
 {
-  "$comment": "The one list of sites this repository builds, one per address. Read by lib/site.ts (links, menu, footer, SEO), scripts/*.mjs and scripts/build-seo.py; README.md explains every field. status: live = served and indexed on its own address. hidden = built and deployable on its own address, but noindex on every page and linked from nowhere, while nrdyn.com keeps serving its pages at their old addresses by borrowing them (sites/apex/app/...). legacy: the old nrdyn.com paths of a site's pages, only ever added to. While a site is hidden, the first entry whose `to` matches a path is the address nrdyn.com serves that page at.",
+  "$comment": "The one list of sites this repository builds, one per address. Read by lib/site.ts (links, bar, menus, footer, SEO), scripts/*.mjs and scripts/build-seo.py; README.md explains every field. status: live = served and indexed on its own address. hidden = built and deployable on its own address, but noindex on every page and linked from nowhere, while nrdyn.com keeps serving its pages at their old addresses by borrowing them (sites/apex/app/...). legacy: the old nrdyn.com paths of a site's pages, only ever added to. While a site is hidden, the first entry whose `to` matches a path is the address nrdyn.com serves that page at.",
   "sites": [
     {
       "id": "apex",
@@ -9,6 +9,12 @@
       "netlifyProject": "nrdyn",
       "status": "live",
       "devPort": 3000,
+      "barLabel": "Nrdyn",
+      "menu": [
+        { "label": "Home", "path": "/" },
+        { "label": "About", "path": "/about" },
+        { "label": "Contact", "path": "/contact" }
+      ],
       "legacy": []
     },
     {
@@ -18,7 +24,11 @@
       "netlifyProject": "nrdyn-ai",
       "status": "hidden",
       "devPort": 3001,
-      "menuLabel": "Custom AI",
+      "barLabel": "AI Engineering",
+      "menu": [
+        { "label": "Services", "path": "/#services" },
+        { "label": "FAQ", "path": "/#faq" }
+      ],
       "footerLabel": "Custom AI Solutions",
       "legacy": [
         { "from": "/custom-ai-solutions", "to": "/" }
@@ -31,7 +41,11 @@
       "netlifyProject": "nrdyn-training",
       "status": "hidden",
       "devPort": 3002,
-      "menuLabel": "Training",
+      "barLabel": "Training",
+      "menu": [
+        { "label": "Certifications", "path": "/#courses" },
+        { "label": "FAQ", "path": "/#faq" }
+      ],
       "footerLabel": "Training & Certifications",
       "legacy": [
         { "from": "/training", "to": "/" },
@@ -45,7 +59,11 @@
       "netlifyProject": "nrdyn-marketing",
       "status": "hidden",
       "devPort": 3003,
-      "menuLabel": "Marketing",
+      "barLabel": "Marketing",
+      "menu": [
+        { "label": "Services", "path": "/#services" },
+        { "label": "FAQ", "path": "/#faq" }
+      ],
       "footerLabel": "Digital Marketing",
       "legacy": [
         { "from": "/digital-marketing", "to": "/" }
@@ -58,7 +76,12 @@
       "netlifyProject": "nrdyn-products",
       "status": "hidden",
       "devPort": 3004,
-      "menuLabel": "Products",
+      "barLabel": "Products",
+      "menu": [
+        { "label": "Aldyn", "path": "/#features" },
+        { "label": "Goaldyn", "path": "/#goaldyn" },
+        { "label": "Fasih", "path": "/#fasih" }
+      ],
       "footerLabel": "Products",
       "legacy": [
         { "from": "/products", "to": "/" },

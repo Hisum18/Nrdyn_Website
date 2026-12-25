@@ -9,6 +9,8 @@
  *   - every internal link, image, script, stylesheet, form target and
  *     structured-data address resolves to a file in the site's out/, and every
  *     structured-data reference ({"@id": ...}) to a node on the same page;
+ *   - every link to a section ("#faq", "/#courses") names an element that the
+ *     page it lands on has;
  *   - images are the site's own files (the CSP allows no other address);
  *   - canonical: a live site's pages name their own address (home with or
  *     without the final slash); a hidden site has none at all;
@@ -32,7 +34,8 @@
  *     404 rules, a forced .html -> extensionless forward for every page, and
  *     (for a site other than nrdyn.com) the same headers as nrdyn.com.
  * Across sites (--cross): every link from one site to another lands on a page
- * or file that exists, and the hidden-address rules above hold for every site.
+ * or file that exists, and on a section that page has, and the hidden-address
+ * rules above hold for every site.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -117,6 +120,33 @@ export function isPage(files, pathname) {
   if (pathname === "/" || pathname === "") return files.has("index.html");
   const rel = pathname.replace(/^\/+/, "").replace(/\/$/, "");
   return files.has(`${rel}.html`) || files.has(`${rel}/index.html`) || (rel.endsWith(".html") && files.has(rel));
+}
+
+/** The built page a path is served from, as resolves() reads it, or null when it is a file or nothing. */
+function pageAt(files, pathname) {
+  const rel = pathname.replace(/^\/+/, "").replace(/\/$/, "");
+  const candidates = rel === "" ? ["index.html"] : [`${rel}.html`, `${rel}/index.html`, ...(rel.endsWith(".html") ? [rel] : [])];
+  return candidates.find((f) => files.has(f)) ?? null;
+}
+
+/**
+ * The page a link's #fragment is looked for in, when that page has no such
+ * element; null when the link is fine. "#top" and an empty fragment always
+ * work: a browser scrolls to the top for them.
+ */
+function missingSection({ files, read }, u) {
+  let id;
+  try {
+    id = decodeURIComponent(u.hash.slice(1));
+  } catch {
+    id = u.hash.slice(1);
+  }
+  if (!id || id === "top") return null;
+  const rel = pageAt(files, decodedPath(u) ?? "");
+  if (!rel) return null; // a file, or no page at all, which is reported on its own
+  const markup = read(rel).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  for (const m of markup.matchAll(/<[a-z][^>]*?\sid="([^"]*)"/gi)) if (decode(m[1]) === id) return null;
+  return rel;
 }
 
 function sameAddress(a, b) {
@@ -208,7 +238,7 @@ export function checkSite(ctx) {
 
     // every address the page uses
     const check = (kind, value, image) => {
-      if (!value || /^(mailto:|tel:|javascript:|data:|blob:|#)/i.test(value)) return;
+      if (!value || /^(mailto:|tel:|javascript:|data:|blob:)/i.test(value)) return;
       let u;
       try {
         u = new URL(value, base);
@@ -226,6 +256,9 @@ export function checkSite(ctx) {
           err(`${rel}: ${kind} ${value} has a malformed %-escape`);
         } else if (!resolves(files, pathname)) {
           err(`${rel}: ${kind} ${value} does not resolve to a page or file of ${site.host}`);
+        } else if (kind === "link" && u.hash) {
+          const lacking = missingSection(ctx, u);
+          if (lacking) err(`${rel}: links to ${value}, but ${lacking} has no element with id="${u.hash.slice(1)}"`);
         }
       } else if (hostOf.has(u.host)) {
         if (image) err(`${rel}: image ${value} is on ${u.host}; the CSP (img-src 'self') only allows ${site.host}'s own files`);
@@ -666,6 +699,10 @@ export function checkCross(builds, sites) {
         const pathname = decodedPath(u);
         if (pathname === null) errors.push(`${b.site.host}: ${ref.rel} uses ${ref.url}, which has a malformed %-escape`);
         else if (!resolves(target.files, pathname)) errors.push(`${b.site.host}: ${ref.rel} uses ${ref.url}, which is not a page or file of ${u.host}`);
+        else if (ref.kind === "link" && u.hash) {
+          const lacking = missingSection(target, u);
+          if (lacking) errors.push(`${b.site.host}: ${ref.rel} links to ${ref.url}, but ${lacking} on ${u.host} has no element with id="${u.hash.slice(1)}"`);
+        }
       }
     }
     // Each site's own check already stops on these; repeated here so that

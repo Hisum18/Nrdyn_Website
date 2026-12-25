@@ -151,11 +151,70 @@ body {
   transition: background 600ms ease;
 }
 
+/* ─── Bar of businesses ─── */
+/* A slim row across the very top: every Nrdyn business, the current one marked.
+   It belongs to the page, not the window, so it scrolls away, and the capsule
+   below it then takes its usual place at the top edge (.nav.is-scrolled). Under
+   801px there is no room for a second row, so the bar is gone and the same
+   links sit in the menu panel (.panel-businesses). */
+:root { --bar-h: 0px; }
+.business-bar { display: none; }
+@media (min-width: 801px) {
+  :root { --bar-h: 34px; }
+  .business-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 101;
+    display: flex;
+    justify-content: center;
+    height: var(--bar-h);
+    background: color-mix(in oklab, var(--bg) 78%, transparent);
+    border-bottom: 0.5px solid var(--line);
+    backdrop-filter: blur(14px);
+  }
+}
+.business-bar ul { display: flex; gap: 4px; list-style: none; }
+.business-bar li { display: flex; }
+.business-bar a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 12px;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+/* Weight and a line, not colour alone, mark the current business. */
+.business-bar a:hover,
+.business-bar a[aria-current] { color: var(--fg); }
+.business-bar a[aria-current] { font-weight: 600; }
+.business-bar a:hover::after,
+.business-bar a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -0.5px;
+  height: 2px;
+  background: currentColor;
+}
+.business-bar a[aria-current]::after { background: var(--accent); }
+/* The global ring is drawn outside the link, where the window's edge cuts it. */
+.business-bar a:focus-visible { outline-offset: -3px; }
+/* The bar pushes the page down by its own height, so the header covers no
+   page's first line. The tall opening sections (.hero, .page-hero--focus) give
+   that height back, so what follows them shows as much as before. */
+main { padding-top: var(--bar-h); }
+
 /* ─── Top nav ─── */
 .nav {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: var(--bar-h); left: 0; right: 0;
   z-index: 100;
+  transition: top 460ms cubic-bezier(0.2, 0.7, 0.2, 1);
   /* The bar itself is only a positioning frame now — it paints nothing. All
      the surface treatment lives on .nav-inner so the header can contract into
      a floating capsule instead of a full-bleed strip. */
@@ -163,6 +222,7 @@ body {
   font-size: 13px;
   letter-spacing: -0.005em;
 }
+.nav.is-scrolled { top: 0; }
 /* Everything in the bar rides inside a centred container so the header can be
    inset from the viewport edge rather than spanning it. At the top of the page
    it is wide and invisible; once you scroll it narrows, picks up a border and
@@ -411,6 +471,11 @@ body {
   flex-direction: column;
   gap: 2px;
   padding: 84px var(--pad) 24px;
+  /* The page behind is locked while the panel is open, so on a short screen
+     (a phone on its side) the panel itself has to scroll. */
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: color-mix(in oklab, var(--bg) 97%, transparent);
   backdrop-filter: blur(24px) saturate(150%);
   border-bottom: 0.5px solid var(--line);
@@ -445,6 +510,32 @@ body {
 }
 .nav-panel .nav-cta:hover,
 .nav-panel .nav-cta:focus-visible { color: var(--bg); padding-left: 24px; }
+/* The bar's links, on a phone: two columns under their own small title. */
+.panel-businesses {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 0.5px solid var(--line);
+}
+.panel-businesses p {
+  padding: 0 4px 4px;
+  font-size: 13px;
+  color: var(--fg-dim);
+}
+.panel-businesses ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  list-style: none;
+}
+.nav-panel .panel-businesses a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 16px;
+}
+.nav-panel .panel-businesses a[aria-current] { color: var(--accent); }
 /* Stop the page scrolling behind an open panel. */
 body.nav-open { overflow: hidden; }
 
@@ -468,7 +559,7 @@ section { position: relative; z-index: 2; }
      inside a full-viewport box (rather than pinning it to the top padding, as
      a bare min-height did before) is what avoids the stranded whitespace this
      comment used to warn about. */
-  min-height: 100svh;
+  min-height: calc(100svh - var(--bar-h));
   display: flex;
   flex-direction: column;
   justify-content: center;

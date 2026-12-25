@@ -23,7 +23,7 @@ const training = {
 };
 const ai = { id: "ai", name: "Nrdyn AI", host: "ai.nrdyn.com", netlifyProject: "nrdyn-ai", status: "hidden", devPort: 3001, legacy: [{ from: "/custom-ai-solutions", to: "/" }] };
 
-function page({ robots, canonical, links = [], images = [], jsonLd } = {}) {
+function page({ robots, canonical, links = [], images = [], ids = [], jsonLd } = {}) {
   return [
     "<!DOCTYPE html><html><head>",
     robots ? `<meta name="robots" content="${robots}"/>` : "",
@@ -31,6 +31,7 @@ function page({ robots, canonical, links = [], images = [], jsonLd } = {}) {
     "</head><body>",
     ...links.map((href) => `<a href="${href}">x</a>`),
     ...images.map((src) => `<img src="${src}" alt=""/>`),
+    ...ids.map((id) => `<section class="x" id="${id}"></section>`),
     jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : "",
     "</body></html>",
   ].join("");
@@ -57,7 +58,7 @@ function tomlFor(site, routes, { folders, redirects = [] } = {}) {
 /** A small live nrdyn.com that passes every check. */
 function liveCtx({ sites = [apex, training], pages: extraPages = {}, routes: extraRoutes = [], ...over } = {}) {
   const pages = {
-    "index.html": page({ robots: "index, follow", canonical: "https://nrdyn.com", links: ["/about", "#faq", "https://nrdyn.com/about"] }),
+    "index.html": page({ robots: "index, follow", canonical: "https://nrdyn.com", links: ["/about", "#faq", "https://nrdyn.com/about"], ids: ["faq"] }),
     "about.html": page({ robots: "index, follow", canonical: "https://nrdyn.com/about", links: ["/"], images: ["/logo.png"] }),
     "thanks.html": page({ robots: "noindex, follow" }),
     "404.html": page({ robots: "noindex" }),
@@ -147,6 +148,16 @@ test("a correct live site and a correct hidden site pass", () => {
 test("a broken internal link fails", () => {
   fails(liveCtx({ pages: { "index.html": page({ canonical: "https://nrdyn.com", links: ["/abuot"] }) } }), /\/abuot does not resolve/);
   fails(liveCtx({ pages: { "index.html": page({ canonical: "https://nrdyn.com", links: ["https://nrdyn.com/nowhere"] }) } }), /nowhere does not resolve/);
+});
+
+test("a link to a section the page does not have fails, on this page and on another", () => {
+  const home = (links) => liveCtx({ pages: { "index.html": page({ robots: "index, follow", canonical: "https://nrdyn.com", links, ids: ["faq", "a&b"] }) } });
+  assert.deepEqual(errorsOf(home(["#faq", "/#faq", "https://nrdyn.com/#faq", "#", "#top", "#a&b", "/logo.png#x"])), []);
+  fails(home(["#pricing"]), /^index\.html: links to #pricing, but index\.html has no element with id="pricing"$/);
+  fails(home(["/about#faq"]), /^index\.html: links to \/about#faq, but about\.html has no element with id="faq"$/);
+  // named in a script or in an attribute's text, not on an element
+  const named = '<html><head><meta name="robots" content="index"/><link rel="canonical" href="https://nrdyn.com"/></head><body><a href="#x">x</a><script>const s = \'<p id="x">\';</script></body></html>';
+  fails(liveCtx({ pages: { "index.html": named } }), /links to #x, but index\.html has no element/);
 });
 
 test("a missing image, or one from another address, fails", () => {
@@ -438,6 +449,11 @@ test("across sites: links land on real pages, and hidden addresses appear nowher
   const h = hiddenCtx();
   const brokenCross = { ...h, read: (rel) => (rel === "index.html" ? page({ robots: "noindex", links: ["https://nrdyn.com/nowhere"] }) : h.read(rel)) };
   assert.match(checkCross([build(liveCtx()), build(brokenCross)], sites).join("\n"), /nrdyn\.com\/nowhere, which is not a page/);
+
+  const sections = { ...h, read: (rel) => (rel === "index.html" ? page({ robots: "noindex", links: ["https://nrdyn.com/#faq", "https://nrdyn.com/#nowhere"] }) : h.read(rel)) };
+  assert.deepEqual(checkCross([build(liveCtx()), build(sections)], sites), [
+    'training.nrdyn.com: index.html links to https://nrdyn.com/#nowhere, but index.html on nrdyn.com has no element with id="nowhere"',
+  ]);
 
   const mentions = liveCtx({ pages: { "about.html": page({ canonical: "https://nrdyn.com/about" }) + "see training.nrdyn.com" } });
   assert.match(checkCross([build(mentions), build(hiddenCtx())], sites).join("\n"), /mentions training\.nrdyn\.com/);
