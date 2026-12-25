@@ -4,7 +4,7 @@
 
 Builds custom AI agents and the infrastructure to run them: AI infrastructure, system and network engineering, observability and telemetry, and cloud consulting. Agents are deployed on infrastructure Nrdyn secures end-to-end.
 
-Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Contact: info@nrdyn.com · Company website: https://nrdyn.com/
+Nrdyn (also written NRDYN) is one company with five businesses: recruiting, custom AI solutions, training and certifications, digital marketing, and software products. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Contact: info@nrdyn.com · Company website: https://nrdyn.com/
 
 ## Pages
 
@@ -12,9 +12,9 @@ Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024
 
 ## Company
 
-- [About Nrdyn](https://nrdyn.com/about): What the company is, the four divisions and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
-- [Contact](https://nrdyn.com/contact): Contact form routed by division, or email info@nrdyn.com.
-- [Summary of the whole company](https://nrdyn.com/llms.txt): The four divisions and their pages.
+- [About Nrdyn](https://nrdyn.com/about): What the company is, the five businesses and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
+- [Contact](https://nrdyn.com/contact): Contact form routed by business, or email info@nrdyn.com.
+- [Summary of the whole company](https://nrdyn.com/llms.txt): The five businesses and their pages.
 
 ## Optional
 

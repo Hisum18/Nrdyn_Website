@@ -23,9 +23,9 @@ import { siteHref } from "@/lib/site";
 const ACCENT = "#C98A5E";
 
 const SEO = {
-  title: "About Nrdyn — One Company, Four Divisions in Annandale, VA",
+  title: "About Nrdyn — One Company, Five Businesses in Annandale, VA",
   description:
-    "Nrdyn is one company with four divisions: custom AI solutions, certification training, digital marketing, and software products. Founded 2024.",
+    "Nrdyn is one company with five businesses: recruiting, custom AI, certification training, digital marketing and software products. Founded 2024.",
   path: "/about",
 };
 
@@ -34,9 +34,9 @@ export const metadata = buildMetadata({
   keywords:
     "about Nrdyn, Nrdyn company, AI company Annandale Virginia, Northern Virginia AI consulting, Nrdyn divisions",
   ogDescription:
-    "One company with four divisions — custom AI, training, marketing, and software products. Based in Annandale, Virginia.",
+    "One company with five businesses: recruiting, custom AI, training, marketing and software products. Based in Annandale, Virginia.",
   twitterTitle: "About Nrdyn",
-  twitterDescription: "One company, four divisions. Based in Annandale, Virginia.",
+  twitterDescription: "One company, five businesses. Based in Annandale, Virginia.",
 });
 
 const jsonLd = graph(
@@ -59,6 +59,12 @@ const jsonLd = graph(
 );
 
 const DIVISIONS = [
+  {
+    site: "apex",
+    badge: "Recruiting",
+    title: "Recruiting",
+    body: "We find, screen and introduce people worth interviewing: permanent hires, contract staff and executive search.",
+  },
   {
     site: "ai",
     badge: "Engineering",
@@ -88,8 +94,8 @@ const DIVISIONS = [
 const BASICS = [
   { label: "Founded", value: "2024" },
   { label: "Based in", value: "Annandale, Virginia" },
-  { label: "Serving", value: "DC metro & nationwide" },
-  { label: "Divisions", value: "Four" },
+  { label: "Serving", value: "Nationwide" },
+  { label: "Businesses", value: "Five" },
 ];
 
 export default function AboutPage() {
@@ -112,12 +118,12 @@ export default function AboutPage() {
         <header className="page-hero">
           <div className="eyebrow hero-intro hero-intro-1">About</div>
           <h1 className="hero-intro hero-intro-2">
-            One company, <span className="accent">four divisions.</span>
+            One company, <span className="accent">five businesses.</span>
           </h1>
           <p className="lede hero-intro hero-intro-3">
-            Nrdyn builds AI systems, trains the people who run them, grows the
-            businesses that depend on them, and ships software of its own. Four
-            divisions, one standard, one number to call.
+            Nrdyn finds people worth hiring, builds AI systems, trains the people
+            who run them, grows the businesses that depend on them, and ships
+            software of its own.
           </p>
         </header>
 
@@ -133,13 +139,13 @@ export default function AboutPage() {
           <div className="section-head reveal" style={{ paddingLeft: 0, paddingRight: 0 }}>
             <div>
               <div className="eyebrow">What we do</div>
-              <h2>The four divisions</h2>
+              <h2>The five businesses</h2>
             </div>
             <p className="lede">
               Each one stands on its own. The point is that they don&apos;t have to.
             </p>
           </div>
-          {/* Not numbered. These are four parts of one company, not four steps
+          {/* Not numbered. These are five parts of one company, not five steps
               in a process, and an ordinal would assert a sequence that isn't
               there. The badge carries the distinction instead. */}
           <div className="svc-index-wrap">
@@ -191,10 +197,9 @@ export default function AboutPage() {
               </div>
               <div className="svc-body">
                 <p>
-                  Nrdyn is based in Annandale, Virginia, inside the Washington,
-                  D.C. metropolitan area. Training runs live online or onsite, and
-                  engineering and marketing engagements run remotely across the
-                  United States.
+                  Nrdyn is based in Annandale, Virginia. Training runs live online
+                  or onsite, and engineering and marketing engagements run remotely
+                  across the United States.
                 </p>
                 <p>
                   If you are local, onsite delivery against your own environment is
@@ -209,8 +214,8 @@ export default function AboutPage() {
         <section className="cta">
           <h2 className="reveal">Start a conversation</h2>
           <p className="reveal">
-            Tell us what you&apos;re building, who needs training, or what you want
-            to grow. The division that handles it will answer.
+            Tell us who you need, what you&apos;re building, who needs training, or what you want
+            to grow. The people who handle it will answer.
           </p>
           <div className="hero-ctas reveal" style={{ justifyContent: "center" }}>
             <Link href={siteHref("apex", "/contact")} className="btn btn-primary">

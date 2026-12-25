@@ -17,7 +17,7 @@ const ACCENT = "#C98A5E";
 const SEO = {
   title: "Privacy Policy — Nrdyn",
   description:
-    "How Nrdyn collects, uses, and retains information from nrdyn.com, including the contact form, hosting logs, and web fonts.",
+    "How Nrdyn collects, uses, and retains information from nrdyn.com, including its forms, résumés, hosting logs, and web fonts.",
   path: "/privacy",
 };
 
@@ -76,9 +76,16 @@ export default function PrivacyPage() {
           </p>
           <ul>
             <li>
-              <strong>Contact form.</strong> If you submit our contact form, we
-              receive the details you provide (name, email, company, and message). We
-              use them solely to respond to your inquiry.
+              <strong>Our forms.</strong> If you submit our contact form, we
+              receive the details you provide (name, email, company, and message). The
+              form for employers also asks for the role and where the work is. We use
+              these details solely to respond to your inquiry.
+            </li>
+            <li>
+              <strong>Résumés.</strong> If you email us your résumé, the people who
+              recruit at Nrdyn use it to look for a job for you. An employer sees it
+              only after you say yes to that job. We keep it for as long as you want
+              us to look for you. Email us and we delete it.
             </li>
             <li>
               <strong>Email.</strong> If you email info@nrdyn.com, we receive your

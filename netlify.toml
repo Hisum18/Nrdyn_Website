@@ -63,6 +63,18 @@
   force = true
 
 [[redirects]]
+  from = "/employers.html"
+  to = "/employers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/candidates.html"
+  to = "/candidates"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/about.html"
   to = "/about"
   status = 301
