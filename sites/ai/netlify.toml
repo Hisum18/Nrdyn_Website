@@ -3,10 +3,7 @@
 # directory is sites/ai. Its Base directory is empty, so the build runs at
 # the repository root and every path here is relative to the root.
 #
-# The site is hidden: it builds and deploys, but every page says noindex, the
-# build adds an X-Robots-Tag: noindex header, and nothing links to it.
-# nrdyn.com serves the same pages at their old addresses (/custom-ai-solutions...)
-# until the switch makes this site live.
+# Its page used to be nrdyn.com/custom-ai-solutions, which now forwards here.
 
 # `ignore` skips the build when a push changes nothing this site is built
 # from: shared code and top-level files rebuild it, Markdown files, .github
@@ -18,6 +15,24 @@
 
 [build.processing]
   skip_processing = true
+
+# ─── Netlify's own addresses → ai.nrdyn.com ───
+# Without these, the project's netlify.app addresses would serve a second
+# public copy of the site. They come first because the first matching rule
+# wins. Deploy previews and deploy permalinks have other hostnames and still
+# open.
+
+[[redirects]]
+  from = "https://nrdyn-ai.netlify.app/*"
+  to = "https://ai.nrdyn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://main--nrdyn-ai.netlify.app/*"
+  to = "https://ai.nrdyn.com/:splat"
+  status = 301
+  force = true
 
 # ─── Not-found addresses ───
 # As on nrdyn.com: the not-found page is built as 404.html and _not-found.html,

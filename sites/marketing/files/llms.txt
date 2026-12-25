@@ -1,0 +1,21 @@
+# Nrdyn Marketing
+
+> Nrdyn's digital marketing agency.
+
+Full-service growth: website design, SEO, PPC, social, content, email, branding, conversion optimization, analytics, and lead generation.
+
+Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Contact: info@nrdyn.com · Company website: https://nrdyn.com/
+
+## Pages
+
+- [Digital Marketing Agency](https://marketing.nrdyn.com/): Website design, SEO, PPC and paid ads, social media, content marketing, email marketing, branding, conversion rate optimization, analytics, and lead generation.
+
+## Company
+
+- [About Nrdyn](https://nrdyn.com/about): What the company is, the four divisions and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
+- [Contact](https://nrdyn.com/contact): Contact form routed by division, or email info@nrdyn.com.
+- [Summary of the whole company](https://nrdyn.com/llms.txt): The four divisions and their pages.
+
+## Optional
+
+- [Full site content](https://marketing.nrdyn.com/llms-full.txt): Complete text of every page in one file.

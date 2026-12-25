@@ -3,10 +3,8 @@
 # directory is sites/training. Its Base directory is empty, so the build runs at
 # the repository root and every path here is relative to the root.
 #
-# The site is hidden: it builds and deploys, but every page says noindex, the
-# build adds an X-Robots-Tag: noindex header, and nothing links to it.
-# nrdyn.com serves the same pages at their old addresses (/training...)
-# until the switch makes this site live.
+# Its pages used to be nrdyn.com/training and the addresses below it, which now
+# forward here.
 
 # `ignore` skips the build when a push changes nothing this site is built
 # from: shared code and top-level files rebuild it, Markdown files, .github
@@ -18,6 +16,24 @@
 
 [build.processing]
   skip_processing = true
+
+# ─── Netlify's own addresses → training.nrdyn.com ───
+# Without these, the project's netlify.app addresses would serve a second
+# public copy of the site. They come first because the first matching rule
+# wins. Deploy previews and deploy permalinks have other hostnames and still
+# open.
+
+[[redirects]]
+  from = "https://nrdyn-training.netlify.app/*"
+  to = "https://training.nrdyn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://main--nrdyn-training.netlify.app/*"
+  to = "https://training.nrdyn.com/:splat"
+  status = 301
+  force = true
 
 # ─── Not-found addresses ───
 # As on nrdyn.com: the not-found page is built as 404.html and _not-found.html,

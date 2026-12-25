@@ -1,5 +1,5 @@
 {
-  "$comment": "The one list of sites this repository builds, one per address. Read by lib/site.ts (links, bar, menus, footer, SEO), scripts/*.mjs and scripts/build-seo.py; README.md explains every field. status: live = served and indexed on its own address. hidden = built and deployable on its own address, but noindex on every page and linked from nowhere, while nrdyn.com keeps serving its pages at their old addresses by borrowing them (sites/apex/app/...). legacy: the old nrdyn.com paths of a site's pages, only ever added to. While a site is hidden, the first entry whose `to` matches a path is the address nrdyn.com serves that page at.",
+  "$comment": "The one list of sites this repository builds, one per address. Read by lib/site.ts (links, bar, menus, footer, SEO), scripts/*.mjs and scripts/build-seo.py; README.md explains every field. status: live = served and indexed on its own address. hidden = built and deployable on its own address, but noindex on every page and linked from nowhere, while nrdyn.com keeps serving its pages at their old addresses by borrowing them (sites/apex/app/...). legacy: the old nrdyn.com paths of a site's pages, and legacyFiles: the files that moved with them, both only ever added to. nrdyn.com forwards them to a live site. While a site is hidden, the first entry whose `to` matches a path is the address nrdyn.com serves that page at.",
   "sites": [
     {
       "id": "apex",
@@ -22,7 +22,7 @@
       "name": "Nrdyn AI",
       "host": "ai.nrdyn.com",
       "netlifyProject": "nrdyn-ai",
-      "status": "hidden",
+      "status": "live",
       "devPort": 3001,
       "barLabel": "AI Engineering",
       "menu": [
@@ -32,14 +32,15 @@
       "footerLabel": "Custom AI Solutions",
       "legacy": [
         { "from": "/custom-ai-solutions", "to": "/" }
-      ]
+      ],
+      "legacyFiles": ["/og-custom-ai.png"]
     },
     {
       "id": "training",
       "name": "Nrdyn Training",
       "host": "training.nrdyn.com",
       "netlifyProject": "nrdyn-training",
-      "status": "hidden",
+      "status": "live",
       "devPort": 3002,
       "barLabel": "Training",
       "menu": [
@@ -49,15 +50,23 @@
       "footerLabel": "Training & Certifications",
       "legacy": [
         { "from": "/training", "to": "/" },
+        { "from": "/training/nvidia-agentic-ai", "to": "/nvidia-agentic-ai" },
+        { "from": "/training/rhcsa", "to": "/rhcsa" },
+        { "from": "/training/rhce", "to": "/rhce" },
+        { "from": "/training/ansible", "to": "/ansible" },
+        { "from": "/training/ccna", "to": "/ccna" },
+        { "from": "/training/aws-saa", "to": "/aws-saa" },
+        { "from": "/training/gcp", "to": "/gcp" },
         { "from": "/training/*", "to": "/:splat" }
-      ]
+      ],
+      "legacyFiles": ["/og-training.png"]
     },
     {
       "id": "marketing",
       "name": "Nrdyn Marketing",
       "host": "marketing.nrdyn.com",
       "netlifyProject": "nrdyn-marketing",
-      "status": "hidden",
+      "status": "live",
       "devPort": 3003,
       "barLabel": "Marketing",
       "menu": [
@@ -67,14 +76,15 @@
       "footerLabel": "Digital Marketing",
       "legacy": [
         { "from": "/digital-marketing", "to": "/" }
-      ]
+      ],
+      "legacyFiles": ["/og-marketing.png"]
     },
     {
       "id": "products",
       "name": "Nrdyn Products",
       "host": "products.nrdyn.com",
       "netlifyProject": "nrdyn-products",
-      "status": "hidden",
+      "status": "live",
       "devPort": 3004,
       "barLabel": "Products",
       "menu": [
@@ -86,6 +96,22 @@
       "legacy": [
         { "from": "/products", "to": "/" },
         { "from": "/aldyn", "to": "/" }
+      ],
+      "legacyFiles": [
+        "/og-aldyn.png",
+        "/aldyn-laptop-overview.webp",
+        "/aldyn-shot-cases.webp",
+        "/aldyn-shot-deadlines.webp",
+        "/aldyn-shot-defense.webp",
+        "/aldyn-shot-inbox.webp",
+        "/fasih-icon.webp",
+        "/fasih-phone-dictionary.webp",
+        "/fasih-phone-library.webp",
+        "/fasih-phone-today.webp",
+        "/goaldyn-icon.webp",
+        "/goaldyn-phone-focus.webp",
+        "/goaldyn-phone-habits.webp",
+        "/goaldyn-phone-tasks.webp"
       ]
     }
   ]

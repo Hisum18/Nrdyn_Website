@@ -37,6 +37,8 @@ export interface Site {
   footerLabel?: string;
   /** Old nrdyn.com paths of this site's pages. Only ever added to. */
   legacy: { from: string; to: string }[];
+  /** Files nrdyn.com served for those pages, at the same path here. Only ever added to. */
+  legacyFiles?: string[];
 }
 
 export const SITES = data.sites as Site[];

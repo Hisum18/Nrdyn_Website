@@ -1,0 +1,25 @@
+# Nrdyn Products
+
+> Nrdyn's software products: Aldyn, AI software for IRS tax audits, and two free iOS apps, Goaldyn and Fasih.
+
+Aldyn: AI software for IRS tax audits — AI case management, a cross-check that reviews a tax attorney's work, connected AI email across multiple inboxes (auto-tagging, summarization, chat-with-your-inbox), and deadlines auto-created from emails on a tracking dashboard. Pricing is quote-based. Aldyn is software: Nrdyn is not a law firm, a certified public accountant, or an enrolled agent, and does not represent taxpayers before the IRS. Aldyn's summaries, document reviews, and cross-check findings are automated analyses for information only — not legal, tax, or accounting advice, and no substitute for professional representation. Auto-detected deadlines should be verified against the original notice.
+
+Also two free iOS apps, unrelated to Aldyn and not covered by its disclaimer: Goaldyn, a private task, habit, and focus planner, and Fasih, a Classical Arabic vocabulary trainer built on spaced repetition. Both run fully on-device with no account.
+
+Each product also has its own site: https://aldyn.nrdyn.com/, https://goaldyn.nrdyn.com/ and https://fasih.nrdyn.com/.
+
+Nrdyn (also written NRDYN) is one parent brand with four divisions. Founded 2024. Based in Annandale, Virginia, United States; serves clients nationwide. Contact: info@nrdyn.com · Company website: https://nrdyn.com/
+
+## Pages
+
+- [Products](https://products.nrdyn.com/): Aldyn (AI software for IRS tax audits — case management, attorney-work cross-check, connected multi-inbox AI email, automatic deadline tracking; not legal, tax, or accounting advice), plus the free iOS apps Goaldyn (tasks, habits, focus) and Fasih (Classical Arabic vocabulary, spaced repetition).
+
+## Company
+
+- [About Nrdyn](https://nrdyn.com/about): What the company is, the four divisions and how they relate, and where it is based. Founded 2024, Annandale, Virginia.
+- [Contact](https://nrdyn.com/contact): Contact form routed by division, or email info@nrdyn.com.
+- [Summary of the whole company](https://nrdyn.com/llms.txt): The four divisions and their pages.
+
+## Optional
+
+- [Full site content](https://products.nrdyn.com/llms-full.txt): Complete text of every page in one file.

@@ -1,7 +1,8 @@
-// Tests for scripts/check.mjs, on small made-up sites: each check must pass a
-// correct site and fail the mistake it exists for. Some of these mistakes
-// cannot happen in today's builds (no site but nrdyn.com is live yet, so no
-// old address forwards anywhere), which is exactly why they are tested here.
+// Tests for scripts/check.mjs and scripts/forwards.mjs, on small made-up
+// sites: each check must pass a correct site and fail the mistake it exists
+// for. Some of these mistakes cannot happen in today's builds (no site is
+// hidden now, so nrdyn.com borrows no pages), which is exactly why they are
+// tested here: the next new site starts out hidden.
 //
 //   node --test scripts/check.test.mjs      (part of npm run build:all)
 import assert from "node:assert/strict";
@@ -10,6 +11,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { SOURCE_SHEET, checkCross, checkSite, checkTailwindSources, codeFiles, markerName } from "./check.mjs";
+import { forwards, redirectsFile, spellings } from "./forwards.mjs";
 import { ROOT, SITES, ignoreRule, netlifyTomlPath, readToml } from "./sites.mjs";
 
 const HEADERS = [{ for: "/*", values: { "X-Content-Type-Options": "nosniff" } }];
@@ -19,7 +21,8 @@ const apex = { id: "apex", name: "Nrdyn", host: "nrdyn.com", netlifyProject: "nr
 const training = {
   id: "training", name: "Nrdyn Training", host: "training.nrdyn.com", netlifyProject: "nrdyn-training",
   status: "hidden", devPort: 3002,
-  legacy: [{ from: "/training", to: "/" }, { from: "/training/*", to: "/:splat" }],
+  legacy: [{ from: "/training", to: "/" }, { from: "/training/rhcsa", to: "/rhcsa" }, { from: "/training/*", to: "/:splat" }],
+  legacyFiles: ["/og-training.png"],
 };
 const ai = { id: "ai", name: "Nrdyn AI", host: "ai.nrdyn.com", netlifyProject: "nrdyn-ai", status: "hidden", devPort: 3001, legacy: [{ from: "/custom-ai-solutions", to: "/" }] };
 
@@ -46,6 +49,8 @@ function tomlFor(site, routes, { folders, redirects = [] } = {}) {
       processing: { skip_processing: true },
     },
     redirects: [
+      ...(site.status === "live" ? [site.netlifyProject, `main--${site.netlifyProject}`] : []).map((name) => (
+        { from: `https://${name}.netlify.app/*`, to: `https://${site.host}/:splat`, status: 301, force: true })),
       { from: "/404", to: "/404.html", status: 404, force: true },
       { from: "/_not-found", to: "/404.html", status: 404, force: true },
       ...routes.map((r) => ({ from: r === "/" ? "/index.html" : `${r}.html`, to: r, status: 301, force: true })),
@@ -67,7 +72,8 @@ function liveCtx({ sites = [apex, training], pages: extraPages = {}, routes: ext
   };
   const other = {
     "logo.png": "",
-    "llms.txt": "", "llms-full.txt": "",
+    "llms.txt": "[Nrdyn](https://nrdyn.com/), [about](https://nrdyn.com/about): see https://nrdyn.com/llms-full.txt.\n", "llms-full.txt": "",
+    ...(redirectsFile(sites) ? { "_redirects": redirectsFile(sites) } : {}),
     "robots.txt": "User-agent: *\nAllow: /\nSitemap: https://nrdyn.com/sitemap.xml\n",
     "sitemap.xml": "<urlset><url><loc>https://nrdyn.com/</loc></url><url><loc>https://nrdyn.com/about</loc></url></urlset>",
   };
@@ -333,7 +339,7 @@ function switchedTrainingCtx(extraPages = {}) {
     "rhcsa.html": page({ robots: "index, follow", canonical: "https://training.nrdyn.com/rhcsa" }),
     "404.html": page({ robots: "noindex" }),
     "_not-found.html": page({ robots: "noindex" }),
-    "llms.txt": "", "llms-full.txt": "",
+    "llms.txt": "", "llms-full.txt": "", "og-training.png": "",
     "robots.txt": "User-agent: *\nAllow: /\nSitemap: https://training.nrdyn.com/sitemap.xml\n",
     "sitemap.xml": "<loc>https://training.nrdyn.com/</loc><loc>https://training.nrdyn.com/rhcsa</loc>",
     ...extraPages,
@@ -344,9 +350,8 @@ function switchedTrainingCtx(extraPages = {}) {
     sites: [apex, liveTraining],
     files: new Set(Object.keys(pages).filter((k) => pages[k] !== undefined)),
     read: (rel) => pages[rel],
-    // nrdyn.com's rules name the course pages it served: /training/rhcsa.html -> /training/rhcsa
-    rootToml: { headers: HEADERS, redirects: [{ from: "/training/rhcsa.html", to: "/training/rhcsa", status: 301 }] },
-    publicFiles: new Set(["llms.txt", "robots.txt"]),
+    toml: tomlFor(liveTraining, ["/", "/rhcsa"]),
+    publicFiles: new Set(["llms.txt", "og-training.png"]), // its robots.txt is written by the build
   };
 }
 
@@ -354,6 +359,98 @@ test("every old address that forwards to a live site has a page there", () => {
   assert.deepEqual(errorsOf(switchedTrainingCtx()), []);
   fails(switchedTrainingCtx({ "rhcsa.html": undefined }), /nrdyn\.com\/training\/rhcsa forwards to training\.nrdyn\.com\/rhcsa, which has no page/);
   fails(switchedTrainingCtx({ "index.html": undefined }), /nrdyn\.com\/training forwards to training\.nrdyn\.com\/, which has no page/);
+  fails(switchedTrainingCtx({ "og-training.png": undefined }), /nrdyn\.com\/og-training\.png forwards to training\.nrdyn\.com\/og-training\.png, which does not exist/);
+});
+
+test("a live site forwards its netlify.app addresses; a hidden one is looked at there", () => {
+  const ctx = switchedTrainingCtx();
+  fails({ ...ctx, toml: { ...ctx.toml, redirects: ctx.toml.redirects.filter((r) => !r.from.includes("//main--")) } }, /no forced 301 from https:\/\/main--nrdyn-training\.netlify\.app\/\* to https:\/\/training\.nrdyn\.com\/:splat/);
+  assert.ok(!hiddenCtx().toml.redirects.some((r) => r.from.includes("netlify.app")));
+});
+
+test("nrdyn.com's _redirects is what the list asks for, and no other site has one", () => {
+  const sites = [apex, liveTraining];
+  const switched = liveCtx({ sites });
+  assert.deepEqual(errorsOf(switched), []);
+  const without = new Set([...switched.files].filter((f) => f !== "_redirects"));
+  fails({ ...switched, files: without }, /^_redirects is not the one lib\/sites\.json asks for/);
+  fails({ ...switched, read: (rel) => (rel === "_redirects" ? "/training  https://elsewhere.example/  301!\n" : switched.read(rel)) }, /^_redirects is not the one/);
+  const other = switchedTrainingCtx();
+  fails({ ...other, files: new Set([...other.files, "_redirects"]), read: (rel) => (rel === "_redirects" ? "/x /y\n" : other.read(rel)) }, /^_redirects: training\.nrdyn\.com must not have one/);
+});
+
+test("llms.txt gives only addresses that exist, on this site and on the others", () => {
+  const sites = [apex, liveTraining];
+  const saying = (text) => { const base = liveCtx({ sites }); return { ...base, read: (rel) => (rel === "llms.txt" ? text : base.read(rel)) }; };
+  // an address that has moved away still forwards, but this file must give the new one
+  fails(saying("[Training](https://nrdyn.com/training): courses."), /^llms\.txt gives https:\/\/nrdyn\.com\/training, which is not a page or file of nrdyn\.com$/);
+  const build = (ctx) => ({ ...ctx, ...checkSite(ctx) });
+  assert.deepEqual(checkCross([build(saying("https://training.nrdyn.com/rhcsa.")), build(switchedTrainingCtx())], sites), []);
+  assert.match(checkCross([build(saying("https://training.nrdyn.com/rhcs")), build(switchedTrainingCtx())], sites).join("\n"), /nrdyn\.com: llms\.txt uses https:\/\/training\.nrdyn\.com\/rhcs, which is not a page/);
+});
+
+/** Where the generated rules send a path: Netlify's first match, a final "/" ignored, capitals not. */
+function landing(rules, pathname) {
+  const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+  for (const { from, to } of rules) {
+    if (from === path) return to;
+    if (from.endsWith("/*") && path.startsWith(from.slice(0, -1))) return to.replace(":splat", path.slice(from.length - 1));
+  }
+  return null;
+}
+
+test("every address nrdyn.com served for the four businesses forwards to its new address in one step", () => {
+  // Written out by hand on purpose. These were public, so the test must not
+  // change when lib/sites.json does.
+  const pages = {
+    "/custom-ai-solutions": "https://ai.nrdyn.com/",
+    "/training": "https://training.nrdyn.com/",
+    "/training/nvidia-agentic-ai": "https://training.nrdyn.com/nvidia-agentic-ai",
+    "/training/rhcsa": "https://training.nrdyn.com/rhcsa",
+    "/training/rhce": "https://training.nrdyn.com/rhce",
+    "/training/ansible": "https://training.nrdyn.com/ansible",
+    "/training/ccna": "https://training.nrdyn.com/ccna",
+    "/training/aws-saa": "https://training.nrdyn.com/aws-saa",
+    "/training/gcp": "https://training.nrdyn.com/gcp",
+    "/digital-marketing": "https://marketing.nrdyn.com/",
+    "/products": "https://products.nrdyn.com/",
+    "/aldyn": "https://products.nrdyn.com/",
+  };
+  const files = {
+    "ai.nrdyn.com": ["og-custom-ai.png"], "training.nrdyn.com": ["og-training.png"], "marketing.nrdyn.com": ["og-marketing.png"],
+    "products.nrdyn.com": [
+      "og-aldyn.png", "aldyn-laptop-overview.webp", "aldyn-shot-cases.webp", "aldyn-shot-deadlines.webp", "aldyn-shot-defense.webp", "aldyn-shot-inbox.webp",
+      "fasih-icon.webp", "fasih-phone-dictionary.webp", "fasih-phone-library.webp", "fasih-phone-today.webp",
+      "goaldyn-icon.webp", "goaldyn-phone-focus.webp", "goaldyn-phone-habits.webp", "goaldyn-phone-tasks.webp",
+    ],
+  };
+  const rules = forwards();
+  for (const [old, address] of Object.entries(pages)) {
+    for (const form of [old, `${old}/`, `${old}.html`, old.toUpperCase()]) assert.equal(landing(rules, form), address, form);
+  }
+  for (const [host, names] of Object.entries(files)) for (const name of names) assert.equal(landing(rules, `/${name}`), `https://${host}/${name}`);
+  for (const form of ["/Training", "/Digital-Marketing", "/Digital-Marketing.html", "/Custom-AI-Solutions", "/Custom-Ai-Solutions", "/Products", "/Aldyn"]) {
+    assert.equal(landing(rules, form), pages[form.toLowerCase().replace(".html", "")], form);
+  }
+  // below /training/, what no rule names goes along unchanged: the new site answers it
+  assert.equal(landing(rules, "/training/RHCSA"), "https://training.nrdyn.com/RHCSA");
+  assert.equal(landing(rules, "/Training/a/b"), "https://training.nrdyn.com/a/b");
+  // nrdyn.com's own addresses stay, and so does what only looks like an old one
+  for (const own of ["/", "/about", "/contact", "/privacy", "/thanks", "/index.html", "/aldyn-mark.webp", "/logo.png", "/llms.txt", "/robots.txt", "/trainings", "/products/x", "/digital-marketing/x"]) {
+    assert.equal(landing(rules, own), null, own);
+  }
+});
+
+test("forwards: only live sites, pages before folders, no address twice", () => {
+  assert.deepEqual(forwards([apex, training]), []); // hidden: nrdyn.com still serves its pages
+  assert.equal(redirectsFile([apex, training]), "");
+  const from = forwards([apex, liveTraining]).map((r) => r.from);
+  assert.ok(from.indexOf("/training/*") > from.indexOf("/training/rhcsa.html"), "a folder's rule must come after the pages below it");
+  assert.equal(new Set(from).size, from.length);
+  assert.deepEqual(spellings("/custom-ai-solutions"), ["/custom-ai-solutions", "/Custom-Ai-Solutions", "/Custom-AI-Solutions", "/CUSTOM-AI-SOLUTIONS"]);
+  assert.deepEqual(spellings("/training/aws-saa"), ["/training/aws-saa", "/Training/Aws-Saa", "/TRAINING/AWS-SAA"]);
+  const twice = { ...ai, status: "live", legacy: [{ from: "/training", to: "/" }] };
+  assert.throws(() => forwards([apex, twice, liveTraining]), /\/training is an old address of both ai and training/);
 });
 
 test("no forward to another address starts from a page the site still has", () => {
@@ -362,6 +459,15 @@ test("no forward to another address starts from a page the site still has", () =
   fails({ ...withCourse, toml: { ...withCourse.toml, redirects: [...withCourse.toml.redirects, forward] } }, /forwards \/training\/\* to https:\/\/training\.nrdyn\.com/);
   // the same mistake without any rule: training is live, nrdyn.com still borrows its pages
   fails(withCourse, /training\.nrdyn\.com is live, so nrdyn\.com\/training\/\* forwards there/);
+  // or still serves a file that moved with them
+  const base = liveCtx({ sites: [apex, liveTraining] });
+  fails({ ...base, files: new Set([...base.files, "og-training.png"]), publicFiles: new Set([...base.publicFiles, "og-training.png"]) }, /nrdyn\.com\/og-training\.png forwards there, but nrdyn\.com still has a page or file at it/);
+});
+
+test("a forward within the site must lead to a page or file it has", () => {
+  const ctx = liveCtx();
+  const left = { from: "/old.html", to: "/old", status: 301, force: true };
+  fails({ ...ctx, toml: { ...ctx.toml, redirects: [...ctx.toml.redirects, left] } }, /^netlify\.toml forwards \/old\.html to \/old, which is not a page or file of nrdyn\.com$/);
 });
 
 test("a site's own check stops a link to, or any mention of, a hidden address", () => {

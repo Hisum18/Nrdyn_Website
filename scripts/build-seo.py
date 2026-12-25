@@ -18,7 +18,9 @@ dates  Writes lib/page-dates.json (git-ignored): for every route of every site
 
 seo    After the build, for a live site: sitemap.xml and llms-full.txt, scraped
        from the built HTML in sites/<id>/out (that is what a crawler actually
-       sees), and a check that the site ships its own robots.txt and llms.txt.
+       sees), and a check that the site ships its own llms.txt. A site without
+       a robots.txt of its own gets nrdyn.com's, with its address in it, so the
+       list of crawlers is kept in one place.
        For a hidden site: a robots.txt that lets crawlers in (otherwise they
        could never read the noindex on every page) and an _headers file that
        adds X-Robots-Tag: noindex to every response. Both disappear by
@@ -39,6 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITES = json.loads((ROOT / "lib" / "sites.json").read_text(encoding="utf-8"))["sites"]
 DATES_FILE = ROOT / "lib" / "page-dates.json"
+ROBOTS = ROOT / "sites" / "apex" / "files" / "robots.txt"
 
 # Sitemap order and priority, by the file each page is really built from (a
 # borrowed page on nrdyn.com counts as the business's own file). A live site's
@@ -348,8 +351,8 @@ def build_sitemap(out, rows):
 
 
 HIDDEN_ROBOTS = """# {host} is not live yet (status "hidden" in lib/sites.json): every page
-# says noindex, and crawlers have to be let in to read that. The site's own
-# robots.txt, with its sitemap, replaces this file when it goes live.
+# says noindex, and crawlers have to be let in to read that. A robots.txt with
+# the site's sitemap replaces this file when it goes live.
 User-agent: *
 Allow: /
 """
@@ -368,9 +371,11 @@ def build_seo(site_id):
     if not out.is_dir():
         fail(f"{out.relative_to(ROOT)} not found: run `npm run build -- {site_id}` first.")
     if site["status"] == "live":
-        for name in ("robots.txt", "llms.txt"):
-            if not (out / name).is_file():
-                fail(f"{site['host']} is live but ships no {name}: add one to sites/{site_id}/files/.")
+        if not (out / "llms.txt").is_file():
+            fail(f"{site['host']} is live but ships no llms.txt: add one to sites/{site_id}/files/.")
+        if not (out / "robots.txt").is_file():
+            robots = ROBOTS.read_text(encoding="utf-8")
+            (out / "robots.txt").write_text(robots.replace("https://nrdyn.com/", f"{origin(site)}/"), encoding="utf-8")
         rows = sitemap_rows(site, out)
         size = build_llms_full(site, out, rows)
         count = build_sitemap(out, rows)

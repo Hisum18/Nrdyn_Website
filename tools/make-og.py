@@ -9,7 +9,8 @@ WHAT EACH CARD IS
   Each page's own WebGL hero background, desaturated, under a left-to-right
   scrim, with the Nrdyn lockup and that page's real <h1> over the top. The
   headlines are copied from the pages, not written here — if a hero headline
-  changes, change it in HEADLINES below to match.
+  changes, change it in HEADLINES below to match. (Products' <h1> names no
+  product, so its second line does.)
 
 WHY IT IS BUILT THIS WAY
   There is no image library on this machine (no Pillow, no ImageMagick, no
@@ -77,8 +78,12 @@ HEADLINES = {
     "custom-ai":  ("sites/ai/files",         "og-custom-ai.png",  "Custom AI agents,",          "engineered end-to-end."),
     "training":   ("sites/training/files",   "og-training.png",   "Get certified in",           "AI, cloud & DevOps."),
     "marketing":  ("sites/marketing/files",  "og-marketing.png",  "A digital marketing agency", "that drives growth."),
-    "aldyn":      ("sites/products/files",   "og-aldyn.png",      "Aldyn: AI software",         "for IRS tax audits."),
+    "products":   ("sites/products/files",   "og-products.png",   "Products, made by Nrdyn.",   "Aldyn, Goaldyn & Fasih."),
 }
+
+# og-aldyn.png, beside og-products.png, is the card of the old /aldyn page. No
+# page uses it any more, and it is no longer made here; it stays because links
+# shared back then still show it.
 
 
 def lockup():
