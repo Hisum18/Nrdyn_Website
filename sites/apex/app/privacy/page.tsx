@@ -62,7 +62,7 @@ export default function PrivacyPage() {
             Privacy <span className="accent">policy.</span>
           </h1>
           <p className="lede">
-            Effective date: December 24, 2026. This policy describes how Nrdyn handles
+            Effective date: December 25, 2026. This policy describes how Nrdyn handles
             information collected through nrdyn.com. It also covers ai.nrdyn.com,
             training.nrdyn.com, marketing.nrdyn.com and products.nrdyn.com.
           </p>
