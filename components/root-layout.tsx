@@ -127,17 +127,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       // differ by that one token — expected, not a real mismatch.
       suppressHydrationWarning
     >
-      <head>
+      <body>
         {/* Marks JS-capable visitors so mobile nav CSS can hide the flat link
             row in favor of the hamburger boot.js/Nav builds — without this,
-            a no-JS visitor would lose navigation entirely at mobile widths. */}
+            a no-JS visitor would lose navigation entirely at mobile widths.
+
+            First in <body> rather than in <head>. It still runs before
+            anything is drawn, and it leaves React nothing to look for in
+            <head>. Netlify writes a line break and a comment into the <head>
+            of projects made on its free plan since August 2026. With the
+            script in <head>, React stopped at that line break, reported a
+            mismatch (error 418) and built the whole page a second time. */}
         <script
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.add('js')",
           }}
         />
-      </head>
-      <body>
         {children}
 
         {/* Cloudflare Web Analytics: no cookies, no localStorage, no
